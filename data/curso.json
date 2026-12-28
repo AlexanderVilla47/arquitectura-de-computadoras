@@ -1,7 +1,7 @@
 {
   "curso": "Arquitectura de Computadoras",
   "subtitulo": "UTN FRRE · Dictado Especial · Segundo Cuatrimestre 2026",
-  "generado": "2026-12-28T20:51:00.893Z",
+  "generado": "2026-12-28T20:57:58.590Z",
   "pendientes": [],
   "secciones": [
     {
@@ -1307,6 +1307,43 @@
           "bytes": 20308,
           "grupo": "8086 y Assembler",
           "descripcion": "10 consignas con solución y 9 para practicar."
+        }
+      ]
+    },
+    {
+      "id": "95-preparar-final",
+      "orden": 95,
+      "grupo": "extras",
+      "tipo": "archivos",
+      "titulo": "Preparar el Final",
+      "subtitulo": "Exámenes, simulacros y páginas de estudio",
+      "ruta": "Recursos Extras/Preparar el Final",
+      "items": [
+        {
+          "tipo": "pagina",
+          "titulo": "Final 17-12-2026 - enunciado",
+          "archivo": "Recursos Extras/Preparar el Final/Final 17-12-2026 - enunciado.html",
+          "ext": "html",
+          "bytes": 5457,
+          "descripcion": "Assembler, registro con biestables RS, T y D, y detector de secuencias. Sin resolver."
+        },
+        {
+          "tipo": "enlace",
+          "titulo": "Final de Arquitectura - laboratorios, simulacros y flashcards",
+          "url": "https://claude.ai/artifact/FTC3EEscvF89Y3L5U2zQhd",
+          "descripcion": "Material de otro autor, enlazado a su página original. Práctica por etapas de 8 temas, banco de finales, simulacros con tiempo, flashcards y cronogramas."
+        },
+        {
+          "tipo": "enlace",
+          "titulo": "Finales prácticos - 75 ejercicios por tema",
+          "url": "https://claude.ai/artifact/Tkhbp2MRymcW7zz9NkbLec",
+          "descripcion": "Material de otro autor, enlazado a su página original. 27 exámenes con enunciados, buscador, guías de resolución y propuestas de solución."
+        },
+        {
+          "tipo": "enlace",
+          "titulo": "Final teórico - análisis de 21 exámenes y apunte",
+          "url": "https://claude.ai/artifact/VFch6YUXcjnCFj8DMXtvUR",
+          "descripcion": "Material de otro autor, enlazado a su página original. Qué temas se repiten más, prioridades, plan de 10 días, preguntas modelo y teoría."
         }
       ]
     },

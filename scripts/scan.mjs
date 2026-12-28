@@ -70,6 +70,13 @@ const EXTRAS = [
     subtitulo: 'Material interactivo y resúmenes propios',
     orden: 94,
   },
+  {
+    ruta: 'Recursos Extras/Preparar el Final',
+    id: '95-preparar-final',
+    titulo: 'Preparar el Final',
+    subtitulo: 'Exámenes, simulacros y páginas de estudio',
+    orden: 95,
+  },
 ];
 
 /** Semanas de cada unidad, tal como figuran en el aula real. */

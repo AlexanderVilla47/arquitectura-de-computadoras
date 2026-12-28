@@ -123,6 +123,7 @@ Recursos Extras/
   Teoria/                   apuntes completos y resúmenes
   Finales/                  parciales y finales resueltos
   Material Propio/<N Tema>/ simuladores y apuntes propios, por tema
+  Preparar el Final/        último final y links a páginas de estudio
   *.pdf                     compilados y práctica suelta
 _Entrada/                   buzón: tirá acá lo nuevo y después se clasifica
 _NoPublicar/                fuera del repo: libros con copyright y originales
@@ -381,6 +382,16 @@ Planificación de 16 semanas.
 - [Resumen de instrucciones y saltos](Recursos%20Extras/Material%20Propio/09%208086%20y%20Assembler/4%20Resumen%20de%20instrucciones%20y%20saltos.pdf)
 - [Assembler - chuleta](Recursos%20Extras/Material%20Propio/09%208086%20y%20Assembler/5%20Assembler%20-%20chuleta.pdf)
 - [Assembler - parciales y finales](Recursos%20Extras/Material%20Propio/09%208086%20y%20Assembler/6%20Assembler%20-%20parciales%20y%20finales.html)
+
+</details>
+
+<details>
+<summary><b>Preparar el Final</b> — _Exámenes, simulacros y páginas de estudio_</summary>
+
+- [Final 17-12-2026 - enunciado](Recursos%20Extras/Preparar%20el%20Final/Final%2017-12-2026%20-%20enunciado.html)
+- [Final de Arquitectura - laboratorios, simulacros y flashcards](https://claude.ai/artifact/FTC3EEscvF89Y3L5U2zQhd)
+- [Finales prácticos - 75 ejercicios por tema](https://claude.ai/artifact/Tkhbp2MRymcW7zz9NkbLec)
+- [Final teórico - análisis de 21 exámenes y apunte](https://claude.ai/artifact/VFch6YUXcjnCFj8DMXtvUR)
 
 </details>
 
