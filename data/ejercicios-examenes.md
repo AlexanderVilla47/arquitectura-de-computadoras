@@ -898,9 +898,16 @@ Determinar el formato de la instrucción con los bits de cada parte, los bits de
 | 32 bits por palabra, D de 13 bits | | Directo, indirecto, indexado y base | 10 índice de 10 bits, 2 base de 18, 7 accesorios | Tercer parcial 29-11-2013, tema 1 (20%) [p3:19] |
 | 105.000 palabras | 750 | 3 tipos | 5 índice, 3 accesorios | Tercer parcial 05-12-2015, tema 1 (20%) [p3:12] |
 | 106.000 palabras | 700 | Inmediato, directo e indirecto | 6 índice, 3 accesorios | Tercer parcial 05-12-2015, tema 2 (20%) [p3:16] |
+| 263.000 palabras | 30 | Directo, indexado, base e inmediato | 5 índice, 1 base | Tercer parcial 12-12-2024, fila 1, ej. 1 (20%) |
+| 121.000 palabras | 80 | Directo, indexado, base e inmediato | 2 índice, 2 base, 2 accesorios | Tercer parcial 12-12-2024, fila 2, ej. 1 (20%) |
+| 940.000 palabras de 38 bits | 720 | Directo, inmediato e indirecto | Índices (la cantidad está cortada en la foto), 3 base de 15 bits, 6 accesorios | Parcial sin fecha, ej. 2 (25%) |
+| No la dice | 630 | Indexado, inmediato, base y desplazamiento, directo e indirecto | 8 índice de 15 bits, 2 base de 16, 6 accesorios | Parcial sin fecha, ej. 2 (20%) |
 | RI de 20 bits | 50 | 3 tipos | 1 índice de 16 bits, 1 base de 17 | Parcial 06-10-2016, tema 2 (15%) [p2:29] |
 
 El final pide además el máximo valor que entra en una palabra de memoria, con y sin signo. El de 2016 pide los bits de RPM, RS, índice, base, AC, auxiliares y CP.
+- **Filas 1 y 2 de 2024:** la cantidad máxima de palabras con cada tipo de direccionamiento y con sus posibles combinaciones.
+- **940.000 palabras:** formato, bits de buses y registros, tamaño de la memoria con cada direccionamiento y esquema de la máquina.
+- **630 operaciones:** no da la cantidad de palabras ni el ancho de palabra; en la copia está escrito a mano "Zona D = 12 bits". Pide el formato; los bits del registro de palabra de memoria, de selección, contador de programa, acumulador y accesorios; el tamaño de la palabra; los bits de los buses de datos y de direcciones; el esquema; y el tamaño de la memoria con cada direccionamiento, indicando la máxima capacidad direccionable.
 
 ## Analizar un formato de instrucción dado
 @P Sin fecha legible, tema 1, ej. 4 (20%) [p2:6]
@@ -1057,10 +1064,11 @@ Recorrer [0x0C; 0x20]. Mover los múltiplos de 4 a la zona que empieza en 30h y 
 Además del flujo y el programa, según el registro de instrucción: cantidad y tamaño de registros y buses, cantidad de operaciones posibles, palabras accesibles con cada direccionamiento, y mayor y menor número con y sin signo en una palabra.
 
 ## XOR entre dos intervalos
+@P Cuarto parcial 12-11-2022, tema 1, ej. 1 (45%)
 @F Sin fecha (45%), recopilación de Geradem [ger:13]
 Hacer el XOR entre las posiciones análogas de [0x30; 0x3F] y [0x50; 0x5F]. Si el resultado es distinto de cero, copiar a [0xF0; 0xFF] el valor del primer intervalo; si no, el del segundo.
 
-**Formato:** CO 4 bits, CD 1, Acc 1, Ix 1, B 2, D 8. CD: 0 inmediato, 1 directo. B: 00 no usa, 01 base 1, 10 base 2. El índice y las bases son de 10 bits.
+**Formato:** CO 4 bits, CD 1, Acc 1, Ix 1, B 2, D 8. CD: 0 inmediato, 1 directo. B: 00 no usa, 01 base 1, 10 base 2. El índice y las bases son de 10 bits. En el parcial de 2022, D es de 10 bits.
 
 **Set:** el mismo del ejercicio de los múltiplos de 0x008.
 
@@ -1083,11 +1091,44 @@ El intervalo [0x070; 0x08F] guarda resultados de procesos estadísticos. Encontr
 
 ## Mover solo los mayores que el contenido de 0x100
 @F Sin fecha, recopilación de Geradem [ger:14]
-Mover los contenidos de [3F; 4D] a [17F; 18D], en hexadecimal, solo si son mayores que el contenido de 0x100; si no, poner a cero.
+@R Otra versión, sin fecha, ej. 1 (40%); no se sabe si es de parcial o de final
+Mover los contenidos de [3F; 4D] a [17F; 18D], en hexadecimal, solo si son mayores que el contenido de 0x100; si no, poner a cero. La otra versión aclara que, si no son mayores, se pone a cero el contenido de esa dirección del primer intervalo.
 
 **Formato:** CO bits 0 a 3, CD bit 4, Ix bit 5, B bit 6, D bits 7 a 14. CD: 0 inmediato, 1 directo. Ix1 es de 4 bits.
 
 **Set:** 0000 Fin · 0001 Cargar AC · 0010 Cargar Ix · 0011 Almacenar AC · 0100 Salto si Ix = 0 · 0101 Salto incondicional · 0110 Decrementar Ix · 0111 Cargar B · 1000 Restar · 1001 Salto si AC = 0 · 1010 Salto si AC < 0 · 1011 AND · 1100 XOR
+
+## Complemento a la base de los iguales a 10001000
+@P Tercer parcial 12-12-2024, fila 1, ej. 2 (40%)
+Recorrer [0x08; 0x30] y hacer el complemento a la base de los contenidos que son iguales a 10001000. Guardar el resultado en el intervalo que empieza en 0x40. Se pide diagrama de flujo, con todas las direcciones en hexadecimal.
+
+**Formato:** CO 4 bits, CD 1, Ix 2, Acc 1, Dir 8. CD: 0 inmediato, 1 directo. Ix: 00 no usa, 01 Ix1, 10 Ix2, 11 Ix3. Acc: 0 no direcciona, 1 Acc1.
+
+**Set:** 0000 Fin · 0001 Cargar AC · 0010 Cargar Ix · 0011 Almacenar AC · 0100 Salto si Ix = 0 · 0101 Salto incondicional · 0110 Decrementar Ix · 0111 Salto si AC = 0 · 1000 AND · 1001 XOR · 1010 Restar · 1011 Sumar · 1100 Salto si AC > 0 · 1101 Salto si AC < 0 · 1110 Incrementar Ix (agregada a mano en la copia)
+
+## XOR con 10001000 y guardar si es par
+@P Tercer parcial 12-12-2024, fila 2, ej. 2 (40%)
+Recorrer [0x03; 0x33] y hacer el XOR entre cada contenido y 10001000. Si el resultado es par, guardarlo en el intervalo que empieza en 0x40. Se pide diagrama de flujo, con todas las direcciones en hexadecimal.
+
+**Formato y set:** los mismos de la fila 1, el ejercicio anterior.
+
+## Mover los distintos de 0xFF y contar los impares
+@P Tercer parcial 07-12-2023, tema 1, ej. 1 (50%)
+Recorrer [0x2C; 0x50]. Mover los contenidos distintos de 0xFF al intervalo que empieza en 0x52, contar todos los valores impares del intervalo y guardar la cantidad en 0x51. Incluir diagrama de flujo o algoritmo, con todas las direcciones en hexadecimal.
+
+**Formato:** CO 4 bits, CD 1, Acc 1, Ix 2, D 12. CD: 0 inmediato, 1 directo. Ix: 00 no usa, 01 Ix1, 10 Ix2, 11 Ix3. Acc: 0 no direcciona, 1 Acc1.
+
+**Set:** 0000 Fin · 0001 Cargar AC · 0010 Cargar Ix · 0011 Almacenar AC · 0100 Salto si Ix = 0 · 0101 Salto incondicional · 0110 Decrementar Ix · 0111 Salto si AC = 0 · 1000 AND · 1001 XOR · 1010 NOR · 1011 OR · 1100 Restar · 1101 Incrementar Ix · 1110 Sumar · 1111 Salto si AC < 0
+
+## Complemento a la base de los mayores que 0x1F, en su posición
+@P "Escenario", sin fecha, ej. 1 (40%)
+En una arquitectura Von Neumann, recorrer [0x010; 0x023] y obtener el complemento a la base de los contenidos mayores que el literal 0x1F, guardándolos en su misma posición. Se pide diagrama de flujo y programa, con las direcciones en hexadecimal y un comentario por instrucción.
+
+**Formato:** CO, MD, Ix y D. MD: 00 inmediato, 01 directo, 10 indirecto. Ix: 00 no usa, 01 índice 1, 10 índice 2, 11 índice 3.
+
+**Set:** 0000 Fin · 0001 Cargar AC · 0010 Cargar Ix · 0011 Almacenar AC · 0100 Salto si Ix = 0 · 0101 Salto incondicional · 0110 Sumar · 0111 Restar · 1000 Decrementar Ix · 1001 Salto si AC < 0 · 1010 Salto si AC = 0 · 1011 AND · 1100 XOR · 1101 Incrementar Ix
+
+En la foto, los significados de 0100, 1000, 1001 y 1010 están cortados. Se completaron con el set de "Mínimo y máximo de un intervalo", que tiene los mismos códigos en el mismo orden.
 
 ## Contar los múltiplos de 5
 @P Tercer parcial sin fecha, ej. 2 (40%) [p3:1]
