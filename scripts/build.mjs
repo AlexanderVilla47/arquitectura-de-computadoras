@@ -1164,7 +1164,7 @@ ${filas.join('\n')}
     <p class="rm-nota">Todos los temas, en orden y sin plazos: avanzá a tu ritmo. <a href="00-videos-teoria.html">Ver todos los videos en orden.</a></p>
 ${completo}
     <h2 class="rm-tit" id="critico">ESTO LE ENCANTA TOMAR A MAURO: ESTUDIAR SÍ O SÍ</h2>
-    <p class="rm-nota">Temas de teoría. Si tenés poco tiempo, empezá por acá.</p>
+    <p class="rm-nota">Temas de teoría. Es muy muy probable que te tome esto.</p>
 ${lista}`;
 }
 
