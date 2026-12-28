@@ -1,0 +1,930 @@
+{
+  "etapas": {
+    "1": [
+      "01-sistemas-numeracion"
+    ],
+    "2": [
+      "01-sistemas-numeracion"
+    ],
+    "3": [
+      "01-sistemas-numeracion"
+    ],
+    "4": [
+      "02-algebra-boole"
+    ],
+    "5": [
+      "03-circuitos-secuenciales"
+    ],
+    "6": [
+      "03-circuitos-secuenciales"
+    ],
+    "7": [
+      "04-alu"
+    ],
+    "8": [
+      "06-unidad-control"
+    ],
+    "9": [
+      "04-alu"
+    ],
+    "10": [
+      "04-alu"
+    ],
+    "11": [
+      "04-alu"
+    ],
+    "12": [
+      "05-memoria-central"
+    ],
+    "13": [
+      "05-memoria-central"
+    ],
+    "14": [
+      "06-unidad-control"
+    ],
+    "15": [
+      "06-unidad-control"
+    ],
+    "16": [
+      "07-lenguaje-maquina",
+      "08-assembler"
+    ]
+  },
+  "paginas": [
+    {
+      "id": "01-sistemas-numeracion",
+      "bloques": [
+        {
+          "titulo": "Entender",
+          "items": [
+            {
+              "url": "https://www.youtube.com/watch?v=7_SjaPZSfyE&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=1&pp=iAQB",
+              "titulo": "Clase: codificación y Hamming"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=fxc1kvNbM9A&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=2&pp=iAQB0gcJCa0JAYcqIYzv",
+              "titulo": "Clase: Hamming y combinacionales (1 de 4)"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/1. Sistemas de Numeración y Codificación/02 Sist Numeracion y Codificacion Power.pdf",
+              "titulo": "Presentación: sistemas de numeración y codificación"
+            },
+            {
+              "archivo": "Recursos Extras/Material Propio/01 Sistemas de Numeración/1 Cambios de base - guía.pdf"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/1. Sistemas de Numeración y Codificación/02 Tabla ASCII-EBCDIC.pdf",
+              "titulo": "Tabla ASCII y EBCDIC"
+            },
+            {
+              "archivo": "Recursos Extras/Teoria/U1y2 NICO.pdf",
+              "titulo": "Apunte de Nico: introducción, numeración y codificación"
+            }
+          ]
+        },
+        {
+          "titulo": "Practicar",
+          "items": [
+            {
+              "archivo": "Aula Cursado Especial/Archivos/1. Sistemas de Numeración y Codificación/01 Sist Numeracion y Codificacion Guia.pdf",
+              "titulo": "Guía: sistemas de numeración"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/1. Sistemas de Numeración y Codificación/01 Sist  Numeración y Codificacion  Resueltos.pdf",
+              "titulo": "Guía de numeración: ejercicios resueltos"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/1. Sistemas de Numeración y Codificación/00 Codificacion Guia.pdf",
+              "titulo": "Guía: codificación"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/1. Sistemas de Numeración y Codificación/00 Codificación Ejercicios Complementarios.pdf",
+              "titulo": "Codificación: ejercicios complementarios"
+            }
+          ]
+        },
+        {
+          "titulo": "Comprobar",
+          "items": [
+            {
+              "archivo": "Recursos Extras/Cuestionarios/01-introduccion.html"
+            },
+            {
+              "archivo": "Recursos Extras/Cuestionarios/02-sistemas-numericos.html"
+            },
+            {
+              "archivo": "Recursos Extras/Cuestionarios/03-codificacion.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02-algebra-boole",
+      "titulo": "2. Álgebra de Boole y Circuitos Combinacionales",
+      "bloques": [
+        {
+          "titulo": "Entender",
+          "items": [
+            {
+              "url": "https://www.youtube.com/watch?v=vOSCevaytLA&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=7&pp=iAQB",
+              "titulo": "Reglas de Boole sin memorizar"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=nIgIREYHbx4&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=4&pp=iAQB0gcJCa0JAYcqIYzv",
+              "titulo": "Karnaugh: cómo se construye el mapa"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=vacBsx_ZljY&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=5&pp=iAQB",
+              "titulo": "Karnaugh: cómo agrupar los globos"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=9dd6eW6-p1M&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=6&pp=iAQB",
+              "titulo": "Karnaugh: cómo nombrar los globos"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=fxc1kvNbM9A&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=2&pp=iAQB0gcJCa0JAYcqIYzv",
+              "titulo": "Clase: Hamming y combinacionales (1 de 4)"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=oXysrypVWT8&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=9&pp=iAQB",
+              "titulo": "Clase: combinacionales (2 de 4)"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=db0wj1N--Iw&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=8&pp=iAQB0gcJCa0JAYcqIYzv",
+              "titulo": "Clase: combinacionales (3 de 4)"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=KmLKZ-SpzlQ&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=10&pp=iAQB",
+              "titulo": "Clase: combinacionales (4 de 4)"
+            }
+          ]
+        },
+        {
+          "titulo": "Practicar",
+          "items": [
+            {
+              "archivo": "Aula Cursado Especial/Archivos/2. Algebra de Boole y Circuitos Combinacionales/00 Logica Guia Autoestudio.pdf",
+              "titulo": "Guía de autoestudio: lógica"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/2. Algebra de Boole y Circuitos Combinacionales/00 Logica Guia Resuelta.pdf",
+              "titulo": "Guía de lógica resuelta"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/2. Algebra de Boole y Circuitos Combinacionales/01 Combinacionales Guia.pdf",
+              "titulo": "Guía: circuitos combinacionales"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/2. Algebra de Boole y Circuitos Combinacionales/01 Combinacionales-Ej4.pdf",
+              "titulo": "Combinacionales: ejercicio 4 resuelto"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/2. Algebra de Boole y Circuitos Combinacionales/01 Combinacionales Comparador de 4 bits.pdf",
+              "titulo": "Comparador de 4 bits: ejercicio 11 resuelto"
+            },
+            {
+              "url": "https://drive.google.com/file/d/1GFWp-C5nn-bWs50dAUi_knfZ-R8OD5M3/view?usp=sharing",
+              "titulo": "Comparador de 4 bits: video del ejercicio 11"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/2. Algebra de Boole y Circuitos Combinacionales/02 Logica y Combinacionales Guia Resuelta Externa.pdf",
+              "titulo": "Lógica y combinacionales: guía resuelta externa"
+            }
+          ]
+        },
+        {
+          "titulo": "Comprobar",
+          "items": [
+            {
+              "archivo": "Recursos Extras/Cuestionarios/04-algebra-de-boole.html"
+            },
+            {
+              "archivo": "Recursos Extras/Cuestionarios/05-combinacionales.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03-circuitos-secuenciales",
+      "bloques": [
+        {
+          "titulo": "Entender",
+          "items": [
+            {
+              "url": "https://www.youtube.com/watch?v=VXX3jLUjJCQ&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=11&pp=iAQB",
+              "titulo": "Clase: circuitos secuenciales I"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=6uRqHk3jAxg&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=13&pp=iAQB",
+              "titulo": "Clase: circuitos secuenciales II"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=Q29XnzI5G0k&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=14&pp=iAQB0gcJCa0JAYcqIYzv",
+              "titulo": "Biestables: funcionamiento y tabla"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=E8I03zIU7tA&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=12&pp=iAQB",
+              "titulo": "Contadores y descontadores"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=WIjwT9LepEE&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=15&pp=iAQB",
+              "titulo": "Conversión y redefinición de biestables"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=qzYIJL4bYrk&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=16&pp=iAQB",
+              "titulo": "Secuenciales con entrada en serie I"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=QVj6zCwkDTQ&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=17&pp=iAQB",
+              "titulo": "Secuenciales con entrada en serie II"
+            }
+          ]
+        },
+        {
+          "titulo": "Ver cómo funciona",
+          "items": [
+            {
+              "archivo": "Recursos Extras/Material Propio/03 Circuitos Secuenciales/1 Poner a 0 y a 1 con biestables D y T.html"
+            }
+          ]
+        },
+        {
+          "titulo": "Practicar",
+          "items": [
+            {
+              "archivo": "Aula Cursado Especial/Archivos/3. Circuitos Secuenciales/02 Secuenciales Guia.pdf",
+              "titulo": "Guía: circuitos secuenciales"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/3. Circuitos Secuenciales/02 Secuenciales-Ejecicio5 bis.pdf",
+              "titulo": "Secuenciales: ejercicio 5 bis resuelto"
+            },
+            {
+              "url": "https://youtu.be/8FPMyRe-NH8",
+              "titulo": "Contador 3, 2, 9, 7, 1, 0, 8, 6: video del ejercicio 5"
+            },
+            {
+              "url": "https://youtu.be/WNrSS4RMujA",
+              "titulo": "Entrada en serie: video de planteo"
+            },
+            {
+              "url": "https://youtu.be/32Nifrj8lrg",
+              "titulo": "Ejercicios complementarios 3 y 4: video de planteo"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=lOPADeQ4RM0&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=18&pp=iAQB0gcJCa0JAYcqIYzv",
+              "titulo": "Clase de ejercicios I"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=pj_t_Tf7oPY&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=19&pp=iAQB",
+              "titulo": "Clase de ejercicios II"
+            },
+            {
+              "archivo": "Recursos Extras/EJERCICIOS RESUELTOS DE SECUENCIALES.pdf",
+              "titulo": "Secuenciales: más ejercicios resueltos"
+            },
+            {
+              "archivo": "Recursos Extras/Finales/EJ1_PARCIAL.pdf",
+              "titulo": "Separador de vigas: ejercicio resuelto",
+              "descripcion": "Ejercicio 1 del final del 20-02-2025."
+            },
+            {
+              "archivo": "Recursos Extras/Finales/EJERCICIO_Alarma.pdf",
+              "titulo": "Alarma con temporizador: ejercicio resuelto",
+              "descripcion": "Diagrama de estados y circuito con biestables T."
+            },
+            {
+              "archivo": "Recursos Extras/Finales/Ejercicio 2.pdf",
+              "titulo": "Comparador de dos números en serie: ejercicio resuelto",
+              "descripcion": "Circuito secuencial con dos registros de desplazamiento."
+            },
+            {
+              "archivo": "Recursos Extras/Teoria/ARQ_FinalPractica_Diciembre_2025.pdf",
+              "titulo": "Semáforo con pulsador peatonal: ejercicio resuelto",
+              "descripcion": "Ejercicio 2 del final práctico de diciembre de 2025."
+            }
+          ]
+        },
+        {
+          "titulo": "Comprobar",
+          "items": [
+            {
+              "archivo": "Recursos Extras/Cuestionarios/06-secuenciales.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "04-alu",
+      "bloques": [
+        {
+          "titulo": "Entender",
+          "items": [
+            {
+              "url": "https://www.youtube.com/watch?v=4vzIbbw5kjc&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=20&pp=iAQB",
+              "titulo": "Clase: ALU y suma"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=PbXA3gbA3Bw&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=21&pp=iAQB",
+              "titulo": "Clase: sumadores BCD"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=pVWVH0sLw3Y&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=23&pp=iAQB0gcJCa0JAYcqIYzv",
+              "titulo": "Clase: operaciones y carga forzada"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=e4jHukp62gY&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=24&pp=iAQB",
+              "titulo": "Clase: ALU, memoria central y signo"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=tXEY-9wbM9A&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=25&pp=iAQB",
+              "titulo": "Clase: ALU e introducción a la memoria central"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/4. ALU/ALU-3SumQuinario-BCD.pdf",
+              "titulo": "Presentación: sumador quinario y sumador BCD"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/4. ALU/Carga Forzada.pdf",
+              "titulo": "Presentación: carga forzada con biestables JK, D y T"
+            },
+            {
+              "archivo": "Recursos Extras/Material Propio/04 ALU/2 Multiplicador y divisor - introducción.html"
+            },
+            {
+              "archivo": "Recursos Extras/Material Propio/07 Repaso 2do Parcial (ALU, memoria y UC)/1 Teoría redactada para el parcial.pdf",
+              "titulo": "Teoría redactada: ALU, memoria y unidad de control"
+            },
+            {
+              "archivo": "Recursos Extras/Teoria/U3 NICO.pdf",
+              "titulo": "Apunte de Nico: ALU, memoria y unidad de control"
+            }
+          ]
+        },
+        {
+          "titulo": "Ver cómo funciona",
+          "items": [
+            {
+              "archivo": "Recursos Extras/Material Propio/04 ALU/1 Operador de suma flotante.html"
+            },
+            {
+              "archivo": "Recursos Extras/Material Propio/04 ALU/3 Multiplicador por suma y desplazamiento.html"
+            },
+            {
+              "archivo": "Recursos Extras/Material Propio/04 ALU/4 Multiplicador celular.html"
+            },
+            {
+              "archivo": "Recursos Extras/Material Propio/04 ALU/5 Divisor por resta y desplazamiento.html"
+            }
+          ]
+        },
+        {
+          "titulo": "Practicar",
+          "items": [
+            {
+              "archivo": "Aula Cursado Especial/Archivos/4. ALU/03-Guia ALU.pdf",
+              "titulo": "Guía: ALU"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/4. ALU/ALU-Ejercicio5-Mini ALU.pdf",
+              "titulo": "Mini ALU: ejercicio 5 resuelto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "05-memoria-central",
+      "bloques": [
+        {
+          "titulo": "Entender",
+          "items": [
+            {
+              "url": "https://www.youtube.com/watch?v=tXEY-9wbM9A&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=25&pp=iAQB",
+              "titulo": "Clase: ALU e introducción a la memoria central"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=yhpzvWDRhM4&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=28&pp=iAQB",
+              "titulo": "Clase: memoria central (1 de 2)"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=cVGrX93lEUo&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=29&pp=iAQB",
+              "titulo": "Clase: memoria central (2 de 2)"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/5. Memoria Central/04-IntroMC (1).pdf",
+              "titulo": "Presentación: memoria central, versión completa",
+              "descripcion": "21 páginas: arquitectura, organización y ejercicios."
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/5. Memoria Central/04-IntroMC.pdf",
+              "titulo": "Presentación: memoria central, versión corta",
+              "descripcion": "7 páginas: puntos y organización 2D y 3D, y ejercicio 4."
+            },
+            {
+              "archivo": "Recursos Extras/Material Propio/07 Repaso 2do Parcial (ALU, memoria y UC)/1 Teoría redactada para el parcial.pdf",
+              "titulo": "Teoría redactada: ALU, memoria y unidad de control"
+            },
+            {
+              "archivo": "Recursos Extras/Teoria/U3 NICO.pdf",
+              "titulo": "Apunte de Nico: ALU, memoria y unidad de control"
+            }
+          ]
+        },
+        {
+          "titulo": "Practicar",
+          "items": [
+            {
+              "archivo": "Recursos Extras/Material Propio/05 Memoria Central/1 Tabla de memoria 2D, 2½D y 3D.html"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/5. Memoria Central/04-Guia Memoria Central.pdf",
+              "titulo": "Guía: memoria central"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06-unidad-control",
+      "bloques": [
+        {
+          "titulo": "Entender",
+          "items": [
+            {
+              "url": "https://www.youtube.com/watch?v=2gaW51ybRoI&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=27&pp=iAQB0gcJCa0JAYcqIYzv",
+              "titulo": "Clase: introducción a la unidad de control"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=dwaUTG1oI1U&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=30&pp=iAQB",
+              "titulo": "Clase: unidad de control (1 de 2)"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=PktryKiy6wU&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=31&pp=iAQB",
+              "titulo": "Clase: unidad de control (2 de 2)"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/6. Unidad de Control/05-IntroUC (1).pdf",
+              "titulo": "Presentación: unidad de control"
+            },
+            {
+              "archivo": "Recursos Extras/Material Propio/07 Repaso 2do Parcial (ALU, memoria y UC)/1 Teoría redactada para el parcial.pdf",
+              "titulo": "Teoría redactada: ALU, memoria y unidad de control"
+            },
+            {
+              "archivo": "Recursos Extras/Teoria/U3 NICO.pdf",
+              "titulo": "Apunte de Nico: ALU, memoria y unidad de control"
+            }
+          ]
+        },
+        {
+          "titulo": "Ver cómo funciona",
+          "items": [
+            {
+              "archivo": "Recursos Extras/Material Propio/06 Unidad de Control/1 Distribuidor y secuenciador.html"
+            },
+            {
+              "archivo": "Recursos Extras/Material Propio/06 Unidad de Control/2 Ecuaciones LEC y SRM.html"
+            }
+          ]
+        },
+        {
+          "titulo": "Practicar",
+          "items": [
+            {
+              "archivo": "Aula Cursado Especial/Archivos/6. Unidad de Control/05-GuiaUC.pdf",
+              "titulo": "Guía: unidad de control"
+            },
+            {
+              "archivo": "Recursos Extras/Material Propio/06 Unidad de Control/3 Formato de instrucción - procedimiento.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "07-lenguaje-maquina",
+      "bloques": [
+        {
+          "titulo": "Entender",
+          "items": [
+            {
+              "url": "https://www.youtube.com/watch?v=oI5Oaq6hDw0&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=32&pp=iAQB",
+              "titulo": "Clase: lenguaje de máquina"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=-J-ISd_xBwI&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=33&pp=iAQB",
+              "titulo": "Clase: uso de índices"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=8ReBwVOV19s&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=34&pp=iAQB",
+              "titulo": "Clase: direccionamiento indexado y con base"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=8tbcAhEzNhc&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=35&pp=iAQB",
+              "titulo": "Clase: recorrido de memoria"
+            },
+            {
+              "archivo": "Recursos Extras/Material Propio/08 Lenguaje de Máquina/1 Mapa de lenguaje de máquina.html"
+            },
+            {
+              "archivo": "Recursos Extras/Material Propio/08 Lenguaje de Máquina/2 Teoría explicada - lenguaje de máquina y 8086.html"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/7. Lenguaje de Máquina/06-IntroLengMaquina-05.pdf",
+              "titulo": "Presentación: introducción a lenguaje de máquina"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/7. Lenguaje de Máquina/06-IntroLengMaquina-Multi.pdf",
+              "titulo": "Presentación: multiplicación en lenguaje de máquina"
+            }
+          ]
+        },
+        {
+          "titulo": "Practicar",
+          "items": [
+            {
+              "archivo": "Recursos Extras/Material Propio/08 Lenguaje de Máquina/3 Cómo resolver el ejercicio.html"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/7. Lenguaje de Máquina/06-GuiaLenguajeMaquina.pdf",
+              "titulo": "Guía: lenguaje de máquina"
+            },
+            {
+              "archivo": "Recursos Extras/Material Propio/08 Lenguaje de Máquina/4 Ejercicio resuelto - mayor valor.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "08-assembler",
+      "bloques": [
+        {
+          "titulo": "Entender",
+          "items": [
+            {
+              "url": "https://www.youtube.com/watch?v=trp0d5mtG_A&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=36&t=1088s&pp=iAQB",
+              "titulo": "Clase: procesador 8086 y 8088 (1 de 4)"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=8P1K0NE6PAg&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=37&pp=iAQB",
+              "titulo": "Clase: procesador 8086 (2 de 4)"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=yHmN1IkOMjo&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=38&pp=iAQB",
+              "titulo": "Clase: Assembler e interrupciones (3 de 4)"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=7TzLDVMO8jE&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=39&pp=iAQB",
+              "titulo": "Clase: Assembler (4 de 4)"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/8. Assembler/Presentacion 8086.pdf",
+              "titulo": "Presentación: 8086"
+            },
+            {
+              "archivo": "Recursos Extras/Teoria/8086 resumen propio.pdf",
+              "titulo": "Resumen propio del 8086"
+            },
+            {
+              "archivo": "Recursos Extras/Teoria/Arquitectura 8086.pdf",
+              "titulo": "Arquitectura del 8086, resumida"
+            },
+            {
+              "archivo": "Recursos Extras/Material Propio/09 8086 y Assembler/3 Respuestas de examen del 8086.html"
+            }
+          ]
+        },
+        {
+          "titulo": "Ver cómo funciona",
+          "items": [
+            {
+              "archivo": "Recursos Extras/Material Propio/09 8086 y Assembler/1 Diagrama interactivo del 8086.html"
+            },
+            {
+              "archivo": "Recursos Extras/Material Propio/09 8086 y Assembler/2 Simulador de instrucciones.html"
+            }
+          ]
+        },
+        {
+          "titulo": "Practicar",
+          "items": [
+            {
+              "archivo": "Aula Cursado Especial/Archivos/8. Assembler/Guia de TP Assembler.pdf",
+              "titulo": "Guía: Assembler"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/8. Assembler/EjerciciosResueltos_basicos.pdf",
+              "titulo": "Assembler: ejercicios básicos resueltos"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/8. Assembler/Assembler Ejercicios Resueltos.pdf",
+              "titulo": "Assembler: ejercicios resueltos"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=ei00SzlrtvA&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=40&pp=iAQB0gcJCa0JAYcqIYzv",
+              "titulo": "Clase de ejercicios: control de flujo"
+            },
+            {
+              "archivo": "Recursos Extras/Material Propio/09 8086 y Assembler/6 Assembler - parciales y finales.html"
+            }
+          ]
+        },
+        {
+          "titulo": "Tener a mano",
+          "items": [
+            {
+              "archivo": "Recursos Extras/Material Propio/09 8086 y Assembler/5 Assembler - chuleta.pdf"
+            },
+            {
+              "archivo": "Recursos Extras/Material Propio/09 8086 y Assembler/4 Resumen de instrucciones y saltos.pdf"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/8. Assembler/RESUMEN instrucciones_8086.pdf",
+              "titulo": "Resumen de instrucciones del 8086"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/8. Assembler/RESUMEN DIRECTIVAS (1).xlsx",
+              "titulo": "Resumen de directivas"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/8. Assembler/PartesProgramayModosDir (1).zip",
+              "titulo": "Código: partes del programa y modos de direccionamiento"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/8. Assembler/Ejemplos de Saltos.zip",
+              "titulo": "Código: ejemplos de saltos"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/8. Assembler/Emu8086 Setup (1).zip",
+              "titulo": "Instalador de Emu8086"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/8. Assembler/emu8086.pdf",
+              "titulo": "Manual de Emu8086 (en inglés)"
+            },
+            {
+              "archivo": "Aula Cursado Especial/Archivos/8. Assembler/8086 Material Complementario-20260915.zip",
+              "titulo": "Material complementario del 8086",
+              "descripcion": "Introducción a Emu8086, arquitectura, guía de ensamblador y modos de direccionamiento."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "91-finales-parciales",
+      "bloques": [
+        {
+          "titulo": "Qué toman",
+          "items": [
+            {
+              "archivo": "Recursos Extras/ranking temas  2019 a 2022.pdf",
+              "titulo": "Ranking de temas de teoría, 2019 a 2022",
+              "descripcion": "Cuántas veces se tomó cada tema en finales e integradores."
+            },
+            {
+              "url": "https://claude.ai/artifact/VFch6YUXcjnCFj8DMXtvUR",
+              "titulo": "Final teórico: análisis de 21 exámenes y apunte"
+            }
+          ]
+        },
+        {
+          "titulo": "Finales: enunciados",
+          "items": [
+            {
+              "archivo": "Recursos Extras/Preparar el Final/Final 17-12-2026 - enunciado.html",
+              "titulo": "Final práctico del 17-12-2026"
+            },
+            {
+              "archivo": "Recursos Extras/Finales/PHOTO-2026-02-09-17-45-26(2).jpg",
+              "titulo": "Final del 06-03-2025",
+              "descripcion": "Suma en serie, tabla de memoria y lenguaje de máquina."
+            },
+            {
+              "archivo": "Recursos Extras/Finales/PHOTO-2026-02-09-17-45-26(4).jpg",
+              "titulo": "Final del 27-02-2025",
+              "descripcion": "Assembler, Hamming y cinta transportadora de pelotas."
+            },
+            {
+              "archivo": "Recursos Extras/Finales/PHOTO-2026-02-09-17-45-26.jpg",
+              "titulo": "Final del 20-02-2025",
+              "descripcion": "Separador de vigas, buses y registros, y Assembler."
+            },
+            {
+              "archivo": "Recursos Extras/Finales/PHOTO-2026-02-09-17-45-26(3).jpg",
+              "titulo": "Final del 03-08-2023",
+              "descripcion": "Autómata con dos entradas, Assembler y Hamming."
+            },
+            {
+              "archivo": "Recursos Extras/Finales/PHOTO-2026-02-09-17-45-26(1).jpg",
+              "titulo": "Ejercicio de la alarma (sin fecha)"
+            }
+          ]
+        },
+        {
+          "titulo": "Finales: practicar",
+          "items": [
+            {
+              "archivo": "Recursos Extras/Finales/EJ1_PARCIAL.pdf",
+              "titulo": "Separador de vigas: ejercicio resuelto",
+              "descripcion": "Ejercicio 1 del final del 20-02-2025."
+            },
+            {
+              "archivo": "Recursos Extras/Teoria/ARQ_FinalPractica_Diciembre_2025.pdf",
+              "titulo": "Semáforo con pulsador peatonal: ejercicio resuelto",
+              "descripcion": "Ejercicio 2 del final práctico de diciembre de 2025."
+            },
+            {
+              "archivo": "Recursos Extras/Finales/EJERCICIO_Alarma.pdf",
+              "titulo": "Alarma con temporizador: ejercicio resuelto",
+              "descripcion": "Diagrama de estados y circuito con biestables T."
+            },
+            {
+              "archivo": "Recursos Extras/Finales/Ejercicio 2.pdf",
+              "titulo": "Comparador de dos números en serie: ejercicio resuelto",
+              "descripcion": "Circuito secuencial con dos registros de desplazamiento."
+            },
+            {
+              "archivo": "Recursos Extras/Finales/Ejercicios de Examenes Finales - Arquitectura de Computadoras - By Geradem.pdf",
+              "titulo": "Ejercicios de finales agrupados por tema",
+              "descripcion": "Recopilación de Geradem."
+            },
+            {
+              "url": "https://claude.ai/artifact/Tkhbp2MRymcW7zz9NkbLec",
+              "titulo": "Finales prácticos: 75 ejercicios por tema"
+            },
+            {
+              "url": "https://claude.ai/artifact/FTC3EEscvF89Y3L5U2zQhd",
+              "titulo": "Final: laboratorios, simulacros y flashcards"
+            }
+          ]
+        },
+        {
+          "titulo": "Parciales",
+          "items": [
+            {
+              "archivo": "Recursos Extras/Finales/1er parcial resuelto.pdf",
+              "titulo": "Primer parcial resuelto"
+            },
+            {
+              "archivo": "Recursos Extras/Finales/2do parcial resuelto (1).pdf",
+              "titulo": "Segundo parcial resuelto"
+            },
+            {
+              "archivo": "Recursos Extras/Finales/3er parcial resuelto.pdf",
+              "titulo": "Tercer parcial resuelto"
+            },
+            {
+              "archivo": "Recursos Extras/Finales/09. Compilado 1er parcial.pdf",
+              "titulo": "Primer parcial: enunciados de varios años",
+              "descripcion": "Ojo: dos páginas son de Algoritmos y Estructuras de Datos."
+            },
+            {
+              "archivo": "Recursos Extras/Cuestionarios/07-parciales-anteriores.html"
+            }
+          ]
+        },
+        {
+          "titulo": "Repasar antes del parcial",
+          "items": [
+            {
+              "url": "https://www.youtube.com/watch?v=nAs4gyHMfXY&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=22&pp=iAQB",
+              "titulo": "Clase de repaso para el primer parcial"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=pu6gx_6tR_k&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=26&pp=iAQB",
+              "titulo": "Clase de consulta para el recuperatorio"
+            },
+            {
+              "archivo": "Recursos Extras/Material Propio/07 Repaso 2do Parcial (ALU, memoria y UC)/1 Teoría redactada para el parcial.pdf",
+              "titulo": "Teoría redactada: ALU, memoria y unidad de control"
+            },
+            {
+              "archivo": "Recursos Extras/Material Propio/07 Repaso 2do Parcial (ALU, memoria y UC)/2 Teoría en versión simple.pdf",
+              "titulo": "Teoría en versión simple: ALU, memoria y unidad de control"
+            },
+            {
+              "archivo": "Recursos Extras/Material Propio/07 Repaso 2do Parcial (ALU, memoria y UC)/3 Respuestas cortas.pdf",
+              "titulo": "Respuestas cortas: ALU, memoria y unidad de control"
+            },
+            {
+              "archivo": "Recursos Extras/Material Propio/07 Repaso 2do Parcial (ALU, memoria y UC)/4 Esquema de repaso con palabras clave.html",
+              "titulo": "Esquema de repaso: ALU, memoria y unidad de control"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "90-apuntes-teoria",
+      "bloques": [
+        {
+          "titulo": "Para empezar",
+          "items": [
+            {
+              "archivo": "Recursos Extras/Teoria/Arquitectura - Teoria para final.pdf",
+              "titulo": "Teoría para el final",
+              "descripcion": "60 páginas."
+            },
+            {
+              "archivo": "Recursos Extras/Teoria/APUNTE TEORIA DEFINITIVO (1).pdf",
+              "titulo": "Apunte definitivo",
+              "descripcion": "47 páginas. Compilación de 2015 según el programa."
+            }
+          ]
+        },
+        {
+          "titulo": "Apuntes completos",
+          "items": [
+            {
+              "archivo": "Recursos Extras/Teoria/Apunte Arq de Comp (2019) - Nicolás Alegre.pdf",
+              "titulo": "Apunte de Nicolás Alegre (2019)",
+              "descripcion": "145 páginas."
+            },
+            {
+              "archivo": "Recursos Extras/Teoria/Apunte Arquitectura_Black.pdf",
+              "titulo": "Apunte de Black",
+              "descripcion": "171 páginas."
+            },
+            {
+              "archivo": "Recursos Extras/Teoria/Apunte Arquitectura Aldo.pdf",
+              "titulo": "Apunte de Aldo",
+              "descripcion": "106 páginas."
+            },
+            {
+              "archivo": "Recursos Extras/Teoria/ResumenArqui_majoymartin.pdf",
+              "titulo": "Resumen de Majo y Martín",
+              "descripcion": "144 páginas."
+            },
+            {
+              "archivo": "Recursos Extras/Teoria/ARQUITECTURA - TEORIA.pdf",
+              "titulo": "Teoría completa con listas de videos",
+              "descripcion": "288 páginas."
+            },
+            {
+              "archivo": "Recursos Extras/Teoria/Resumen_final_aco.pdf",
+              "titulo": "Resumen para el final, de UTN Córdoba (2015)",
+              "descripcion": "82 páginas. Es de otra facultad: el programa puede diferir."
+            }
+          ]
+        },
+        {
+          "titulo": "Apuntes por unidad",
+          "items": [
+            {
+              "archivo": "Recursos Extras/Teoria/U1y2 NICO.pdf",
+              "titulo": "Apunte de Nico: introducción, numeración y codificación"
+            },
+            {
+              "archivo": "Recursos Extras/Teoria/U3 NICO.pdf",
+              "titulo": "Apunte de Nico: ALU, memoria y unidad de control"
+            }
+          ]
+        },
+        {
+          "titulo": "Práctica de toda la materia",
+          "items": [
+            {
+              "archivo": "Recursos Extras/GuiaPracticaResueltaArquitectura.pdf",
+              "titulo": "Guía práctica resuelta a mano",
+              "descripcion": "154 páginas escaneadas, 54 MB."
+            }
+          ]
+        },
+        {
+          "titulo": "Versiones en Word para editar",
+          "items": [
+            {
+              "archivo": "Recursos Extras/Teoria/APUNTE TEORIA.docx",
+              "titulo": "Apunte definitivo, en Word"
+            },
+            {
+              "archivo": "Recursos Extras/Teoria/Apunte Arquitectura.docx",
+              "titulo": "Apunte de Aldo, en Word",
+              "descripcion": "Pesa 85 MB."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ocultos": [
+    {
+      "archivo": "Recursos Extras/Finales/1er_PARCIAL.pdf",
+      "motivo": "Idéntico a \"1er parcial resuelto.pdf\" (54 de 54 páginas)."
+    },
+    {
+      "archivo": "Recursos Extras/Ejercicios_LogicaCombinacional.pdf",
+      "motivo": "Sus 14 páginas ya están en \"2do parcial resuelto (1).pdf\"."
+    },
+    {
+      "archivo": "Aula Cursado Especial/Archivos/8. Assembler/Ejemplos de Saltos (1).zip",
+      "motivo": "Copia exacta de \"Ejemplos de Saltos.zip\"."
+    }
+  ]
+}

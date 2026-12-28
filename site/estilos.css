@@ -162,30 +162,6 @@ a { color: inherit; text-decoration: none; }
   text-transform: uppercase;
 }
 
-.miga {
-  margin-left: auto;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  letter-spacing: .07em;
-  color: var(--tenue);
-  text-transform: uppercase;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-.miga a { color: var(--apagado); transition: color .16s; }
-.miga a:hover { color: hsl(var(--senal) 85% 62%); }
-.miga .sep { color: var(--borde-vivo); }
-.miga .act {
-  color: var(--tinta);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 34ch;
-}
-
 /* ============================= Contenedor ============================= */
 
 .envoltura { max-width: var(--shell); margin: 0 auto; padding: 0 26px 96px; }
@@ -847,7 +823,6 @@ tbody tr:hover { background: var(--elevada); }
 @media (max-width: 720px) {
   .envoltura, .top-int { padding-left: 18px; padding-right: 18px; }
   .hero { padding: 48px 0 38px; }
-  .miga .act { display: none; }
   .enc-fila { flex-direction: column; gap: 12px; }
   .enc-num { font-size: 44px; }
   .nav-pies { grid-template-columns: minmax(0, 1fr); }
@@ -868,6 +843,60 @@ tbody tr:hover { background: var(--elevada); }
   /* El nowrap evita el "DE" huerfano, pero abajo de 420px "DE COMPUTADORAS"
      ya no entra en la pantalla: ahi preferimos que corte antes que desbordar. */
   .hero h1 .brillo { white-space: normal; }
+}
+
+/* ===================== Navegación, buscador y atajos ================== */
+
+.nav { display: flex; gap: 4px; margin-left: auto; }
+.nav a {
+  font-size: 13.5px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  color: var(--apagado);
+  white-space: nowrap;
+  transition: color .16s, background .16s;
+}
+.nav a:hover { color: var(--tinta); background: var(--elevada); }
+.nav a[aria-current] { color: var(--tinta); background: var(--elevada); }
+
+.buscador { margin-top: 34px; }
+.buscador label { display: block; font-size: 14px; color: var(--apagado); margin-bottom: 8px; }
+.buscador input {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  color: var(--tinta);
+  background: var(--superficie);
+  border: 1px solid var(--borde-vivo);
+  border-radius: 11px;
+  padding: 14px 16px;
+}
+.buscador input:focus-visible, .nav a:focus-visible, .atajos a:focus-visible, .etapa-temas a:focus-visible {
+  outline: 2px solid hsl(var(--senal) 85% 62%);
+  outline-offset: 2px;
+}
+.buscador .estado { font-size: 14px; color: var(--apagado); margin: 12px 0 0; }
+
+.atajos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.atajos a {
+  font-size: 13.5px;
+  padding: 7px 12px;
+  border: 1px solid var(--borde-vivo);
+  border-radius: 8px;
+  color: var(--apagado);
+}
+.atajos a:hover { color: var(--tinta); background: var(--elevada); }
+.atajos b { color: var(--tinta); font-weight: 600; margin-left: 4px; }
+h2.grupo, #temas { scroll-margin-top: 130px; }
+
+.etapa-temas { display: block; margin-top: 5px; font-size: 13px; font-weight: 400; }
+.etapa-temas a { text-decoration: underline; text-underline-offset: 3px; color: var(--apagado); }
+.etapa-temas a:hover { color: var(--tinta); }
+
+@media (max-width: 720px) {
+  .top-int { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 8px; row-gap: 6px; }
+  .nav { margin: 0 -8px; width: calc(100% + 16px); justify-content: space-between; }
+  .nav a { padding: 7px 8px; }
 }
 
 @media print {

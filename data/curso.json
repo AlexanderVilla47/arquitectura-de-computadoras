@@ -1,7 +1,7 @@
 {
   "curso": "Arquitectura de Computadoras",
   "subtitulo": "UTN FRRE",
-  "generado": "2026-12-28T21:24:55.726Z",
+  "generado": "2026-12-28T21:34:41.491Z",
   "pendientes": [],
   "secciones": [
     {
@@ -137,30 +137,35 @@
           }
         ],
         "critico": {
-          "fuentes": "Orientativo, no es una garantía. Sale del ranking de temas de finales e integradores teóricos 2019-2022, del práctico del final del 17-12-2026 y de la recopilación de ejercicios de finales.",
+          "fuentes": "Orientativo, no es una garantía. La práctica sale de los 5 finales con fecha que están en Exámenes (2023 a 2026). La teoría sale del ranking de finales e integradores 2019-2022.",
           "bloques": [
             {
               "titulo": "1. Práctica del final: lo primero",
               "temas": [
                 {
+                  "tema": "Circuitos secuenciales: estados, tablas y circuito",
+                  "motivo": "En los 5 finales, con 45% en la mayoría",
+                  "seccion": "03-circuitos-secuenciales"
+                },
+                {
                   "tema": "Programar en Assembler 8086",
-                  "motivo": "Ejercicio de 40% en el último final",
+                  "motivo": "En 4 de los 5 finales, con 40% o 45%",
                   "seccion": "08-assembler"
                 },
                 {
-                  "tema": "Registros con biestables RS, T y D",
-                  "motivo": "Ejercicio de 40% en el último final",
-                  "seccion": "03-circuitos-secuenciales"
-                },
-                {
-                  "tema": "Diagrama de estados para detectar secuencias",
-                  "motivo": "Ejercicio de 20% en el último final",
-                  "seccion": "03-circuitos-secuenciales"
-                },
-                {
-                  "tema": "Hamming, BCD, Aiken, Gray y exceso 3",
-                  "motivo": "Se repite en la recopilación de finales",
+                  "tema": "Hamming, con Gray y cambios de base",
+                  "motivo": "En 2 de los 5 finales, con 10%",
                   "seccion": "01-sistemas-numeracion"
+                },
+                {
+                  "tema": "Memoria: compuertas AND y entradas en 2½D y 3D",
+                  "motivo": "En 2 de los 5 finales",
+                  "seccion": "05-memoria-central"
+                },
+                {
+                  "tema": "Lenguaje de máquina: recorrer un intervalo de memoria",
+                  "motivo": "En 1 de los 5 finales, con 45%",
+                  "seccion": "07-lenguaje-maquina"
                 }
               ]
             },
@@ -1189,7 +1194,7 @@
           "titulo": "Poner a 0 y a 1 con biestables D y T",
           "archivo": "Recursos Extras/Material Propio/03 Circuitos Secuenciales/1 Poner a 0 y a 1 con biestables D y T.html",
           "ext": "html",
-          "bytes": 6318,
+          "bytes": 6325,
           "grupo": "Circuitos Secuenciales",
           "descripcion": "Dónde va cada cable para poner a 0 y a 1, con los cuatro circuitos dibujados."
         },
@@ -1198,7 +1203,7 @@
           "titulo": "Operador de suma flotante",
           "archivo": "Recursos Extras/Material Propio/04 ALU/1 Operador de suma flotante.html",
           "ext": "html",
-          "bytes": 36811,
+          "bytes": 36799,
           "grupo": "ALU",
           "descripcion": "Las piezas del circuito y la suma en coma flotante paso a paso, con el diagrama de flujo."
         },
@@ -1207,7 +1212,7 @@
           "titulo": "Multiplicador y divisor - introducción",
           "archivo": "Recursos Extras/Material Propio/04 ALU/2 Multiplicador y divisor - introducción.html",
           "ext": "html",
-          "bytes": 15161,
+          "bytes": 15149,
           "grupo": "ALU",
           "descripcion": "11 × 13 y 13 ÷ 3 resueltos registro por registro, al lado de la cuenta en papel."
         },
@@ -1216,7 +1221,7 @@
           "titulo": "Multiplicador por suma y desplazamiento",
           "archivo": "Recursos Extras/Material Propio/04 ALU/3 Multiplicador por suma y desplazamiento.html",
           "ext": "html",
-          "bytes": 22781,
+          "bytes": 22769,
           "grupo": "ALU",
           "descripcion": "Simulador: cargás dos números y avanzás de a un paso sobre el organigrama."
         },
@@ -1225,7 +1230,7 @@
           "titulo": "Multiplicador celular",
           "archivo": "Recursos Extras/Material Propio/04 ALU/4 Multiplicador celular.html",
           "ext": "html",
-          "bytes": 24491,
+          "bytes": 24479,
           "grupo": "ALU",
           "descripcion": "El circuito con sus AND y sumadores; tocás una pieza y ves qué entra y qué sale."
         },
@@ -1234,7 +1239,7 @@
           "titulo": "Divisor por resta y desplazamiento",
           "archivo": "Recursos Extras/Material Propio/04 ALU/5 Divisor por resta y desplazamiento.html",
           "ext": "html",
-          "bytes": 30883,
+          "bytes": 30871,
           "grupo": "ALU",
           "descripcion": "Simulador con comparador, con restauración y sin restauración."
         },
@@ -1252,7 +1257,7 @@
           "titulo": "Distribuidor y secuenciador",
           "archivo": "Recursos Extras/Material Propio/06 Unidad de Control/1 Distribuidor y secuenciador.html",
           "ext": "html",
-          "bytes": 8378,
+          "bytes": 8377,
           "grupo": "Unidad de Control",
           "descripcion": "Avanzás el reloj y ves qué señales salen en cada fase."
         },
@@ -1261,7 +1266,7 @@
           "titulo": "Ecuaciones LEC y SRM",
           "archivo": "Recursos Extras/Material Propio/06 Unidad de Control/2 Ecuaciones LEC y SRM.html",
           "ext": "html",
-          "bytes": 18607,
+          "bytes": 18606,
           "grupo": "Unidad de Control",
           "descripcion": "Los dos circuitos completos, con cada término de la ecuación explicado."
         },
@@ -1306,7 +1311,7 @@
           "titulo": "Esquema de repaso con palabras clave",
           "archivo": "Recursos Extras/Material Propio/07 Repaso 2do Parcial (ALU, memoria y UC)/4 Esquema de repaso con palabras clave.html",
           "ext": "html",
-          "bytes": 18039,
+          "bytes": 18041,
           "grupo": "Repaso 2do Parcial (ALU, memoria y UC)",
           "descripcion": "Los temas con las claves tapadas, para recitar y marcar los que ya sabés."
         },
@@ -1315,7 +1320,7 @@
           "titulo": "Mapa de lenguaje de máquina",
           "archivo": "Recursos Extras/Material Propio/08 Lenguaje de Máquina/1 Mapa de lenguaje de máquina.html",
           "ext": "html",
-          "bytes": 9535,
+          "bytes": 9536,
           "grupo": "Lenguaje de Máquina",
           "descripcion": "Los cuatro temas de la teoría en un esquema de una página."
         },
@@ -1324,7 +1329,7 @@
           "titulo": "Teoría explicada - lenguaje de máquina y 8086",
           "archivo": "Recursos Extras/Material Propio/08 Lenguaje de Máquina/2 Teoría explicada - lenguaje de máquina y 8086.html",
           "ext": "html",
-          "bytes": 36974,
+          "bytes": 36975,
           "grupo": "Lenguaje de Máquina",
           "descripcion": "Siete temas con esquema, explicación y cómo escribirlos en el examen."
         },
@@ -1333,7 +1338,7 @@
           "titulo": "Cómo resolver el ejercicio",
           "archivo": "Recursos Extras/Material Propio/08 Lenguaje de Máquina/3 Cómo resolver el ejercicio.html",
           "ext": "html",
-          "bytes": 52688,
+          "bytes": 52689,
           "grupo": "Lenguaje de Máquina",
           "descripcion": "Cuentas del intervalo, diagrama, trucos, un parcial resuelto y ejercicios para practicar."
         },
@@ -1351,7 +1356,7 @@
           "titulo": "Diagrama interactivo del 8086",
           "archivo": "Recursos Extras/Material Propio/09 8086 y Assembler/1 Diagrama interactivo del 8086.html",
           "ext": "html",
-          "bytes": 68137,
+          "bytes": 68131,
           "grupo": "8086 y Assembler",
           "descripcion": "Tocás cada componente o flecha y ves qué es; incluye recorridos paso a paso."
         },
@@ -1360,7 +1365,7 @@
           "titulo": "Simulador de instrucciones",
           "archivo": "Recursos Extras/Material Propio/09 8086 y Assembler/2 Simulador de instrucciones.html",
           "ext": "html",
-          "bytes": 54849,
+          "bytes": 54843,
           "grupo": "8086 y Assembler",
           "descripcion": "11 grupos de instrucciones: respuesta de examen, animación y preguntas."
         },
@@ -1369,7 +1374,7 @@
           "titulo": "Respuestas de examen del 8086",
           "archivo": "Recursos Extras/Material Propio/09 8086 y Assembler/3 Respuestas de examen del 8086.html",
           "ext": "html",
-          "bytes": 51073,
+          "bytes": 51067,
           "grupo": "8086 y Assembler",
           "descripcion": "Seis preguntas con el dibujo y el texto que hay que escribir."
         },
@@ -1396,7 +1401,7 @@
           "titulo": "Assembler - parciales y finales",
           "archivo": "Recursos Extras/Material Propio/09 8086 y Assembler/6 Assembler - parciales y finales.html",
           "ext": "html",
-          "bytes": 20308,
+          "bytes": 20302,
           "grupo": "8086 y Assembler",
           "descripcion": "10 consignas con solución y 9 para practicar."
         }
@@ -1416,7 +1421,7 @@
           "titulo": "Final 17-12-2026 - enunciado",
           "archivo": "Recursos Extras/Preparar el Final/Final 17-12-2026 - enunciado.html",
           "ext": "html",
-          "bytes": 5457,
+          "bytes": 5460,
           "descripcion": "Assembler, registro con biestables RS, T y D, y detector de secuencias. Sin resolver."
         },
         {

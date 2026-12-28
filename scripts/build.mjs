@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Genera el sitio estático a partir de data/curso.json.
+// Genera el sitio estático a partir de data/curso.json (qué material hay)
+// y data/organizacion.json (en qué página y bloque va cada cosa).
 //
 //   node scripts/build.mjs
 //
@@ -16,9 +17,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { organizar } from './lib/organizacion.mjs';
 import { RAIZ, esc, hrefDeRuta, tamanoLegible } from './lib/util.mjs';
 
 const ENTRADA = path.join(RAIZ, 'data', 'curso.json');
+const ORGANIZACION = path.join(RAIZ, 'data', 'organizacion.json');
 const SITIO = path.join(RAIZ, 'site');
 const DIR_SECCIONES = path.join(SITIO, 'secciones');
 const README = path.join(RAIZ, 'README.md');
@@ -301,30 +304,6 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: .14em;
   color: var(--tenue);
   text-transform: uppercase;
-}
-
-.miga {
-  margin-left: auto;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  letter-spacing: .07em;
-  color: var(--tenue);
-  text-transform: uppercase;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-.miga a { color: var(--apagado); transition: color .16s; }
-.miga a:hover { color: hsl(var(--senal) 85% 62%); }
-.miga .sep { color: var(--borde-vivo); }
-.miga .act {
-  color: var(--tinta);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 34ch;
 }
 
 /* ============================= Contenedor ============================= */
@@ -988,7 +967,6 @@ tbody tr:hover { background: var(--elevada); }
 @media (max-width: 720px) {
   .envoltura, .top-int { padding-left: 18px; padding-right: 18px; }
   .hero { padding: 48px 0 38px; }
-  .miga .act { display: none; }
   .enc-fila { flex-direction: column; gap: 12px; }
   .enc-num { font-size: 44px; }
   .nav-pies { grid-template-columns: minmax(0, 1fr); }
@@ -1011,6 +989,60 @@ tbody tr:hover { background: var(--elevada); }
   .hero h1 .brillo { white-space: normal; }
 }
 
+/* ===================== Navegación, buscador y atajos ================== */
+
+.nav { display: flex; gap: 4px; margin-left: auto; }
+.nav a {
+  font-size: 13.5px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  color: var(--apagado);
+  white-space: nowrap;
+  transition: color .16s, background .16s;
+}
+.nav a:hover { color: var(--tinta); background: var(--elevada); }
+.nav a[aria-current] { color: var(--tinta); background: var(--elevada); }
+
+.buscador { margin-top: 34px; }
+.buscador label { display: block; font-size: 14px; color: var(--apagado); margin-bottom: 8px; }
+.buscador input {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  color: var(--tinta);
+  background: var(--superficie);
+  border: 1px solid var(--borde-vivo);
+  border-radius: 11px;
+  padding: 14px 16px;
+}
+.buscador input:focus-visible, .nav a:focus-visible, .atajos a:focus-visible, .etapa-temas a:focus-visible {
+  outline: 2px solid hsl(var(--senal) 85% 62%);
+  outline-offset: 2px;
+}
+.buscador .estado { font-size: 14px; color: var(--apagado); margin: 12px 0 0; }
+
+.atajos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.atajos a {
+  font-size: 13.5px;
+  padding: 7px 12px;
+  border: 1px solid var(--borde-vivo);
+  border-radius: 8px;
+  color: var(--apagado);
+}
+.atajos a:hover { color: var(--tinta); background: var(--elevada); }
+.atajos b { color: var(--tinta); font-weight: 600; margin-left: 4px; }
+h2.grupo, #temas { scroll-margin-top: 130px; }
+
+.etapa-temas { display: block; margin-top: 5px; font-size: 13px; font-weight: 400; }
+.etapa-temas a { text-decoration: underline; text-underline-offset: 3px; color: var(--apagado); }
+.etapa-temas a:hover { color: var(--tinta); }
+
+@media (max-width: 720px) {
+  .top-int { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 8px; row-gap: 6px; }
+  .nav { margin: 0 -8px; width: calc(100% + 16px); justify-content: space-between; }
+  .nav a { padding: 7px 8px; }
+}
+
 @media print {
   .malla, .resplandor, .top, .nav-pies { display: none; }
   body { background: #fff; color: #000; }
@@ -1030,7 +1062,21 @@ const LOGO = ICONOS.chip;
  */
 const aArchivo = (subida, ruta) => hrefDeRuta(subida + ruta);
 
-function pagina({ titulo, subida, miga, cuerpo, matiz = 186 }) {
+const ENTRADAS = [
+  { id: '00-roadmap', nombre: 'Roadmap', href: 'secciones/00-roadmap.html' },
+  { id: 'temas', nombre: 'Temas', href: 'index.html#temas' },
+  { id: '91-finales-parciales', nombre: 'Exámenes', href: 'secciones/91-finales-parciales.html' },
+  { id: '90-apuntes-teoria', nombre: 'Apuntes', href: 'secciones/90-apuntes-teoria.html' },
+];
+
+function navegacion(subida, activa) {
+  return `<nav class="nav" aria-label="Principal">${ENTRADAS.map(
+    (e) =>
+      `<a href="${subida}site/${e.href}"${e.id === activa ? ' aria-current="page"' : ''}>${esc(e.nombre)}</a>`,
+  ).join('')}</nav>`;
+}
+
+function pagina({ titulo, subida, activa, cuerpo, matiz = 186 }) {
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -1053,14 +1099,14 @@ function pagina({ titulo, subida, miga, cuerpo, matiz = 186 }) {
         <span class="marca-sub">UTN FRRE</span>
       </span>
     </a>
-    ${miga ? `<nav class="miga">${miga}</nav>` : ''}
+    ${navegacion(subida, activa)}
   </div>
 </header>
 
 <main class="envoltura${cuerpo.angosta ? ' angosta' : ''}">
 ${cuerpo.html}
   <footer class="pie-sitio">
-    <span>Material de cursado · UTN FRRE</span>
+    <span>Arquitectura de Computadoras · UTN FRRE</span>
   </footer>
 </main>
 </body>
@@ -1149,27 +1195,18 @@ function fila(item, subida, indice) {
 // Render de secciones
 // ---------------------------------------------------------------------------
 
-/**
- * Qué tiene adentro una sección, en una línea. Lo usan la portada y el
- * encabezado de la sección, y cada tipo se cuenta con su propia unidad:
- * semanas el cronograma, preguntas los bancos, archivos el resto.
- */
+/** Qué tiene adentro una página, en una línea. */
 function conteoDe(seccion) {
   if (seccion.tipo === 'cronograma') return `${seccion.datos.filas.length} etapas`;
 
   const vivos = seccion.items.filter((i) => !i.faltante);
-
-  if (seccion.tipo === 'cuestionarios') {
-    const bancos = vivos.length;
-    const preguntas = vivos.reduce((suma, i) => suma + (i.preguntas ?? 0), 0);
-    return `${bancos} banco${bancos === 1 ? '' : 's'}  ·  ${preguntas} preguntas`;
-  }
-
-  const archivos = vivos.filter((i) => i.archivo).length;
-  const enlaces = seccion.items.filter((i) => i.url).length;
+  const videos = vivos.filter((i) => i.tipo === 'video').length;
+  const otros = vivos.filter((i) => i.tipo !== 'video' && i.tipo !== 'cuestionario').length;
+  const preguntas = vivos.reduce((suma, i) => suma + (i.preguntas ?? 0), 0);
   return [
-    archivos ? `${archivos} archivo${archivos === 1 ? '' : 's'}` : null,
-    enlaces ? `${enlaces} enlace${enlaces === 1 ? '' : 's'}` : null,
+    videos ? `${videos} video${videos === 1 ? '' : 's'}` : null,
+    otros ? `${otros} material${otros === 1 ? '' : 'es'}` : null,
+    preguntas ? `${preguntas} preguntas` : null,
   ]
     .filter(Boolean)
     .join('  ·  ');
@@ -1197,12 +1234,20 @@ function encabezadoSeccion(seccion) {
   </header>`;
 }
 
-function cuerpoCronograma(seccion) {
+function cuerpoCronograma(seccion, temas, etapas) {
   const d = seccion.datos;
 
   const pastillas = d.meta
     .map((m) => `<span class="pastilla">${esc(m.etiqueta)} <b>${esc(m.valor)}</b></span>`)
     .join('\n      ');
+
+  const nombres = new Map(temas.map((t) => [t.id, t.nombre]));
+  const enlacesATemas = (ids = []) => {
+    const enlaces = ids
+      .filter((id) => nombres.has(id))
+      .map((id) => `<a href="${encodeURIComponent(id)}.html">${esc(nombres.get(id))}</a>`);
+    return enlaces.length ? `<span class="etapa-temas">Ir a ${enlaces.join(' y ')}</span>` : '';
+  };
 
   const total = d.filas.length;
   const filas = d.filas
@@ -1212,7 +1257,7 @@ function cuerpoCronograma(seccion) {
       const tag = f.videos > 1 ? `<span class="tag-video">${f.videos} videos</span>` : '';
       return `        <tr style="--h:${h}">
           <td class="celda-sem"><span class="sem">${f.semana}</span></td>
-          <td class="unidad">${esc(f.unidad)}</td>
+          <td class="unidad">${esc(f.unidad)}${enlacesATemas(etapas[f.semana])}</td>
           <td class="teoria">${esc(f.teoria)}${tag}</td>
           <td class="practica">${esc(f.practica)}</td>
         </tr>`;
@@ -1221,7 +1266,7 @@ function cuerpoCronograma(seccion) {
 
   return `${pastillas ? `    <div class="meta-crono">\n      ${pastillas}\n    </div>` : ''}
     <h2 class="crono-tit" id="completo">Roadmap completo</h2>
-    <p class="crono-nota">Sin plazos: avanzá etapa por etapa, a tu ritmo.${d.critico ? ' <a href="#critico">¿Poco tiempo? Mirá el roadmap crítico.</a>' : ''}</p>
+    <p class="crono-nota">Sin plazos: avanzá etapa por etapa, a tu ritmo.${d.critico ? ' <a href="#critico">¿Poco tiempo? Mirá el roadmap crítico.</a>' : ''} <a href="00-videos-teoria.html">Ver todos los videos en orden.</a></p>
     <div class="tabla-caja">
       <table>
         <thead><tr>${d.encabezados.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
@@ -1256,73 +1301,90 @@ ${temas}
 ${bloques}`;
 }
 
-function cuerpoItems(seccion, subida) {
+/** Bloques de una página, con atajos arriba para saltar a cada uno. */
+function cuerpoBloques(seccion, subida) {
   if (!seccion.items.length) {
     return `    <p class="vacio">Todavía no hay material en esta sección.</p>`;
   }
-
   const numerar = seccion.tipo === 'videos';
-  const usaGrupos = seccion.items.some((i) => i.grupo);
+  const h = matizDe(seccion);
 
-  if (!usaGrupos) {
-    return `    <ul class="lista">
-${seccion.items.map((i) => fila(i, subida)).join('\n')}
-    </ul>`;
-  }
-
-  const porGrupo = new Map();
-  for (const item of seccion.items) {
-    const g = item.grupo ?? '';
-    if (!porGrupo.has(g)) porGrupo.set(g, []);
-    porGrupo.get(g).push(item);
-  }
-
-  const total = porGrupo.size;
-  return [...porGrupo]
-    .map(([g, items], i) => {
-      const h = Math.round(186 + (104 * i) / Math.max(1, total - 1));
-      return `    ${g ? `<div class="grupo" style="--h:${h}">${esc(g)}</div>` : ''}
+  const atajos = seccion.bloques
+    .map((b, i) => `<a href="#b${i + 1}">${esc(b.titulo)}<b>${b.items.length}</b></a>`)
+    .join('');
+  const bloques = seccion.bloques
+    .map(
+      (b, i) => `    <h2 class="grupo" id="b${i + 1}" style="--h:${h}">${esc(b.titulo)}</h2>
     <ul class="lista">
-${items.map((it) => fila(it, subida, numerar ? it.n : null)).join('\n')}
-    </ul>`;
-    })
+${b.items.map((it) => fila(it, subida, numerar ? it.n : null)).join('\n')}
+    </ul>`,
+    )
     .join('\n');
+
+  return `${seccion.bloques.length > 1 ? `    <nav class="atajos" aria-label="En esta página">${atajos}</nav>\n` : ''}${bloques}`;
 }
 
-function paginaSeccion(seccion, vecinos) {
+function paginaSeccion(seccion, { anterior, siguiente } = {}, contexto) {
   const subida = '../../';
-  const matiz = matizDe(seccion);
 
   const cuerpo =
     seccion.tipo === 'cronograma'
-      ? cuerpoCronograma(seccion)
-      : cuerpoItems(seccion, subida);
+      ? cuerpoCronograma(seccion, contexto.temas, contexto.etapas)
+      : cuerpoBloques(seccion, subida);
 
   const salto = (s, lado) =>
     s
       ? `<a class="salto ${lado === 'der' ? 'der' : ''}" href="${encodeURIComponent(s.id)}.html">
-      <span class="etq">${lado === 'der' ? 'Siguiente →' : '← Anterior'}</span>
+      <span class="etq">${lado === 'der' ? 'Tema siguiente →' : '← Tema anterior'}</span>
       <span class="nom">${esc(s.titulo)}</span>
     </a>`
       : '<span class="hueco"></span>';
+  const saltos =
+    anterior || siguiente
+      ? `
+  <nav class="nav-pies" aria-label="Otros temas">
+    ${salto(anterior, 'izq')}
+    ${salto(siguiente, 'der')}
+  </nav>`
+      : '';
 
   return pagina({
     titulo: `${seccion.titulo} · Arquitectura de Computadoras`,
     subida,
-    matiz,
-    miga: `<a href="${subida}site/index.html">Inicio</a><span class="sep">/</span><span class="act">${esc(seccion.titulo)}</span>`,
+    matiz: matizDe(seccion),
+    activa: seccion.grupo === 'unidades' ? 'temas' : seccion.id,
     cuerpo: {
       angosta: true,
       html: `${encabezadoSeccion(seccion)}
   <section>
 ${cuerpo}
-  </section>
-  <nav class="nav-pies">
-    ${salto(vecinos.anterior, 'izq')}
-    ${salto(vecinos.siguiente, 'der')}
-  </nav>`,
+  </section>${saltos}`,
     },
   });
+}
+
+/** Direcciones de la organización anterior: que un link guardado no se rompa. */
+const REDIRECCIONES = {
+  '00-cronograma': '00-roadmap.html',
+  '92-practica-extra': '../index.html#temas',
+  '93-cuestionarios': '../index.html#temas',
+  '94-material-propio': '../index.html#temas',
+  '95-preparar-final': '91-finales-parciales.html',
+};
+
+function paginaRedireccion(destino) {
+  return `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="0; url=${destino}">
+<title>Arquitectura de Computadoras</title>
+</head>
+<body>
+<p>Esta página se mudó. <a href="${destino}">Ir a la nueva ubicación</a>.</p>
+</body>
+</html>
+`;
 }
 
 // ---------------------------------------------------------------------------
@@ -1348,10 +1410,10 @@ function tarjetaSeccion(seccion, retardo) {
     </a>`;
 }
 
-function bloque(titulo, nota, secciones, columnas, baseRetardo) {
+function bloque(titulo, nota, secciones, columnas, baseRetardo, id = '') {
   if (!secciones.length) return '';
   return `  <section class="bloque">
-    <div class="bloque-tit">
+    <div class="bloque-tit"${id ? ` id="${id}"` : ''}>
       <h2>${esc(titulo)}</h2>
       ${nota ? `<span class="nota">${esc(nota)}</span>` : ''}
     </div>
@@ -1361,35 +1423,102 @@ ${secciones.map((s, i) => tarjetaSeccion(s, baseRetardo + i * 55)).join('\n')}
   </section>`;
 }
 
-function paginaIndice(curso) {
-  const por = (g) => curso.secciones.filter((s) => s.grupo === g);
-  const unidades = por('unidades');
-  const inicio = por('inicio');
-  const extras = por('extras');
+/** Lo que recorre el buscador: cada material una vez, con todos sus lugares. */
+function indiceDeBusqueda(paginas) {
+  const entradas = new Map();
+  for (const p of paginas) {
+    entradas.set(p.id, { t: p.nombre, l: 'Página', u: `secciones/${p.id}.html`, k: '' });
+    for (const b of p.bloques ?? []) {
+      for (const i of b.items) {
+        if (i.faltante) continue;
+        const u = i.url ?? aArchivo('../', i.archivo);
+        const lugar = `${p.nombre} › ${b.titulo}`;
+        const previa = entradas.get(u);
+        // La lista completa de videos repite lo que ya está en cada tema.
+        if (previa && p.tipo === 'videos') continue;
+        if (previa) previa.l += ` / ${lugar}`;
+        else entradas.set(u, { t: i.titulo, l: lugar, u, k: `${i.descripcion ?? ''} ${i.original ?? ''}`.trim() });
+      }
+    }
+  }
+  // "<" escapado: un título no puede cerrar la etiqueta <script>.
+  return JSON.stringify([...entradas.values()]).replace(/</g, '\\u003c');
+}
 
-  // Los bancos son archivos en el disco, pero no material para bajar: cuentan
-  // como preguntas, no como archivos.
-  const archivos = curso.secciones.flatMap((s) =>
-    s.items.filter((i) => i.archivo && !i.faltante && i.tipo !== 'cuestionario'),
-  );
-  const videos = curso.secciones.flatMap((s) => s.items.filter((i) => i.tipo === 'video'));
-  const preguntas = curso.secciones
-    .flatMap((s) => s.items.filter((i) => !i.faltante))
-    .reduce((suma, i) => suma + (i.preguntas ?? 0), 0);
-  const etapas =
-    curso.secciones.find((s) => s.tipo === 'cronograma')?.datos.filas.length ?? 0;
+const BUSCADOR = `
+(function () {
+  var datos = JSON.parse(document.getElementById('indice').textContent);
+  var campo = document.getElementById('buscar');
+  var lista = document.getElementById('resultados');
+  var estado = document.getElementById('estado');
+  var MAXIMO = 20;
+  function plano(t) { return t.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase(); }
+  datos.forEach(function (d) { d.tp = plano(d.t); d.todo = plano(d.t + ' ' + d.l + ' ' + d.k); });
+  function nodo(clase, texto) {
+    var n = document.createElement('span');
+    n.className = clase;
+    n.textContent = texto;
+    return n;
+  }
+  function buscar() {
+    var palabras = plano(campo.value).split(/\\s+/).filter(Boolean);
+    lista.textContent = '';
+    if (!palabras.length) { estado.textContent = ''; return; }
+    var hallados = datos.filter(function (d) {
+      return palabras.every(function (p) { return d.todo.indexOf(p) >= 0; });
+    });
+    function puntos(d) { return palabras.filter(function (p) { return d.tp.indexOf(p) >= 0; }).length; }
+    hallados.sort(function (a, b) { return puntos(b) - puntos(a); });
+    estado.textContent = !hallados.length
+      ? 'No hay resultados. Probá con otra palabra, por ejemplo: Hamming, biestables o memoria.'
+      : hallados.length > MAXIMO
+        ? 'Se muestran ' + MAXIMO + ' de ' + hallados.length + ' resultados. Agregá otra palabra para afinar.'
+        : hallados.length + (hallados.length === 1 ? ' resultado' : ' resultados');
+    hallados.slice(0, MAXIMO).forEach(function (d) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.className = 'fila';
+      a.href = d.u;
+      if (/^https?:/.test(d.u)) { a.target = '_blank'; a.rel = 'noopener'; }
+      var cuerpo = nodo('fila-cuerpo', '');
+      cuerpo.appendChild(nodo('fila-nom', d.t));
+      cuerpo.appendChild(nodo('fila-desc', d.l));
+      a.appendChild(cuerpo);
+      li.appendChild(a);
+      lista.appendChild(li);
+    });
+  }
+  campo.addEventListener('input', buscar);
+  buscar();
+})();
+`;
+
+function paginaIndice(curso, paginas) {
+  const temas = paginas.filter((p) => p.grupo === 'unidades');
+  const guias = ENTRADAS.map((e) => paginas.find((p) => p.id === e.id)).filter(Boolean);
+
+  // Un material puede figurar en dos páginas: se cuenta una sola vez.
+  const unicos = [
+    ...new Map(
+      paginas
+        .flatMap((p) => p.items)
+        .filter((i) => !i.faltante)
+        .map((i) => [i.archivo ?? i.url, i]),
+    ).values(),
+  ];
+  const videos = unicos.filter((i) => i.tipo === 'video').length;
+  const materiales = unicos.filter((i) => i.tipo !== 'video' && i.tipo !== 'cuestionario').length;
+  const preguntas = unicos.reduce((suma, i) => suma + (i.preguntas ?? 0), 0);
 
   const lecturas = [
-    [String(unidades.length).padStart(2, '0'), 'Unidades'],
-    [String(archivos.length), 'Archivos'],
-    [String(videos.length), 'Videos'],
-    preguntas ? [String(preguntas), 'Preguntas'] : null,
-    [String(etapas), 'Etapas'],
+    [temas.length, 'Temas'],
+    [videos, 'Videos'],
+    [materiales, 'Materiales'],
+    [preguntas, 'Preguntas'],
   ]
-    .filter(Boolean)
     .map(
       ([v, e]) =>
-        `      <div class="lectura-celda"><div class="val">${esc(v)}</div><div class="etq">${esc(e)}</div></div>`,
+        `      <div class="lectura-celda"><div class="val">${v}</div><div class="etq">${esc(e)}</div></div>`,
     )
     .join('\n');
 
@@ -1397,23 +1526,28 @@ function paginaIndice(curso) {
     titulo: `${curso.curso} · Aula`,
     subida: '../',
     matiz: 186,
-    miga: '',
     cuerpo: {
       angosta: false,
       html: `  <section class="hero">
     <div class="kicker">UTN FRRE</div>
     <h1>Arquitectura<br><span class="brillo">de Computadoras</span></h1>
-    <p>Todo el material del cursado en un solo lugar: un roadmap para avanzar a tu ritmo, las clases en video, las ocho unidades con sus guías y prácticos, y los cuestionarios para practicar el parcial.</p>
+    <p>Elegí un tema y encontrá todo junto: videos, teoría, simuladores, guías resueltas y cuestionarios. Si no sabés por dónde arrancar, seguí el roadmap a tu ritmo.</p>
+    <div class="buscador" role="search">
+      <label for="buscar">Buscar en todo el material</label>
+      <input id="buscar" type="search" autocomplete="off" placeholder="Hamming, biestables, final 2025…">
+      <p class="estado" id="estado" role="status"></p>
+      <ul class="lista" id="resultados"></ul>
+    </div>
     <div class="lecturas">
 ${lecturas}
     </div>
   </section>
 
-${bloque('Para empezar', 'Roadmap y clases', inicio, 'dos', 120)}
+${bloque('Temas', 'Todo lo de cada tema, junto', temas, 'tres', 120, 'temas')}
 
-${bloque('Unidades', 'Material del cursado', unidades, 'tres', 240)}
-
-${bloque('Recursos Extras', 'Apuntes, finales, práctica y cuestionarios', extras, 'tres', 420)}`,
+${bloque('Para organizarte', 'Qué estudiar y con qué practicar', guias, 'tres', 240)}
+<script type="application/json" id="indice">${indiceDeBusqueda(paginas)}</script>
+<script>${BUSCADOR}</script>`,
     },
   });
 }
@@ -1425,44 +1559,29 @@ ${bloque('Recursos Extras', 'Apuntes, finales, práctica y cuestionarios', extra
 const MARCA_INICIO = '<!-- INDICE:INICIO -->';
 const MARCA_FIN = '<!-- INDICE:FIN -->';
 
-function indiceMarkdown(curso) {
+function indiceMarkdown(paginas) {
   const lineas = ['', '_Generado por `npm run build` — no lo edites a mano._', ''];
 
-  for (const grupo of ['inicio', 'unidades', 'extras']) {
-    const secciones = curso.secciones.filter((s) => s.grupo === grupo);
-    if (!secciones.length) continue;
-
-    const nombre = {
-      inicio: 'Para empezar',
-      unidades: 'Unidades',
-      extras: 'Recursos Extras',
-    }[grupo];
-    lineas.push(`### ${nombre}`, '');
-
-    for (const s of secciones) {
-      const sub = s.subtitulo ? ` — _${s.subtitulo}_` : '';
-      lineas.push('<details>', `<summary><b>${s.titulo}</b>${sub}</summary>`, '');
-
-      if (s.tipo === 'cronograma') {
-        lineas.push(`Roadmap completo de ${s.datos.filas.length} etapas y versión crítica.`, '');
-      } else if (!s.items.length) {
-        lineas.push('_Sin material cargado._', '');
-      } else {
-        for (const i of s.items) {
-          const destino = i.url ?? hrefDeRuta(i.archivo);
-          const marca = i.faltante ? ' ⚠️ _(falta el archivo)_' : '';
-          lineas.push(`- [${i.titulo}](${destino})${marca}`);
-        }
-        lineas.push('');
-      }
-      lineas.push('</details>', '');
+  for (const p of paginas) {
+    lineas.push('<details>', `<summary><b>${esc(p.titulo)}</b></summary>`, '');
+    if (p.tipo === 'cronograma') {
+      lineas.push(`Roadmap completo de ${p.datos.filas.length} etapas y versión crítica.`, '');
     }
+    for (const b of p.bloques ?? []) {
+      lineas.push(`**${b.titulo}**`, '');
+      for (const i of b.items) {
+        const marca = i.faltante ? ' ⚠️ _(falta el archivo)_' : '';
+        lineas.push(`- [${i.titulo}](${i.url ?? hrefDeRuta(i.archivo)})${marca}`);
+      }
+      lineas.push('');
+    }
+    lineas.push('</details>', '');
   }
 
   return lineas.join('\n');
 }
 
-function actualizarReadme(curso) {
+function actualizarReadme(paginas) {
   if (!fs.existsSync(README)) return false;
 
   const texto = fs.readFileSync(README, 'utf8');
@@ -1472,7 +1591,7 @@ function actualizarReadme(curso) {
 
   fs.writeFileSync(
     README,
-    texto.slice(0, i + MARCA_INICIO.length) + indiceMarkdown(curso) + texto.slice(f),
+    texto.slice(0, i + MARCA_INICIO.length) + indiceMarkdown(paginas) + texto.slice(f),
     'utf8',
   );
   return true;
@@ -1489,17 +1608,25 @@ function main() {
   }
   const curso = JSON.parse(fs.readFileSync(ENTRADA, 'utf8'));
 
+  const organizacion = JSON.parse(fs.readFileSync(ORGANIZACION, 'utf8'));
+  const { paginas, avisos } = organizar(curso, organizacion);
+  const temas = paginas.filter((p) => p.grupo === 'unidades');
+
   fs.mkdirSync(DIR_SECCIONES, { recursive: true });
   fs.writeFileSync(path.join(SITIO, 'estilos.css'), CSS, 'utf8');
-  fs.writeFileSync(path.join(SITIO, 'index.html'), paginaIndice(curso), 'utf8');
+  fs.writeFileSync(path.join(SITIO, 'index.html'), paginaIndice(curso, paginas), 'utf8');
 
-  const orden = curso.secciones;
-  for (let i = 0; i < orden.length; i++) {
+  for (const p of paginas) {
+    const i = temas.indexOf(p);
+    const vecinos = i < 0 ? {} : { anterior: temas[i - 1], siguiente: temas[i + 1] };
     fs.writeFileSync(
-      path.join(DIR_SECCIONES, `${orden[i].id}.html`),
-      paginaSeccion(orden[i], { anterior: orden[i - 1], siguiente: orden[i + 1] }),
+      path.join(DIR_SECCIONES, `${p.id}.html`),
+      paginaSeccion(p, vecinos, { temas, etapas: organizacion.etapas ?? {} }),
       'utf8',
     );
+  }
+  for (const [id, destino] of Object.entries(REDIRECCIONES)) {
+    fs.writeFileSync(path.join(DIR_SECCIONES, `${id}.html`), paginaRedireccion(destino), 'utf8');
   }
 
   // GitHub Pages sirve desde la raíz del repo: sin esto habría que entrar a
@@ -1522,15 +1649,17 @@ function main() {
     'utf8',
   );
 
-  const readmeOk = actualizarReadme(curso);
+  const readmeOk = actualizarReadme(paginas);
 
   console.log('\nSitio generado en site/');
   console.log('  index.html             (redireccion para GitHub Pages)');
   console.log('  site/index.html');
   console.log('  site/estilos.css');
-  console.log(`  site/secciones/*.html  (${orden.length} páginas)`);
+  console.log(`  site/secciones/*.html  (${paginas.length} páginas)`);
   console.log(`  README.md              ${readmeOk ? 'índice actualizado' : '(sin marcadores, no se tocó)'}`);
   console.log('\nAbrilo con doble clic en site/index.html\n');
+
+  for (const aviso of avisos) console.log(`  ⚠ ${aviso}`);
 }
 
 main();
