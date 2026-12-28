@@ -30,11 +30,11 @@
         },
         {
           "titulo": "Multiplicación",
-          "nota": "Con esquema y lenguaje de máquina"
+          "nota": "Hay varios modelos: estudiá todos, con esquema y lenguaje de máquina"
         },
         {
           "titulo": "División",
-          "nota": "Con esquema y lenguaje de máquina"
+          "nota": "Hay varios modelos: estudiá todos, con esquema y lenguaje de máquina"
         }
       ]
     },
@@ -61,7 +61,10 @@
           "titulo": "Ecuaciones LEC, SRM y EAC"
         },
         {
-          "titulo": "Secuenciador microprogramado y Wilkes"
+          "titulo": "Secuenciador: cableado vs. microprogramado"
+        },
+        {
+          "titulo": "Modelo de Wilkes"
         },
         {
           "titulo": "CISC y RISC: comparación"
