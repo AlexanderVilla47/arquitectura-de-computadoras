@@ -1223,6 +1223,22 @@ Recorrer un vector precargado de 10 elementos, determinar cuáles corresponden a
 - Vector de 12 elementos precargados: mostrar la suma de los mayores que 2, con un texto descriptivo (tercer parcial).
 - Ingresar base y exponente y calcular la potencia; avisar si no entra en 16 bits (2023).
 
+## Leer dos números: el mayor y si es múltiplo del menor
+@P Cuarto parcial, según la guía de la práctica [asm]
+Ingresar dos números por teclado, indicar cuál es el mayor y si es múltiplo del menor.
+
+## Contar los elementos con ceros en los bits 0, 1, 4 y 5
+@P Cuarto parcial, según la guía de la práctica (ej. 11) [asm]
+Recorrer un vector precargado, copiar a otro vector los elementos que tienen en 0 los bits 0, 1, 4 y 5, y mostrar cuántos son. Se resuelve con la máscara `33h` y AND.
+
+## Indicar el modo de direccionamiento de cada instrucción
+@P Cuarto parcial, según la guía de la práctica
+Dado un programa ya escrito, indicar el modo de direccionamiento de cada línea: inmediato (`mov cx, 8FFFh`), registro (`mov bx, ax`), directo (`mov [1FFAh], cx`), indirecto por registro (`mov ax, [bx]`), relativo a base (`mov dx, [bx+05]`), indexado (`mov [si+3], dx`) e indexado respecto a una base (`mov [bx+si+5], dx`).
+
+## Copiar los pares de un vector ingresado
+@P Tercer parcial, 09-12-2026 [asm]
+Leer por teclado un vector de 10 elementos numéricos, copiar solo los pares a un segundo vector (el cero es par) e imprimir el vector resultante.
+
 # Assembler para microcontroladores PIC 16C84
 
 > Todos los finales con fecha desde 2022 que tenemos piden Assembler 8086, no PIC. Pedido típico: diagrama de flujo, programa comentado y contenidos de W, FSR y PCL al terminar.
@@ -1359,3 +1375,14 @@ El programa recorre [0x10; 0x2F] y deja en 0x0C la suma de los contenidos de las
 - Modelo de Wilkes. 06-12-2014, tema 1 (20%) [p3:23]
 - Entorno del secuenciador: explicar cada parte. 2016, tema 1 [p3:26]
 - Codificación de las microinstrucciones. 2016, tema 2 [p3:26]
+
+## Arquitectura del 8086
+@F Finales, según lo contado por estudiantes del cursado especial
+@P Tercer parcial, 09-12-2026
+- Dibujar el diagrama en bloques completo del 8086 y explicar cada una de sus partes. Finales, según estudiantes: es lo primero que pide.
+- Registros de segmento: cómo funcionan y cómo arman la dirección (segmento × 10h + desplazamiento). Finales, según estudiantes.
+- Cola de instrucciones y prefetch. Finales, según estudiantes.
+- Registros SP, BP, SI y DI. Finales, según estudiantes.
+- Instrucciones PUSH y POP: cómo funcionan, con un ejemplo. Finales, según estudiantes: "siempre las pregunta".
+- Instrucción JGE: qué tipo de salto es y cómo decide si salta (SF = OF). Finales, según estudiantes.
+- Registros de segmento, apuntadores y de propósito general: objetivo, operación, funcionamiento dentro de la arquitectura y tamaño de cada uno. Tercer parcial, 09-12-2026.
