@@ -4,8 +4,8 @@
     "teoria": [
       {
         "titulo": "Con los videos del profe",
-        "texto": "Muchos estudian la teoría así. Están todos, y más abajo los tenés en orden.",
-        "enlace": "#videos",
+        "texto": "Muchos estudian la teoría así. Están todos, en orden, en su propia sección.",
+        "enlace": "00-videos-teoria.html",
         "accion": "Ver los videos"
       },
       {
@@ -79,8 +79,33 @@
           "antes": "Índices y direccionamiento"
         }
       ],
-      "aviso": "**Ojo con el cambio:** en los finales de octubre y diciembre de 2026 el secuencial bajó a 10 y 20%, y pidieron solo el diagrama de estados. Antes valía 40 o 45%, con el circuito completo.",
-      "teoria": "Empezá por [lo que le encanta tomar a Mauro](#critico) y preparalo para explicarlo y dibujarlo de memoria. Cuando eso salga, completá con el resto del roadmap.",
+      "teoria": "Empezá por [lo que le encanta tomar a Mauro](#critico) y preparalo para explicarlo y dibujarlo de memoria. Después completá **de atrás para adelante**: lo último de la materia es lo más importante.",
+      "teoria_orden": [
+        {
+          "titulo": "Canales",
+          "texto": "Enlace programado y programa de canal."
+        },
+        {
+          "titulo": "Lenguaje de máquina",
+          "texto": "Recorrer un intervalo, índices y direccionamiento."
+        },
+        {
+          "titulo": "Unidad de control",
+          "texto": "Los cronogramas de las instrucciones. De las ecuaciones no toman más que LEC, SRM y EAC, que ya están en la lista de Mauro."
+        },
+        {
+          "titulo": "Memoria central",
+          "texto": "Lo que no está en la lista de Mauro: clasificación, organización y direccionamiento."
+        },
+        {
+          "titulo": "ALU, secuenciales y Boole",
+          "texto": "En ese orden, también lo que no está en la lista."
+        },
+        {
+          "titulo": "Unidad 1",
+          "texto": "Lo único que te puede sorprender son las generaciones de computadoras."
+        }
+      ],
       "ritmo": "No dejes la teoría para lo último: cada día, un rato de teoría y un ejercicio completo de práctica. La última semana, solo simulacros y repaso de esquemas."
     }
   },

@@ -288,6 +288,7 @@ a { color: inherit; text-decoration: none; }
 .rejilla { display: grid; gap: 14px; }
 .rejilla.dos { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
 .rejilla.tres { grid-template-columns: repeat(auto-fit, minmax(min(268px, 100%), 1fr)); }
+.rejilla.pares { grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); }
 
 .tarjeta {
   --h: var(--senal);
@@ -649,7 +650,6 @@ a { color: inherit; text-decoration: none; }
 .rm-nota a, .paso a, .prioridades a { text-decoration: underline; text-underline-offset: 3px; }
 .rm-sub { font-size: 1.08rem; margin: 30px 0 8px; }
 .rm-nota strong, .paso strong { color: var(--tinta); }
-.rm-aviso { border: 1px solid var(--borde-vivo); border-radius: 10px; background: var(--superficie); padding: 13px 16px; margin: 16px 0; }
 
 .caminos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
 .camino { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--borde); border-radius: 12px; background: var(--superficie); padding: 16px 18px; }
@@ -672,9 +672,11 @@ a { color: inherit; text-decoration: none; }
 .prioridades span { color: var(--apagado); font-size: .94rem; }
 @media (max-width: 720px) { .caminos, .prioridades li { grid-template-columns: 1fr; } }
 
-.plegable summary { font-weight: 600; }
-.plegable summary > span:first-child { flex: 1; min-width: 0; }
-.plegable .lista { margin: 0; padding: 0 12px 8px; }
+.parte { margin: 14px 0; }
+.parte summary { padding: 18px 20px; }
+.parte summary h2 { flex: 1; min-width: 0; margin: 0; font-size: 1.2rem; }
+.parte-cuerpo { padding: 14px 20px 20px; border-top: 1px solid var(--borde); }
+.parte-cuerpo > .rm-sub:first-child { margin-top: 0; }
 
 /* ========================= Ejercicios de examen ======================= */
 

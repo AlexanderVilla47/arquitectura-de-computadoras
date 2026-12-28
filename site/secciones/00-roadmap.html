@@ -24,7 +24,7 @@
         <span class="marca-sub">UTN FRRE</span>
       </span>
     </a>
-    <nav class="nav" aria-label="Principal"><a href="../../site/secciones/00-roadmap.html" aria-current="page">Roadmap</a><a href="../../site/index.html#temas">Temas</a><a href="../../site/secciones/91-finales-parciales.html">Exámenes</a><a href="../../site/secciones/90-apuntes-teoria.html">Apuntes</a></nav>
+    <nav class="nav" aria-label="Principal"><a href="../../site/secciones/00-roadmap.html" aria-current="page">Roadmap</a><a href="../../site/index.html#temas">Temas</a><a href="../../site/secciones/00-videos-teoria.html">Videos</a><a href="../../site/secciones/91-finales-parciales.html">Exámenes</a><a href="../../site/secciones/90-apuntes-teoria.html">Apuntes</a></nav>
   </div>
 </header>
 
@@ -40,12 +40,13 @@
     </div>
   </header>
   <section>
-    <nav class="atajos" aria-label="En esta página"><a href="#como-estudiar">Cómo estudiar</a><a href="#final">Si vas directo al final</a><a href="#videos">Videos en orden<b>39</b></a><a href="#completo">Roadmap completo<b>39</b></a><a href="#critico">Lo que le encanta tomar a Mauro<b>16</b></a></nav>
-    <h2 class="rm-tit" id="como-estudiar">Cómo estudiar</h2>
+    <details class="ej parte" id="como-estudiar">
+      <summary><h2>Cómo estudiar</h2></summary>
+      <div class="parte-cuerpo">
     <p class="rm-nota">Lo más importante: estudiá <strong>tema por tema</strong>, no todo de golpe. Si mirás los 39 videos seguidos, cuando llegues a practicar ya te olvidaste de los primeros.</p>
     <h3 class="rm-sub">1. Elegí con qué aprender la teoría</h3>
     <div class="caminos">
-      <a class="camino" href="#videos"><b>Con los videos del profe</b><span>Muchos estudian la teoría así. Están todos, y más abajo los tenés en orden.</span><span class="ir">Ver los videos</span></a>
+      <a class="camino" href="00-videos-teoria.html"><b>Con los videos del profe</b><span>Muchos estudian la teoría así. Están todos, en orden, en su propia sección.</span><span class="ir">Ver los videos</span></a>
       <a class="camino" href="90-apuntes-teoria.html"><b>Con un apunte</b><span>Si preferís leer, elegí el que más te guste y quedate con ese. Si no sabés cuál, empezá por “Teoría para el final”.</span><span class="ir">Ver los apuntes</span></a>
     </div>
     <p class="rm-nota">Con uno de los dos alcanza. Usá el otro solo para lo que no te haya quedado claro.</p>
@@ -59,7 +60,11 @@
     </ol>
     <h3 class="rm-sub">3. Cerrá con simulacros</h3>
     <p class="rm-nota">Cuando termines los temas, agarrá un <a href="91-finales-parciales.html#originales">final completo</a> que no hayas visto y hacelo de corrido, en papel, sin apuntes y con reloj. Corregilo y volvé solo a los temas que te fallaron. Hacé tres como mínimo.</p>
-    <h2 class="rm-tit" id="final">Si vas directo al final</h2>
+      </div>
+    </details>
+    <details class="ej parte" id="final">
+      <summary><h2>Si vas directo al final</h2></summary>
+      <div class="parte-cuerpo">
     <h3 class="rm-sub">Práctica</h3>
     <p class="rm-nota">Andá directo a los temas que más toman, en este orden. Las cantidades salen de los 18 finales prácticos completos que tenemos, de agosto de 2023 a diciembre de 2026.</p>
     <ol class="prioridades">
@@ -70,501 +75,22 @@
       <li><a href="91-finales-parciales.html#tema-memoria-central">Tabla de memoria</a><span>En 6 de 18, y vale 10%</span><span>Antes repasá: Organización 2D, 2½D y 3D</span></li>
       <li><a href="91-finales-parciales.html#tema-lenguaje-de-maquina">Lenguaje de máquina</a><span>En 3 de 18, en lugar de Assembler; vale 45%</span><span>Antes repasá: Índices y direccionamiento</span></li>
     </ol>
-    <p class="rm-nota rm-aviso"><strong>Ojo con el cambio:</strong> en los finales de octubre y diciembre de 2026 el secuencial bajó a 10 y 20%, y pidieron solo el diagrama de estados. Antes valía 40 o 45%, con el circuito completo.</p>
     <h3 class="rm-sub">Teoría</h3>
-    <p class="rm-nota">Empezá por <a href="#critico">lo que le encanta tomar a Mauro</a> y preparalo para explicarlo y dibujarlo de memoria. Cuando eso salga, completá con el resto del roadmap.</p>
+    <p class="rm-nota">Empezá por <a href="#critico">lo que le encanta tomar a Mauro</a> y preparalo para explicarlo y dibujarlo de memoria. Después completá <strong>de atrás para adelante</strong>: lo último de la materia es lo más importante.</p>
+    <ol class="pasos">
+      <li class="paso"><strong>Canales</strong>Enlace programado y programa de canal.</li>
+      <li class="paso"><strong>Lenguaje de máquina</strong>Recorrer un intervalo, índices y direccionamiento.</li>
+      <li class="paso"><strong>Unidad de control</strong>Los cronogramas de las instrucciones. De las ecuaciones no toman más que LEC, SRM y EAC, que ya están en la lista de Mauro.</li>
+      <li class="paso"><strong>Memoria central</strong>Lo que no está en la lista de Mauro: clasificación, organización y direccionamiento.</li>
+      <li class="paso"><strong>ALU, secuenciales y Boole</strong>En ese orden, también lo que no está en la lista.</li>
+      <li class="paso"><strong>Unidad 1</strong>Lo único que te puede sorprender son las generaciones de computadoras.</li>
+    </ol>
     <p class="rm-nota">No dejes la teoría para lo último: cada día, un rato de teoría y un ejercicio completo de práctica. La última semana, solo simulacros y repaso de esquemas.</p>
-    <h2 class="rm-tit" id="videos">Los videos del profe, en orden</h2>
-    <p class="rm-nota">Son 39 y siguen el orden de la materia. Mirá los de un tema, practicalo y recién ahí pasá al siguiente.</p>
-    <details class="ej plegable">
-      <summary><span>CODIFICACIÓN Y CIRCUITOS COMBINACIONALES</span><span class="marca">9 videos</span></summary>
-      <ul class="lista">
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=7_SjaPZSfyE&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=1&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">1</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Practica, Clase Nro 1: Codificación y Hamming</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=fxc1kvNbM9A&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=2&pp=iAQB0gcJCa0JAYcqIYzv" target="_blank" rel="noopener">
-        <span class="fila-n">2</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Hamming y combinacionale 1/4</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=oXysrypVWT8&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=9&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">3</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Combinacionales 2/4</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=nIgIREYHbx4&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=4&pp=iAQB0gcJCa0JAYcqIYzv" target="_blank" rel="noopener">
-        <span class="fila-n">4</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">¿Cómo se construye un mapa de Karnaugh?</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=vacBsx_ZljY&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=5&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">5</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">¿Cómo inflar los GLOBOS en un mapa de karnaugh?</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=9dd6eW6-p1M&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=6&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">6</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">¿Cómo nombrar los globos de Karnaugh?</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=vOSCevaytLA&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=7&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">7</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Reglas de Boole sin memorizar</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=db0wj1N--Iw&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=8&pp=iAQB0gcJCa0JAYcqIYzv" target="_blank" rel="noopener">
-        <span class="fila-n">8</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Clase Nro 3: Circuitos combinacionales 3/4</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=KmLKZ-SpzlQ&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=10&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">9</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Clase Nro 4 Circuitos Combinacionales 4/4</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      </ul>
+      </div>
     </details>
-    <details class="ej plegable">
-      <summary><span>CIRCUITOS SECUENCIALES</span><span class="marca">9 videos</span></summary>
-      <ul class="lista">
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=VXX3jLUjJCQ&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=11&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">10</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Circuitos Secuenciales I</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=6uRqHk3jAxg&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=13&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">11</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Secuenciales II</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=E8I03zIU7tA&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=12&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">12</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Contadores y descontadores</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=Q29XnzI5G0k&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=14&pp=iAQB0gcJCa0JAYcqIYzv" target="_blank" rel="noopener">
-        <span class="fila-n">13</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Biestable Funcionamiento y tabla, Circuito Secuencial</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=WIjwT9LepEE&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=15&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">14</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Secuenciales Conversion y Redificion</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=qzYIJL4bYrk&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=16&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">15</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Secuenciales Seriales</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=QVj6zCwkDTQ&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=17&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">16</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Secuenciales Seriales II</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=lOPADeQ4RM0&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=18&pp=iAQB0gcJCa0JAYcqIYzv" target="_blank" rel="noopener">
-        <span class="fila-n">17</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Ejercicios de Secuenciales</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=pj_t_Tf7oPY&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=19&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">18</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Ejercicios de Secuenciales II</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      </ul>
-    </details>
-    <details class="ej plegable">
-      <summary><span>ALU Y MEMORIA CENTRAL</span><span class="marca">9 videos</span></summary>
-      <ul class="lista">
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=4vzIbbw5kjc&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=20&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">19</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">ALU, SUMA</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=PbXA3gbA3Bw&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=21&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">20</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">ALU Sumadores BCD</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=nAs4gyHMfXY&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=22&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">21</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Repaso previo al 1er parcial</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=pVWVH0sLw3Y&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=23&pp=iAQB0gcJCa0JAYcqIYzv" target="_blank" rel="noopener">
-        <span class="fila-n">22</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">ALU Operaciones y Carga forzada</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=e4jHukp62gY&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=24&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">23</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">ALU, MC, SIGNO</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=tXEY-9wbM9A&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=25&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">24</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">ALU e Introducción a la Memoria Central</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=yhpzvWDRhM4&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=28&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">25</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Memoria Central 1/2</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=cVGrX93lEUo&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=29&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">26</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Memoria Central 2/2</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=pu6gx_6tR_k&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=26&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">27</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Clase de consulta previo a Recuperatorio</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      </ul>
-    </details>
-    <details class="ej plegable">
-      <summary><span>UNIDAD DE CONTROL, LENGUAJE DE MÁQUINA E INTEL 8086</span><span class="marca">12 videos</span></summary>
-      <ul class="lista">
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=2gaW51ybRoI&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=27&pp=iAQB0gcJCa0JAYcqIYzv" target="_blank" rel="noopener">
-        <span class="fila-n">28</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Introducción Unidad de Control</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=dwaUTG1oI1U&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=30&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">29</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Unidad de Control 1/2</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=PktryKiy6wU&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=31&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">30</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Unidad de Control 2/2</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=oI5Oaq6hDw0&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=32&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">31</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Lenguaje de Maquina</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=-J-ISd_xBwI&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=33&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">32</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Lenguaje de Maquina Uso de Indices</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=8ReBwVOV19s&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=34&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">33</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Lenguaje de Maquina Direccionamiento Indexado y Base</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=8tbcAhEzNhc&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=35&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">34</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Lenguaje de Maquina recorrido de memoria</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=trp0d5mtG_A&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=36&t=1088s&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">35</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Procesador intel 8086 &amp; 8088 (Parte 1/4)</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=8P1K0NE6PAg&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=37&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">36</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Procesador Intel 8086 (2/4)</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=yHmN1IkOMjo&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=38&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">37</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Procesador Intel Assambler II Interrupciones (3/4)</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=7TzLDVMO8jE&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=39&pp=iAQB" target="_blank" rel="noopener">
-        <span class="fila-n">38</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Procesador Inten Asambler (4/4)</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      <li><a class="fila" style="--h:344" href="https://www.youtube.com/watch?v=ei00SzlrtvA&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=40&pp=iAQB0gcJCa0JAYcqIYzv" target="_blank" rel="noopener">
-        <span class="fila-n">39</span>
-        <span class="fila-ico"><svg viewBox="0 0 24 24" aria-hidden="true">
-<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M10.4 9.3l4.8 2.7-4.8 2.7z" fill="currentColor" stroke="none"/>
-</svg></span>
-        <span class="fila-cuerpo">
-          <span class="fila-nom">Ejercicios Complementarios Control de Flujo</span>
-          <span class="fila-pie">YouTube</span>
-        </span>
-        <span class="fila-meta"><span class="accion">↗</span></span>
-      </a></li>
-      </ul>
-    </details>
-    <h2 class="rm-tit" id="completo">Roadmap completo</h2>
+    <details class="ej parte" id="completo">
+      <summary><h2>Roadmap completo</h2><span class="marca">39 temas</span></summary>
+      <div class="parte-cuerpo">
     <p class="rm-nota">Todos los temas, en orden y sin plazos: avanzá a tu ritmo.</p>
     <h3 class="grupo" style="--h:172">1. Sistemas de Numeración y Codificación</h3>
     <ul class="lista">
@@ -746,7 +272,11 @@
         <span class="fila-meta"><span class="accion">→</span></span>
       </a></li>
     </ul>
-    <h2 class="rm-tit" id="critico">ESTO LE ENCANTA TOMAR A MAURO: ESTUDIAR SÍ O SÍ</h2>
+      </div>
+    </details>
+    <details class="ej parte" id="critico">
+      <summary><h2>ESTO LE ENCANTA TOMAR A MAURO: ESTUDIAR SÍ O SÍ</h2><span class="marca">16 temas</span></summary>
+      <div class="parte-cuerpo">
     <p class="rm-nota">Temas de teoría. Es muy muy probable que te tome esto.</p>
     <h3 class="grupo" style="--h:172">Secuenciales</h3>
     <ul class="lista">
@@ -827,6 +357,25 @@
         <span class="fila-meta"><span class="accion">→</span></span>
       </a></li>
     </ul>
+      </div>
+    </details>
+<script>
+(function () {
+  function abrir(id) {
+    var e = id && document.getElementById(id);
+    if (!e || !e.classList.contains('parte')) return;
+    e.open = true;
+    e.scrollIntoView();
+  }
+  function delHash() { abrir(decodeURIComponent(location.hash.slice(1))); }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest('a[href^="#"]');
+    if (a) setTimeout(function () { abrir(a.getAttribute('href').slice(1)); }, 0);
+  });
+  window.addEventListener('hashchange', delHash);
+  delHash();
+})();
+</script>
   </section>
   <footer class="pie-sitio">
     <span>Arquitectura de Computadoras · UTN FRRE</span>
