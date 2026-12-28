@@ -78,13 +78,11 @@ Video Explicación Ejercicio 5
 https://youtu.be/yyyyy
 ```
 
-### Cambiar los puntajes del roadmap
+### Cambiar los temas del roadmap
 
-En la página del Roadmap, tocá **Puntuar temas** y marcá del 1 al 5 la teoría y la
-práctica. Queda guardado solo en ese navegador. Para publicarlo, tocá **Copiar para
-publicar**, reemplazá el contenido de `data/roadmap.json` y corré `npm run build`.
-
-El roadmap crítico se arma solo con los temas que tienen 3 o más.
+En `data/roadmap.json`, `seguro_en_teoria` es la lista de los temas que seguro toman, en
+el orden en que se muestran. Cada `id` tiene que existir en `temas`, que es el recorrido
+completo. Después corré `npm run build`.
 
 ### Agregar una unidad o una carpeta entera
 
@@ -150,12 +148,12 @@ Recursos Extras/
 _Entrada/                   buzón: tirá acá lo nuevo y después se clasifica
 _NoPublicar/                fuera del repo: libros con copyright y originales
 data/curso.json             inventario generado del material
-data/roadmap.json           temas del roadmap y sus puntajes (editable a mano)
+data/roadmap.json           temas del roadmap (editable a mano)
 data/organizacion.json      dónde va cada cosa y cómo se llama (editable a mano)
 scripts/
   scan.mjs                  disco  -> curso.json
   build.mjs                 curso.json + organizacion.json -> site/
-  lib/                      lector de .docx, roadmap interactivo, utilidades
+  lib/                      lector de .docx, organización de páginas, utilidades
 site/                       el sitio generado (no editar: se pisa en cada build)
 ```
 
@@ -182,7 +180,7 @@ _Generado por `npm run build` — no lo edites a mano._
 <details>
 <summary><b>Roadmap</b></summary>
 
-Completo y crítico, con puntajes de teoría y práctica por tema.
+Los temas que seguro toman en teoría y el recorrido completo.
 
 </details>
 

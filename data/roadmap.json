@@ -1,4 +1,42 @@
 {
+  "seguro_en_teoria": [
+    {
+      "id": "punto-flotante",
+      "nota": "5 veces"
+    },
+    {
+      "id": "jerarquia",
+      "nota": "5 veces"
+    },
+    {
+      "id": "arquitectura-8086",
+      "nota": "5 veces"
+    },
+    {
+      "id": "automatas",
+      "nota": "4 veces"
+    },
+    {
+      "id": "biestables",
+      "nota": "3 veces"
+    },
+    {
+      "id": "sumador-restador",
+      "nota": "3 veces"
+    },
+    {
+      "id": "ecuaciones-uc",
+      "nota": "LEC, 3 veces; SRM, 2 veces"
+    },
+    {
+      "id": "cronogramas",
+      "nota": "3 veces cada uno"
+    },
+    {
+      "id": "canales",
+      "nota": "3 veces cada uno"
+    }
+  ],
   "temas": [
     {
       "id": "01-sistemas-numeracion",
@@ -6,31 +44,19 @@
       "subtemas": [
         {
           "id": "generaciones",
-          "titulo": "Generaciones de computadoras",
-          "teoria": 2,
-          "practica": 0,
-          "motivo": "Teoría: aparece en el ranking."
+          "titulo": "Generaciones de computadoras"
         },
         {
           "id": "cambios-base",
-          "titulo": "Sistemas de numeración y cambios de base",
-          "teoria": 1,
-          "practica": 3,
-          "motivo": "Práctica: final del 03-08-2023, junto con Hamming."
+          "titulo": "Sistemas de numeración y cambios de base"
         },
         {
           "id": "codigos",
-          "titulo": "Códigos BCD, Aiken, Gray y exceso 3",
-          "teoria": 1,
-          "practica": 3,
-          "motivo": "Práctica: final del 27-02-2025 y recopilación de finales."
+          "titulo": "Códigos BCD, Aiken, Gray y exceso 3"
         },
         {
           "id": "hamming",
-          "titulo": "Hamming: detectar y corregir errores",
-          "teoria": 1,
-          "practica": 3,
-          "motivo": "Práctica: 2 de los 5 finales, con 10%, y primeros parciales."
+          "titulo": "Hamming: detectar y corregir errores"
         }
       ]
     },
@@ -40,31 +66,19 @@
       "subtemas": [
         {
           "id": "boole",
-          "titulo": "Simplificar con reglas de Boole",
-          "teoria": 1,
-          "practica": 2,
-          "motivo": "Práctica: se repite en primeros parciales."
+          "titulo": "Simplificar con reglas de Boole"
         },
         {
           "id": "karnaugh",
-          "titulo": "Mapas de Karnaugh",
-          "teoria": 1,
-          "practica": 3,
-          "motivo": "Práctica: final del 03-08-2023, y se usa en los circuitos secuenciales."
+          "titulo": "Mapas de Karnaugh"
         },
         {
           "id": "formas-normales",
-          "titulo": "Minitérminos y formas normales",
-          "teoria": 1,
-          "practica": 1,
-          "motivo": "Sin registro en el ranking ni en los finales."
+          "titulo": "Minitérminos y formas normales"
         },
         {
           "id": "comparadores",
-          "titulo": "Diseño combinacional: comparadores",
-          "teoria": 1,
-          "practica": 1,
-          "motivo": "Sin registro en el ranking ni en los finales."
+          "titulo": "Diseño combinacional: comparadores"
         }
       ]
     },
@@ -74,45 +88,27 @@
       "subtemas": [
         {
           "id": "automatas",
-          "titulo": "Autómatas: definición, funciones y esquema",
-          "teoria": 4,
-          "practica": 0,
-          "motivo": "Teoría: 4 veces en el ranking."
+          "titulo": "Autómatas: definición, funciones y esquema"
         },
         {
           "id": "biestables",
-          "titulo": "Biestables: tablas de funcionamiento y excitación",
-          "teoria": 4,
-          "practica": 3,
-          "motivo": "Teoría: 3 veces en el ranking. Práctica: base de los circuitos secuenciales."
+          "titulo": "Biestables: tablas de funcionamiento y excitación"
         },
         {
           "id": "diseno-secuencial",
-          "titulo": "Diseño secuencial: estados, tablas y circuito",
-          "teoria": 1,
-          "practica": 5,
-          "motivo": "Práctica: en los 5 finales, con 45% en la mayoría."
+          "titulo": "Diseño secuencial: estados, tablas y circuito"
         },
         {
           "id": "entrada-serie",
-          "titulo": "Secuencias y operaciones con entrada en serie",
-          "teoria": 1,
-          "practica": 3,
-          "motivo": "Práctica: finales del 06-03-2025 y del 17-12-2026."
+          "titulo": "Secuencias y operaciones con entrada en serie"
         },
         {
           "id": "registros",
-          "titulo": "Registros con biestables RS, T, D y JK",
-          "teoria": 1,
-          "practica": 4,
-          "motivo": "Práctica: 40% del final del 17-12-2026, y segundos parciales."
+          "titulo": "Registros con biestables RS, T, D y JK"
         },
         {
           "id": "monoestables",
-          "titulo": "Monoestables y báscula",
-          "teoria": 3,
-          "practica": 0,
-          "motivo": "Teoría: 2 veces en el ranking."
+          "titulo": "Monoestables y báscula"
         }
       ]
     },
@@ -122,52 +118,31 @@
       "subtemas": [
         {
           "id": "sumador-restador",
-          "titulo": "Sumador/sustractor binario y desbordamiento",
-          "teoria": 4,
-          "practica": 0,
-          "motivo": "Teoría: 3 veces en el ranking."
+          "titulo": "Sumador/sustractor binario y desbordamiento"
         },
         {
           "id": "sumadores-base",
-          "titulo": "Sumadores en BCD y otras bases",
-          "teoria": 1,
-          "practica": 2,
-          "motivo": "Práctica: se repite en segundos parciales."
+          "titulo": "Sumadores en BCD y otras bases"
         },
         {
           "id": "operaciones-alu",
-          "titulo": "Operaciones elementales y mini ALU",
-          "teoria": 2,
-          "practica": 1,
-          "motivo": "Teoría: aparece en el ranking."
+          "titulo": "Operaciones elementales y mini ALU"
         },
         {
           "id": "punto-fijo",
-          "titulo": "Suma en punto fijo",
-          "teoria": 3,
-          "practica": 0,
-          "motivo": "Teoría: 2 veces en el ranking."
+          "titulo": "Suma en punto fijo"
         },
         {
           "id": "punto-flotante",
-          "titulo": "Punto flotante: formato, fases y ejemplo",
-          "teoria": 5,
-          "practica": 0,
-          "motivo": "Teoría: 5 veces en el ranking."
+          "titulo": "Punto flotante: formato, fases y ejemplo"
         },
         {
           "id": "multiplicacion",
-          "titulo": "Multiplicación",
-          "teoria": 1,
-          "practica": 1,
-          "motivo": "Sin registro en el ranking ni en los finales."
+          "titulo": "Multiplicación"
         },
         {
           "id": "division",
-          "titulo": "División en ABACUS",
-          "teoria": 3,
-          "practica": 0,
-          "motivo": "Teoría: 2 veces en el ranking."
+          "titulo": "División en ABACUS"
         }
       ]
     },
@@ -177,45 +152,27 @@
       "subtemas": [
         {
           "id": "jerarquia",
-          "titulo": "Jerarquía de memorias, con cada nivel",
-          "teoria": 5,
-          "practica": 0,
-          "motivo": "Teoría: 5 veces en el ranking."
+          "titulo": "Jerarquía de memorias, con cada nivel"
         },
         {
           "id": "clasificacion-memorias",
-          "titulo": "Clasificación de memorias",
-          "teoria": 3,
-          "practica": 0,
-          "motivo": "Teoría: 2 veces en el ranking."
+          "titulo": "Clasificación de memorias"
         },
         {
           "id": "organizacion-memoria",
-          "titulo": "Organización 2D, 2½D y 3D: compuertas y entradas",
-          "teoria": 2,
-          "practica": 3,
-          "motivo": "Práctica: 2 de los 5 finales, y segundos parciales."
+          "titulo": "Organización 2D, 2½D y 3D: compuertas y entradas"
         },
         {
           "id": "direccionamiento",
-          "titulo": "Modos de direccionamiento",
-          "teoria": 3,
-          "practica": 0,
-          "motivo": "Teoría: 2 veces en el ranking."
+          "titulo": "Modos de direccionamiento"
         },
         {
           "id": "histeresis",
-          "titulo": "Ciclo de histéresis y núcleos de ferrita",
-          "teoria": 3,
-          "practica": 0,
-          "motivo": "Teoría: 2 veces en el ranking."
+          "titulo": "Ciclo de histéresis y núcleos de ferrita"
         },
         {
           "id": "memorias-dinamicas",
-          "titulo": "Memorias estáticas y dinámicas",
-          "teoria": 2,
-          "practica": 0,
-          "motivo": "Teoría: aparece en el ranking."
+          "titulo": "Memorias estáticas y dinámicas"
         }
       ]
     },
@@ -225,45 +182,27 @@
       "subtemas": [
         {
           "id": "abacus",
-          "titulo": "Diagrama completo de ABACUS",
-          "teoria": 3,
-          "practica": 0,
-          "motivo": "Teoría: 2 veces en el ranking."
+          "titulo": "Diagrama completo de ABACUS"
         },
         {
           "id": "cronogramas",
-          "titulo": "Cronogramas de las instrucciones SAI y ALM",
-          "teoria": 4,
-          "practica": 0,
-          "motivo": "Teoría: 3 veces cada uno en el ranking."
+          "titulo": "Cronogramas de las instrucciones SAI y ALM"
         },
         {
           "id": "ecuaciones-uc",
-          "titulo": "Ecuaciones y diagramas de LEC, SRM y EAC",
-          "teoria": 4,
-          "practica": 0,
-          "motivo": "Teoría: LEC 3 veces y SRM 2 veces en el ranking."
+          "titulo": "Ecuaciones y diagramas de LEC, SRM y EAC"
         },
         {
           "id": "microprogramacion",
-          "titulo": "Secuenciador microprogramado y modelo de Wilkes",
-          "teoria": 3,
-          "practica": 0,
-          "motivo": "Teoría: 2 veces en el ranking."
+          "titulo": "Secuenciador microprogramado y modelo de Wilkes"
         },
         {
           "id": "cisc-risc",
-          "titulo": "CISC y RISC",
-          "teoria": 2,
-          "practica": 0,
-          "motivo": "Teoría: aparece en el ranking."
+          "titulo": "CISC y RISC"
         },
         {
           "id": "buses-registros",
-          "titulo": "Bits de buses, registros y formato de instrucción",
-          "teoria": 1,
-          "practica": 2,
-          "motivo": "Práctica: 10% del final del 20-02-2025, y segundos parciales."
+          "titulo": "Bits de buses, registros y formato de instrucción"
         }
       ]
     },
@@ -273,17 +212,11 @@
       "subtemas": [
         {
           "id": "programa-maquina",
-          "titulo": "Programa que recorre un intervalo de memoria",
-          "teoria": 0,
-          "practica": 3,
-          "motivo": "Práctica: 45% del final del 06-03-2025, y terceros parciales."
+          "titulo": "Programa que recorre un intervalo de memoria"
         },
         {
           "id": "indices",
-          "titulo": "Uso de índices y direccionamiento indexado",
-          "teoria": 1,
-          "practica": 3,
-          "motivo": "Práctica: hace falta para recorrer la memoria."
+          "titulo": "Uso de índices y direccionamiento indexado"
         }
       ]
     },
@@ -293,31 +226,19 @@
       "subtemas": [
         {
           "id": "arquitectura-8086",
-          "titulo": "Arquitectura del 8086",
-          "teoria": 5,
-          "practica": 0,
-          "motivo": "Teoría: 5 veces en el ranking."
+          "titulo": "Arquitectura del 8086"
         },
         {
           "id": "programar-assembler",
-          "titulo": "Programar en Assembler: cadenas y vectores",
-          "teoria": 0,
-          "practica": 5,
-          "motivo": "Práctica: en 4 de los 5 finales, con 40% o 45%."
+          "titulo": "Programar en Assembler: cadenas y vectores"
         },
         {
           "id": "interrupciones",
-          "titulo": "Leer teclado y mostrar en pantalla",
-          "teoria": 0,
-          "practica": 5,
-          "motivo": "Práctica: hace falta en los 4 finales con Assembler."
+          "titulo": "Leer teclado y mostrar en pantalla"
         },
         {
           "id": "canales",
           "titulo": "Canales: enlace programado y programa de canal",
-          "teoria": 4,
-          "practica": 0,
-          "motivo": "Teoría: 3 veces cada uno en el ranking.",
           "pagina": "90-apuntes-teoria"
         }
       ]

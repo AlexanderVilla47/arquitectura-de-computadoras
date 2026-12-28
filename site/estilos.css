@@ -644,61 +644,9 @@ a { color: inherit; text-decoration: none; }
 
 /* ================================ Roadmap ============================== */
 
-.rm-barra { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 26px; }
-.rm-grupo { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--borde-vivo); border-radius: 10px; }
-.rm-barra button, .rm-propios button {
-  font: inherit;
-  font-size: 14px;
-  color: var(--apagado);
-  background: transparent;
-  border: 0;
-  border-radius: 7px;
-  padding: 8px 13px;
-  cursor: pointer;
-}
-.rm-barra button:hover, .rm-propios button:hover { color: var(--tinta); background: var(--elevada); }
-.rm-barra button[aria-pressed="true"] { color: var(--tinta); background: hsl(var(--senal) 60% 50% / .2); }
-.rm-barra .rm-editar { border: 1px solid var(--borde-vivo); margin-left: auto; padding: 11px 16px; }
-.rm-propios { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; font-size: 14px; }
-.rm-propios[hidden], .rm-grupo[hidden] { display: none; }
-.rm-propios span { margin-right: auto; }
-.rm-propios button { border: 1px solid var(--borde-vivo); }
-.rm-nota, .rm-ayuda { color: var(--apagado); margin: 18px 0 0; max-width: 68ch; }
-.rm-estado { color: var(--apagado); font-size: 14px; min-height: 1.5em; margin: 8px 0 0; }
-.rm-salida textarea {
-  width: 100%; height: 130px;
-  font-family: var(--mono); font-size: 12px;
-  color: var(--tinta); background: var(--superficie);
-  border: 1px solid var(--borde-vivo); border-radius: 9px; padding: 10px;
-}
-.rm-salida p { font-size: 14px; color: var(--apagado); margin: 0 0 8px; }
-.rm-enlace { text-decoration: underline; text-underline-offset: 3px; }
-
-.subtema { display: flex; align-items: center; gap: 24px; padding: 15px 0; }
-.subtema-txt { flex: 1; min-width: 0; }
-.subtema-txt a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.subtema-notas { flex: none; display: grid; gap: 5px; }
-.escala { display: grid; grid-template-columns: 62px auto 14px; align-items: center; gap: 10px; font-size: 13px; color: var(--apagado); }
-.escala.teoria { --p: 210; }
-.escala.practica { --p: 38; }
-.escala-puntos { display: flex; gap: 4px; }
-.escala-num { font-family: var(--mono); color: var(--tinta); }
-.punto { width: 18px; height: 8px; border-radius: 3px; background: var(--borde-vivo); }
-.punto.lleno { background: hsl(var(--p) 80% 56%); }
-.editando .escala-puntos { gap: 0; }
-.editando .punto { width: 34px; height: 34px; padding: 11px 3px; border: 0; background: none; cursor: pointer; }
-.editando .punto::before { content: ""; display: block; height: 12px; border-radius: 4px; background: var(--borde-vivo); }
-.editando .punto.lleno::before { background: hsl(var(--p) 80% 56%); }
-.editando .punto:hover::before { outline: 2px solid hsl(var(--p) 80% 56%); outline-offset: 1px; }
-.rm-barra button:focus-visible, .rm-propios button:focus-visible, .punto:focus-visible, .subtema a:focus-visible {
-  outline: 2px solid hsl(var(--senal) 85% 62%);
-  outline-offset: 2px;
-}
-
-@media (max-width: 720px) {
-  .subtema { flex-direction: column; align-items: stretch; gap: 10px; }
-  .rm-barra .rm-editar { margin-left: 0; }
-}
+.rm-tit { font-size: 1.35rem; margin: 44px 0 6px; scroll-margin-top: 110px; }
+.rm-nota { color: var(--apagado); margin: 0 0 6px; max-width: 68ch; }
+.rm-nota a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ============================ Pie de sección ========================== */
 

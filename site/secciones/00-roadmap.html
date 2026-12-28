@@ -40,254 +40,277 @@
     </div>
   </header>
   <section>
-    <div id="roadmap">
-      <div class="rm-barra">
-        <div class="rm-grupo" role="group" aria-label="Versión del roadmap">
-          <button type="button" data-vista="completo">Completo</button>
-          <button type="button" data-vista="critico">Crítico</button>
-        </div>
-        <div class="rm-grupo" role="group" aria-label="Ordenar por" id="roadmap-filtros">
-          <button type="button" data-filtro="ambas">Las dos</button>
-          <button type="button" data-filtro="teoria">Teoría</button>
-          <button type="button" data-filtro="practica">Práctica</button>
-        </div>
-        <button type="button" class="rm-editar" id="roadmap-editar">Puntuar temas</button>
-      </div>
-      <p class="rm-nota"><span id="roadmap-nota"></span> <a class="rm-enlace" href="00-videos-teoria.html">Ver todos los videos en orden.</a> El ranking y los 5 finales que se nombran están en <a class="rm-enlace" href="91-finales-parciales.html">Exámenes</a>.</p>
-      <p class="rm-ayuda" id="roadmap-ayuda" hidden>Tocá del 1 al 5 según cuánto creas que lo toman. Tocá de nuevo el mismo valor para quitarlo. El crítico se reordena al terminar.</p>
-      <div class="rm-propios" id="roadmap-propios" hidden>
-        <span>Estás viendo tus puntajes, guardados en este navegador.</span>
-        <button type="button" id="roadmap-copiar">Copiar para publicar</button>
-        <button type="button" id="roadmap-restaurar">Volver a los publicados</button>
-      </div>
-      <p class="rm-estado" id="roadmap-estado" role="status"></p>
-      <div class="rm-salida" id="roadmap-salida" hidden>
-        <p>Para que los vean todos, reemplazá el contenido de data/roadmap.json con este texto y corré npm run build.</p>
-        <textarea readonly aria-label="Puntajes para publicar"></textarea>
-      </div>
-      <div id="roadmap-lista"></div>
-      <noscript><p class="vacio">El roadmap necesita JavaScript activado.</p></noscript>
-    </div>
-    <script type="application/json" id="datos-roadmap">{"temas":[{"id":"01-sistemas-numeracion","titulo":"Sistemas de Numeración y Codificación","subtemas":[{"id":"generaciones","titulo":"Generaciones de computadoras","teoria":2,"practica":0,"motivo":"Teoría: aparece en el ranking."},{"id":"cambios-base","titulo":"Sistemas de numeración y cambios de base","teoria":1,"practica":3,"motivo":"Práctica: final del 03-08-2023, junto con Hamming."},{"id":"codigos","titulo":"Códigos BCD, Aiken, Gray y exceso 3","teoria":1,"practica":3,"motivo":"Práctica: final del 27-02-2025 y recopilación de finales."},{"id":"hamming","titulo":"Hamming: detectar y corregir errores","teoria":1,"practica":3,"motivo":"Práctica: 2 de los 5 finales, con 10%, y primeros parciales."}]},{"id":"02-algebra-boole","titulo":"Álgebra de Boole y Circuitos Combinacionales","subtemas":[{"id":"boole","titulo":"Simplificar con reglas de Boole","teoria":1,"practica":2,"motivo":"Práctica: se repite en primeros parciales."},{"id":"karnaugh","titulo":"Mapas de Karnaugh","teoria":1,"practica":3,"motivo":"Práctica: final del 03-08-2023, y se usa en los circuitos secuenciales."},{"id":"formas-normales","titulo":"Minitérminos y formas normales","teoria":1,"practica":1,"motivo":"Sin registro en el ranking ni en los finales."},{"id":"comparadores","titulo":"Diseño combinacional: comparadores","teoria":1,"practica":1,"motivo":"Sin registro en el ranking ni en los finales."}]},{"id":"03-circuitos-secuenciales","titulo":"Circuitos Secuenciales","subtemas":[{"id":"automatas","titulo":"Autómatas: definición, funciones y esquema","teoria":4,"practica":0,"motivo":"Teoría: 4 veces en el ranking."},{"id":"biestables","titulo":"Biestables: tablas de funcionamiento y excitación","teoria":4,"practica":3,"motivo":"Teoría: 3 veces en el ranking. Práctica: base de los circuitos secuenciales."},{"id":"diseno-secuencial","titulo":"Diseño secuencial: estados, tablas y circuito","teoria":1,"practica":5,"motivo":"Práctica: en los 5 finales, con 45% en la mayoría."},{"id":"entrada-serie","titulo":"Secuencias y operaciones con entrada en serie","teoria":1,"practica":3,"motivo":"Práctica: finales del 06-03-2025 y del 17-12-2026."},{"id":"registros","titulo":"Registros con biestables RS, T, D y JK","teoria":1,"practica":4,"motivo":"Práctica: 40% del final del 17-12-2026, y segundos parciales."},{"id":"monoestables","titulo":"Monoestables y báscula","teoria":3,"practica":0,"motivo":"Teoría: 2 veces en el ranking."}]},{"id":"04-alu","titulo":"ALU","subtemas":[{"id":"sumador-restador","titulo":"Sumador/sustractor binario y desbordamiento","teoria":4,"practica":0,"motivo":"Teoría: 3 veces en el ranking."},{"id":"sumadores-base","titulo":"Sumadores en BCD y otras bases","teoria":1,"practica":2,"motivo":"Práctica: se repite en segundos parciales."},{"id":"operaciones-alu","titulo":"Operaciones elementales y mini ALU","teoria":2,"practica":1,"motivo":"Teoría: aparece en el ranking."},{"id":"punto-fijo","titulo":"Suma en punto fijo","teoria":3,"practica":0,"motivo":"Teoría: 2 veces en el ranking."},{"id":"punto-flotante","titulo":"Punto flotante: formato, fases y ejemplo","teoria":5,"practica":0,"motivo":"Teoría: 5 veces en el ranking."},{"id":"multiplicacion","titulo":"Multiplicación","teoria":1,"practica":1,"motivo":"Sin registro en el ranking ni en los finales."},{"id":"division","titulo":"División en ABACUS","teoria":3,"practica":0,"motivo":"Teoría: 2 veces en el ranking."}]},{"id":"05-memoria-central","titulo":"Memoria Central","subtemas":[{"id":"jerarquia","titulo":"Jerarquía de memorias, con cada nivel","teoria":5,"practica":0,"motivo":"Teoría: 5 veces en el ranking."},{"id":"clasificacion-memorias","titulo":"Clasificación de memorias","teoria":3,"practica":0,"motivo":"Teoría: 2 veces en el ranking."},{"id":"organizacion-memoria","titulo":"Organización 2D, 2½D y 3D: compuertas y entradas","teoria":2,"practica":3,"motivo":"Práctica: 2 de los 5 finales, y segundos parciales."},{"id":"direccionamiento","titulo":"Modos de direccionamiento","teoria":3,"practica":0,"motivo":"Teoría: 2 veces en el ranking."},{"id":"histeresis","titulo":"Ciclo de histéresis y núcleos de ferrita","teoria":3,"practica":0,"motivo":"Teoría: 2 veces en el ranking."},{"id":"memorias-dinamicas","titulo":"Memorias estáticas y dinámicas","teoria":2,"practica":0,"motivo":"Teoría: aparece en el ranking."}]},{"id":"06-unidad-control","titulo":"Unidad de Control","subtemas":[{"id":"abacus","titulo":"Diagrama completo de ABACUS","teoria":3,"practica":0,"motivo":"Teoría: 2 veces en el ranking."},{"id":"cronogramas","titulo":"Cronogramas de las instrucciones SAI y ALM","teoria":4,"practica":0,"motivo":"Teoría: 3 veces cada uno en el ranking."},{"id":"ecuaciones-uc","titulo":"Ecuaciones y diagramas de LEC, SRM y EAC","teoria":4,"practica":0,"motivo":"Teoría: LEC 3 veces y SRM 2 veces en el ranking."},{"id":"microprogramacion","titulo":"Secuenciador microprogramado y modelo de Wilkes","teoria":3,"practica":0,"motivo":"Teoría: 2 veces en el ranking."},{"id":"cisc-risc","titulo":"CISC y RISC","teoria":2,"practica":0,"motivo":"Teoría: aparece en el ranking."},{"id":"buses-registros","titulo":"Bits de buses, registros y formato de instrucción","teoria":1,"practica":2,"motivo":"Práctica: 10% del final del 20-02-2025, y segundos parciales."}]},{"id":"07-lenguaje-maquina","titulo":"Lenguaje de Máquina","subtemas":[{"id":"programa-maquina","titulo":"Programa que recorre un intervalo de memoria","teoria":0,"practica":3,"motivo":"Práctica: 45% del final del 06-03-2025, y terceros parciales."},{"id":"indices","titulo":"Uso de índices y direccionamiento indexado","teoria":1,"practica":3,"motivo":"Práctica: hace falta para recorrer la memoria."}]},{"id":"08-assembler","titulo":"Assembler y Entrada/Salida","subtemas":[{"id":"arquitectura-8086","titulo":"Arquitectura del 8086","teoria":5,"practica":0,"motivo":"Teoría: 5 veces en el ranking."},{"id":"programar-assembler","titulo":"Programar en Assembler: cadenas y vectores","teoria":0,"practica":5,"motivo":"Práctica: en 4 de los 5 finales, con 40% o 45%."},{"id":"interrupciones","titulo":"Leer teclado y mostrar en pantalla","teoria":0,"practica":5,"motivo":"Práctica: hace falta en los 4 finales con Assembler."},{"id":"canales","titulo":"Canales: enlace programado y programa de canal","teoria":4,"practica":0,"motivo":"Teoría: 3 veces cada uno en el ranking.","pagina":"90-apuntes-teoria"}]}]}</script>
-    <script>
-// Roadmap interactivo. El build lo incrusta en site/secciones/00-roadmap.html.
-(function () {
-  var CLAVE = 'arqui-roadmap-puntajes';
-  var MAXIMO = 5;
-  var TIPOS = [['teoria', 'Teoría'], ['practica', 'Práctica']];
-  var NIVELES = [
-    [5, 'Primero: importancia 5'],
-    [4, 'Después: importancia 4'],
-    [3, 'Si te queda tiempo: importancia 3'],
-  ];
-
-  var publicado = JSON.parse(document.getElementById('datos-roadmap').textContent);
-  var raiz = document.getElementById('roadmap');
-  var contenido = document.getElementById('roadmap-lista');
-  var nota = document.getElementById('roadmap-nota');
-  var salida = document.getElementById('roadmap-salida');
-  var estado = document.getElementById('roadmap-estado');
-  var propios = leer();
-  var vista = location.hash === '#critico' ? 'critico' : 'completo';
-  var filtro = 'ambas';
-  var editando = false;
-
-  function leer() {
-    try {
-      var v = JSON.parse(localStorage.getItem(CLAVE));
-      return v && typeof v === 'object' ? v : {};
-    } catch (e) { return {}; }
-  }
-  function guardar() {
-    try {
-      if (Object.keys(propios).length) localStorage.setItem(CLAVE, JSON.stringify(propios));
-      else localStorage.removeItem(CLAVE);
-      return true;
-    } catch (e) { return false; }
-  }
-  function valido(n) { return Number.isInteger(n) && n >= 0 && n <= MAXIMO; }
-  function puntaje(s, tipo) {
-    var mio = propios[s.id] && propios[s.id][tipo];
-    return valido(mio) ? mio : s[tipo];
-  }
-  function puntuar(s, tipo, n) {
-    var mios = propios[s.id] || {};
-    // Solo se guarda lo que difiere de lo publicado.
-    if (n === s[tipo]) delete mios[tipo]; else mios[tipo] = n;
-    if (Object.keys(mios).length) propios[s.id] = mios; else delete propios[s.id];
-    estado.textContent = guardar()
-      ? 'Guardado en este navegador.'
-      : 'Este navegador no permite guardar. Copiá los puntajes antes de cerrar la página.';
-  }
-  function crear(etiqueta, clase, texto) {
-    var n = document.createElement(etiqueta);
-    if (clase) n.className = clase;
-    if (texto != null) n.textContent = texto;
-    return n;
-  }
-
-  function escala(s, tema, tipo, nombre) {
-    var valor = puntaje(s, tipo);
-    var caja = crear('span', 'escala ' + tipo);
-    caja.appendChild(crear('span', 'escala-nom', nombre));
-    var puntos = crear('span', 'escala-puntos');
-    if (editando) {
-      puntos.setAttribute('role', 'group');
-      puntos.setAttribute('aria-label', nombre + ' de ' + s.titulo);
-    } else {
-      puntos.setAttribute('role', 'img');
-      puntos.setAttribute('aria-label', nombre + ': ' + (valor ? valor + ' de ' + MAXIMO : 'sin puntaje'));
-    }
-    for (var n = 1; n <= MAXIMO; n++) puntos.appendChild(punto(s, tema, tipo, n, valor));
-    caja.appendChild(puntos);
-    caja.appendChild(crear('span', 'escala-num', valor ? String(valor) : '–'));
-    return caja;
-  }
-  function punto(s, tema, tipo, n, valor) {
-    var p = crear(editando ? 'button' : 'span', 'punto' + (n <= valor ? ' lleno' : ''));
-    if (!editando) return p;
-    p.type = 'button';
-    p.id = [s.id, tipo, n].join('-');
-    p.setAttribute('aria-label', n === valor ? 'Quitar puntaje ' + n : 'Puntuar ' + n);
-    p.setAttribute('aria-pressed', String(n === valor));
-    p.addEventListener('click', function () {
-      puntuar(s, tipo, n === valor ? 0 : n);
-      // Solo se redibuja esta fila: si se reordenara acá, el tema saltaría de lugar.
-      p.closest('li').replaceWith(filaDe(s, tema));
-      actualizarControles();
-      var otra = document.getElementById(p.id);
-      if (otra) otra.focus();
-    });
-    return p;
-  }
-
-  function filaDe(s, tema) {
-    var li = crear('li', 'subtema');
-    var texto = crear('div', 'subtema-txt');
-    var a = crear('a', 'fila-nom', s.titulo);
-    a.href = (s.pagina || tema.id) + '.html';
-    texto.appendChild(a);
-    texto.appendChild(crear('span', 'fila-desc', (vista === 'critico' ? tema.titulo + '. ' : '') + s.motivo));
-    li.appendChild(texto);
-    var notas = crear('div', 'subtema-notas');
-    TIPOS.forEach(function (t) {
-      if (vista === 'completo' || filtro === 'ambas' || filtro === t[0]) notas.appendChild(escala(s, tema, t[0], t[1]));
-    });
-    li.appendChild(notas);
-    return li;
-  }
-  function grupo(titulo, filas) {
-    contenido.appendChild(crear('h2', 'grupo', titulo));
-    var ul = crear('ul', 'lista');
-    filas.forEach(function (f) { ul.appendChild(f); });
-    contenido.appendChild(ul);
-  }
-
-  function dibujarCritico() {
-    var todos = [];
-    publicado.temas.forEach(function (tema) {
-      tema.subtemas.forEach(function (s) {
-        var t = puntaje(s, 'teoria');
-        var p = puntaje(s, 'practica');
-        todos.push({
-          s: s, tema: tema,
-          valor: filtro === 'ambas' ? Math.max(t, p) : puntaje(s, filtro),
-          suma: t + p,
-        });
-      });
-    });
-    todos.sort(function (a, b) { return b.valor - a.valor || b.suma - a.suma; });
-    var hay = false;
-    NIVELES.forEach(function (nivel) {
-      var filas = todos.filter(function (x) { return x.valor === nivel[0]; });
-      if (!filas.length) return;
-      hay = true;
-      grupo(nivel[1], filas.map(function (x) { return filaDe(x.s, x.tema); }));
-    });
-    if (!hay) contenido.appendChild(crear('p', 'vacio', 'No hay temas con puntaje 3 o más. Tocá "Puntuar temas" para marcarlos.'));
-  }
-
-  function dibujar() {
-    contenido.textContent = '';
-    if (vista === 'critico') dibujarCritico();
-    else publicado.temas.forEach(function (tema, i) {
-      grupo((i + 1) + '. ' + tema.titulo, tema.subtemas.map(function (s) { return filaDe(s, tema); }));
-    });
-    actualizarControles();
-  }
-
-  function actualizarControles() {
-    var cambios = Object.keys(propios).length > 0;
-    nota.textContent = vista === 'critico'
-      ? 'Si tenés poco tiempo, empezá por acá. Se ordena según los puntajes. Es orientativo, no una garantía.'
-      : 'Todos los temas, en orden y sin plazos: avanzá a tu ritmo.';
-    raiz.querySelectorAll('[data-vista]').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.dataset.vista === vista));
-    });
-    raiz.querySelectorAll('[data-filtro]').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.dataset.filtro === filtro));
-    });
-    document.getElementById('roadmap-filtros').hidden = vista !== 'critico';
-    var editar = document.getElementById('roadmap-editar');
-    editar.setAttribute('aria-pressed', String(editando));
-    editar.textContent = editando ? 'Terminar' : 'Puntuar temas';
-    document.getElementById('roadmap-ayuda').hidden = !editando;
-    document.getElementById('roadmap-propios').hidden = !cambios;
-    raiz.classList.toggle('editando', editando);
-    if (!cambios) salida.hidden = true;
-  }
-
-  function paraPublicar() {
-    var copia = JSON.parse(JSON.stringify(publicado));
-    copia.temas.forEach(function (tema) {
-      tema.subtemas.forEach(function (s) {
-        var t = puntaje(s, 'teoria');
-        var p = puntaje(s, 'practica');
-        s.teoria = t;
-        s.practica = p;
-      });
-    });
-    return JSON.stringify(copia, null, 2) + '\n';
-  }
-
-  raiz.querySelectorAll('[data-vista]').forEach(function (b) {
-    b.addEventListener('click', function () { vista = b.dataset.vista; dibujar(); });
-  });
-  raiz.querySelectorAll('[data-filtro]').forEach(function (b) {
-    b.addEventListener('click', function () { filtro = b.dataset.filtro; dibujar(); });
-  });
-  document.getElementById('roadmap-editar').addEventListener('click', function () {
-    editando = !editando;
-    estado.textContent = '';
-    dibujar();
-  });
-  document.getElementById('roadmap-copiar').addEventListener('click', function () {
-    var campo = salida.querySelector('textarea');
-    campo.value = paraPublicar();
-    salida.hidden = false;
-    campo.select();
-    var aMano = function () { estado.textContent = 'No se pudo copiar solo. El texto quedó seleccionado: copialo con Ctrl+C.'; };
-    if (!navigator.clipboard) { aMano(); return; }
-    navigator.clipboard.writeText(campo.value).then(function () {
-      estado.textContent = 'Puntajes copiados.';
-    }, aMano);
-  });
-  document.getElementById('roadmap-restaurar').addEventListener('click', function () {
-    if (!confirm('¿Descartar tus puntajes y volver a los publicados?')) return;
-    propios = {};
-    guardar();
-    estado.textContent = 'Volviste a los puntajes publicados.';
-    dibujar();
-  });
-  window.addEventListener('hashchange', function () {
-    if (location.hash !== '#critico' && location.hash !== '#completo') return;
-    vista = location.hash.slice(1);
-    dibujar();
-  });
-
-  dibujar();
-})();
-</script>
+    <nav class="atajos" aria-label="En esta página"><a href="#critico">Seguro toman en teoría<b>9</b></a><a href="#completo">Roadmap completo<b>39</b></a></nav>
+    <h2 class="rm-tit" id="critico">Temas que seguro toman en teoría</h2>
+    <p class="rm-nota">Si tenés poco tiempo, empezá por acá. Las veces salen del <a href="91-finales-parciales.html">ranking de temas 2019-2022</a>.</p>
+    <ul class="lista">
+      <li><a class="fila" style="--h:172" href="04-alu.html">
+        <span class="fila-n">1</span>
+        <span class="fila-cuerpo"><span class="fila-nom">Punto flotante: formato, fases y ejemplo</span><span class="fila-desc">ALU · 5 veces</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="05-memoria-central.html">
+        <span class="fila-n">2</span>
+        <span class="fila-cuerpo"><span class="fila-nom">Jerarquía de memorias, con cada nivel</span><span class="fila-desc">Memoria Central · 5 veces</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="08-assembler.html">
+        <span class="fila-n">3</span>
+        <span class="fila-cuerpo"><span class="fila-nom">Arquitectura del 8086</span><span class="fila-desc">Assembler y Entrada/Salida · 5 veces</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="03-circuitos-secuenciales.html">
+        <span class="fila-n">4</span>
+        <span class="fila-cuerpo"><span class="fila-nom">Autómatas: definición, funciones y esquema</span><span class="fila-desc">Circuitos Secuenciales · 4 veces</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="03-circuitos-secuenciales.html">
+        <span class="fila-n">5</span>
+        <span class="fila-cuerpo"><span class="fila-nom">Biestables: tablas de funcionamiento y excitación</span><span class="fila-desc">Circuitos Secuenciales · 3 veces</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="04-alu.html">
+        <span class="fila-n">6</span>
+        <span class="fila-cuerpo"><span class="fila-nom">Sumador/sustractor binario y desbordamiento</span><span class="fila-desc">ALU · 3 veces</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="06-unidad-control.html">
+        <span class="fila-n">7</span>
+        <span class="fila-cuerpo"><span class="fila-nom">Ecuaciones y diagramas de LEC, SRM y EAC</span><span class="fila-desc">Unidad de Control · LEC, 3 veces; SRM, 2 veces</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="06-unidad-control.html">
+        <span class="fila-n">8</span>
+        <span class="fila-cuerpo"><span class="fila-nom">Cronogramas de las instrucciones SAI y ALM</span><span class="fila-desc">Unidad de Control · 3 veces cada uno</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="90-apuntes-teoria.html">
+        <span class="fila-n">9</span>
+        <span class="fila-cuerpo"><span class="fila-nom">Canales: enlace programado y programa de canal</span><span class="fila-desc">Assembler y Entrada/Salida · 3 veces cada uno</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+    </ul>
+    <h2 class="rm-tit" id="completo">Roadmap completo</h2>
+    <p class="rm-nota">Todos los temas, en orden y sin plazos: avanzá a tu ritmo. <a href="00-videos-teoria.html">Ver todos los videos en orden.</a></p>
+    <h3 class="grupo" style="--h:172">1. Sistemas de Numeración y Codificación</h3>
+    <ul class="lista">
+      <li><a class="fila" style="--h:172" href="01-sistemas-numeracion.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Generaciones de computadoras</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="01-sistemas-numeracion.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Sistemas de numeración y cambios de base</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="01-sistemas-numeracion.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Códigos BCD, Aiken, Gray y exceso 3</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="01-sistemas-numeracion.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Hamming: detectar y corregir errores</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+    </ul>
+    <h3 class="grupo" style="--h:172">2. Álgebra de Boole y Circuitos Combinacionales</h3>
+    <ul class="lista">
+      <li><a class="fila" style="--h:172" href="02-algebra-boole.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Simplificar con reglas de Boole</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="02-algebra-boole.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Mapas de Karnaugh</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="02-algebra-boole.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Minitérminos y formas normales</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="02-algebra-boole.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Diseño combinacional: comparadores</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+    </ul>
+    <h3 class="grupo" style="--h:172">3. Circuitos Secuenciales</h3>
+    <ul class="lista">
+      <li><a class="fila" style="--h:172" href="03-circuitos-secuenciales.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Autómatas: definición, funciones y esquema</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="03-circuitos-secuenciales.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Biestables: tablas de funcionamiento y excitación</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="03-circuitos-secuenciales.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Diseño secuencial: estados, tablas y circuito</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="03-circuitos-secuenciales.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Secuencias y operaciones con entrada en serie</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="03-circuitos-secuenciales.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Registros con biestables RS, T, D y JK</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="03-circuitos-secuenciales.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Monoestables y báscula</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+    </ul>
+    <h3 class="grupo" style="--h:172">4. ALU</h3>
+    <ul class="lista">
+      <li><a class="fila" style="--h:172" href="04-alu.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Sumador/sustractor binario y desbordamiento</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="04-alu.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Sumadores en BCD y otras bases</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="04-alu.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Operaciones elementales y mini ALU</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="04-alu.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Suma en punto fijo</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="04-alu.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Punto flotante: formato, fases y ejemplo</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="04-alu.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Multiplicación</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="04-alu.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">División en ABACUS</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+    </ul>
+    <h3 class="grupo" style="--h:172">5. Memoria Central</h3>
+    <ul class="lista">
+      <li><a class="fila" style="--h:172" href="05-memoria-central.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Jerarquía de memorias, con cada nivel</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="05-memoria-central.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Clasificación de memorias</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="05-memoria-central.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Organización 2D, 2½D y 3D: compuertas y entradas</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="05-memoria-central.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Modos de direccionamiento</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="05-memoria-central.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Ciclo de histéresis y núcleos de ferrita</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="05-memoria-central.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Memorias estáticas y dinámicas</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+    </ul>
+    <h3 class="grupo" style="--h:172">6. Unidad de Control</h3>
+    <ul class="lista">
+      <li><a class="fila" style="--h:172" href="06-unidad-control.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Diagrama completo de ABACUS</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="06-unidad-control.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Cronogramas de las instrucciones SAI y ALM</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="06-unidad-control.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Ecuaciones y diagramas de LEC, SRM y EAC</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="06-unidad-control.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Secuenciador microprogramado y modelo de Wilkes</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="06-unidad-control.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">CISC y RISC</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="06-unidad-control.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Bits de buses, registros y formato de instrucción</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+    </ul>
+    <h3 class="grupo" style="--h:172">7. Lenguaje de Máquina</h3>
+    <ul class="lista">
+      <li><a class="fila" style="--h:172" href="07-lenguaje-maquina.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Programa que recorre un intervalo de memoria</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="07-lenguaje-maquina.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Uso de índices y direccionamiento indexado</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+    </ul>
+    <h3 class="grupo" style="--h:172">8. Assembler y Entrada/Salida</h3>
+    <ul class="lista">
+      <li><a class="fila" style="--h:172" href="08-assembler.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Arquitectura del 8086</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="08-assembler.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Programar en Assembler: cadenas y vectores</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="08-assembler.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Leer teclado y mostrar en pantalla</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="90-apuntes-teoria.html">
+        
+        <span class="fila-cuerpo"><span class="fila-nom">Canales: enlace programado y programa de canal</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+    </ul>
   </section>
   <footer class="pie-sitio">
     <span>Arquitectura de Computadoras · UTN FRRE</span>

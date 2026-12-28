@@ -789,61 +789,9 @@ a { color: inherit; text-decoration: none; }
 
 /* ================================ Roadmap ============================== */
 
-.rm-barra { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 26px; }
-.rm-grupo { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--borde-vivo); border-radius: 10px; }
-.rm-barra button, .rm-propios button {
-  font: inherit;
-  font-size: 14px;
-  color: var(--apagado);
-  background: transparent;
-  border: 0;
-  border-radius: 7px;
-  padding: 8px 13px;
-  cursor: pointer;
-}
-.rm-barra button:hover, .rm-propios button:hover { color: var(--tinta); background: var(--elevada); }
-.rm-barra button[aria-pressed="true"] { color: var(--tinta); background: hsl(var(--senal) 60% 50% / .2); }
-.rm-barra .rm-editar { border: 1px solid var(--borde-vivo); margin-left: auto; padding: 11px 16px; }
-.rm-propios { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; font-size: 14px; }
-.rm-propios[hidden], .rm-grupo[hidden] { display: none; }
-.rm-propios span { margin-right: auto; }
-.rm-propios button { border: 1px solid var(--borde-vivo); }
-.rm-nota, .rm-ayuda { color: var(--apagado); margin: 18px 0 0; max-width: 68ch; }
-.rm-estado { color: var(--apagado); font-size: 14px; min-height: 1.5em; margin: 8px 0 0; }
-.rm-salida textarea {
-  width: 100%; height: 130px;
-  font-family: var(--mono); font-size: 12px;
-  color: var(--tinta); background: var(--superficie);
-  border: 1px solid var(--borde-vivo); border-radius: 9px; padding: 10px;
-}
-.rm-salida p { font-size: 14px; color: var(--apagado); margin: 0 0 8px; }
-.rm-enlace { text-decoration: underline; text-underline-offset: 3px; }
-
-.subtema { display: flex; align-items: center; gap: 24px; padding: 15px 0; }
-.subtema-txt { flex: 1; min-width: 0; }
-.subtema-txt a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.subtema-notas { flex: none; display: grid; gap: 5px; }
-.escala { display: grid; grid-template-columns: 62px auto 14px; align-items: center; gap: 10px; font-size: 13px; color: var(--apagado); }
-.escala.teoria { --p: 210; }
-.escala.practica { --p: 38; }
-.escala-puntos { display: flex; gap: 4px; }
-.escala-num { font-family: var(--mono); color: var(--tinta); }
-.punto { width: 18px; height: 8px; border-radius: 3px; background: var(--borde-vivo); }
-.punto.lleno { background: hsl(var(--p) 80% 56%); }
-.editando .escala-puntos { gap: 0; }
-.editando .punto { width: 34px; height: 34px; padding: 11px 3px; border: 0; background: none; cursor: pointer; }
-.editando .punto::before { content: ""; display: block; height: 12px; border-radius: 4px; background: var(--borde-vivo); }
-.editando .punto.lleno::before { background: hsl(var(--p) 80% 56%); }
-.editando .punto:hover::before { outline: 2px solid hsl(var(--p) 80% 56%); outline-offset: 1px; }
-.rm-barra button:focus-visible, .rm-propios button:focus-visible, .punto:focus-visible, .subtema a:focus-visible {
-  outline: 2px solid hsl(var(--senal) 85% 62%);
-  outline-offset: 2px;
-}
-
-@media (max-width: 720px) {
-  .subtema { flex-direction: column; align-items: stretch; gap: 10px; }
-  .rm-barra .rm-editar { margin-left: 0; }
-}
+.rm-tit { font-size: 1.35rem; margin: 44px 0 6px; scroll-margin-top: 110px; }
+.rm-nota { color: var(--apagado); margin: 0 0 6px; max-width: 68ch; }
+.rm-nota a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ============================ Pie de sección ========================== */
 
@@ -1188,42 +1136,44 @@ function encabezadoSeccion(seccion) {
   </header>`;
 }
 
-/** El roadmap lo dibuja el cliente: el orden depende de los puntajes. */
+/** Primero lo que seguro toman en teoría; después, todos los temas en orden. */
 function cuerpoRoadmap(seccion) {
-  const datos = JSON.stringify(seccion.datos).replace(/</g, '\\u003c');
-  const cliente = fs.readFileSync(path.join(RAIZ, 'scripts', 'lib', 'roadmap-cliente.js'), 'utf8');
+  const { temas, seguro_en_teoria: seguro } = seccion.datos;
+  const h = matizDe(seccion);
+  const porId = new Map(
+    temas.flatMap((t) => t.subtemas.map((s) => [s.id, { ...s, tema: t.titulo, pagina: s.pagina ?? t.id }])),
+  );
+  const filaTema = (s, detalle, n) => `      <li><a class="fila" style="--h:${h}" href="${encodeURIComponent(s.pagina)}.html">
+        ${n ? `<span class="fila-n">${n}</span>` : ''}
+        <span class="fila-cuerpo"><span class="fila-nom">${esc(s.titulo)}</span>${detalle ? `<span class="fila-desc">${esc(detalle)}</span>` : ''}</span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>`;
 
-  return `    <div id="roadmap">
-      <div class="rm-barra">
-        <div class="rm-grupo" role="group" aria-label="Versión del roadmap">
-          <button type="button" data-vista="completo">Completo</button>
-          <button type="button" data-vista="critico">Crítico</button>
-        </div>
-        <div class="rm-grupo" role="group" aria-label="Ordenar por" id="roadmap-filtros">
-          <button type="button" data-filtro="ambas">Las dos</button>
-          <button type="button" data-filtro="teoria">Teoría</button>
-          <button type="button" data-filtro="practica">Práctica</button>
-        </div>
-        <button type="button" class="rm-editar" id="roadmap-editar">Puntuar temas</button>
-      </div>
-      <p class="rm-nota"><span id="roadmap-nota"></span> <a class="rm-enlace" href="00-videos-teoria.html">Ver todos los videos en orden.</a> El ranking y los 5 finales que se nombran están en <a class="rm-enlace" href="91-finales-parciales.html">Exámenes</a>.</p>
-      <p class="rm-ayuda" id="roadmap-ayuda" hidden>Tocá del 1 al 5 según cuánto creas que lo toman. Tocá de nuevo el mismo valor para quitarlo. El crítico se reordena al terminar.</p>
-      <div class="rm-propios" id="roadmap-propios" hidden>
-        <span>Estás viendo tus puntajes, guardados en este navegador.</span>
-        <button type="button" id="roadmap-copiar">Copiar para publicar</button>
-        <button type="button" id="roadmap-restaurar">Volver a los publicados</button>
-      </div>
-      <p class="rm-estado" id="roadmap-estado" role="status"></p>
-      <div class="rm-salida" id="roadmap-salida" hidden>
-        <p>Para que los vean todos, reemplazá el contenido de data/roadmap.json con este texto y corré npm run build.</p>
-        <textarea readonly aria-label="Puntajes para publicar"></textarea>
-      </div>
-      <div id="roadmap-lista"></div>
-      <noscript><p class="vacio">El roadmap necesita JavaScript activado.</p></noscript>
-    </div>
-    <script type="application/json" id="datos-roadmap">${datos}</script>
-    <script>
-${cliente}</script>`;
+  const lista = seguro
+    .map(({ id, nota }, i) => {
+      const s = porId.get(id);
+      if (!s) throw new Error(`roadmap.json: "${id}" está en seguro_en_teoria pero no en temas`);
+      return filaTema(s, [s.tema, nota].filter(Boolean).join(' · '), i + 1);
+    })
+    .join('\n');
+  const completo = temas
+    .map(
+      (t, i) => `    <h3 class="grupo" style="--h:${h}">${i + 1}. ${esc(t.titulo)}</h3>
+    <ul class="lista">
+${t.subtemas.map((s) => filaTema(porId.get(s.id))).join('\n')}
+    </ul>`,
+    )
+    .join('\n');
+
+  return `    <nav class="atajos" aria-label="En esta página"><a href="#critico">Seguro toman en teoría<b>${seguro.length}</b></a><a href="#completo">Roadmap completo<b>${porId.size}</b></a></nav>
+    <h2 class="rm-tit" id="critico">Temas que seguro toman en teoría</h2>
+    <p class="rm-nota">Si tenés poco tiempo, empezá por acá. Las veces salen del <a href="91-finales-parciales.html">ranking de temas 2019-2022</a>.</p>
+    <ul class="lista">
+${lista}
+    </ul>
+    <h2 class="rm-tit" id="completo">Roadmap completo</h2>
+    <p class="rm-nota">Todos los temas, en orden y sin plazos: avanzá a tu ritmo. <a href="00-videos-teoria.html">Ver todos los videos en orden.</a></p>
+${completo}`;
 }
 
 /** Bloques de una página, con atajos arriba para saltar a cada uno. */
@@ -1490,7 +1440,7 @@ function indiceMarkdown(paginas) {
   for (const p of paginas) {
     lineas.push('<details>', `<summary><b>${esc(p.titulo)}</b></summary>`, '');
     if (p.tipo === 'roadmap') {
-      lineas.push('Completo y crítico, con puntajes de teoría y práctica por tema.', '');
+      lineas.push('Los temas que seguro toman en teoría y el recorrido completo.', '');
     }
     for (const b of p.bloques ?? []) {
       lineas.push(`**${b.titulo}**`, '');
