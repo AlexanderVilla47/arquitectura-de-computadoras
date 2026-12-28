@@ -1,7 +1,7 @@
 {
   "curso": "Arquitectura de Computadoras",
   "subtitulo": "UTN FRRE",
-  "generado": "2026-12-28T21:51:50.242Z",
+  "generado": "2026-12-28T22:49:45.138Z",
   "pendientes": [],
   "secciones": [
     {
@@ -722,13 +722,6 @@
         },
         {
           "tipo": "pdf",
-          "titulo": "ARQ FinalPractica Diciembre 2025",
-          "archivo": "Recursos Extras/Teoria/ARQ_FinalPractica_Diciembre_2025.pdf",
-          "ext": "pdf",
-          "bytes": 103970
-        },
-        {
-          "tipo": "pdf",
           "titulo": "Arquitectura - Teoria para final",
           "archivo": "Recursos Extras/Teoria/Arquitectura - Teoria para final.pdf",
           "ext": "pdf",
@@ -785,105 +778,119 @@
       "tipo": "archivos",
       "titulo": "Finales y Parciales Resueltos",
       "subtitulo": "Exámenes resueltos",
-      "ruta": "Recursos Extras/Finales",
+      "ruta": "Recursos Extras/Examenes",
       "items": [
         {
           "tipo": "pdf",
-          "titulo": "1er parcial resuelto",
-          "archivo": "Recursos Extras/Finales/1er parcial resuelto.pdf",
+          "titulo": "ARQ FinalPractica Diciembre 2025",
+          "archivo": "Recursos Extras/Examenes/Finales/ARQ_FinalPractica_Diciembre_2025.pdf",
           "ext": "pdf",
-          "bytes": 25223898
-        },
-        {
-          "tipo": "pdf",
-          "titulo": "1er PARCIAL",
-          "archivo": "Recursos Extras/Finales/1er_PARCIAL.pdf",
-          "ext": "pdf",
-          "bytes": 25220162
-        },
-        {
-          "tipo": "pdf",
-          "titulo": "2do parcial resuelto",
-          "archivo": "Recursos Extras/Finales/2do parcial resuelto (1).pdf",
-          "ext": "pdf",
-          "bytes": 11694846
-        },
-        {
-          "tipo": "pdf",
-          "titulo": "3er parcial resuelto",
-          "archivo": "Recursos Extras/Finales/3er parcial resuelto.pdf",
-          "ext": "pdf",
-          "bytes": 7477961
-        },
-        {
-          "tipo": "pdf",
-          "titulo": "09. Compilado 1er parcial",
-          "archivo": "Recursos Extras/Finales/09. Compilado 1er parcial.pdf",
-          "ext": "pdf",
-          "bytes": 5461404
+          "bytes": 103970
         },
         {
           "tipo": "pdf",
           "titulo": "EJ1 PARCIAL",
-          "archivo": "Recursos Extras/Finales/EJ1_PARCIAL.pdf",
+          "archivo": "Recursos Extras/Examenes/Finales/EJ1_PARCIAL.pdf",
           "ext": "pdf",
           "bytes": 211322
         },
         {
           "tipo": "pdf",
           "titulo": "Ejercicio 2",
-          "archivo": "Recursos Extras/Finales/Ejercicio 2.pdf",
+          "archivo": "Recursos Extras/Examenes/Finales/Ejercicio 2.pdf",
           "ext": "pdf",
           "bytes": 114919
         },
         {
           "tipo": "pdf",
           "titulo": "EJERCICIO Alarma",
-          "archivo": "Recursos Extras/Finales/EJERCICIO_Alarma.pdf",
+          "archivo": "Recursos Extras/Examenes/Finales/EJERCICIO_Alarma.pdf",
           "ext": "pdf",
           "bytes": 146911
         },
         {
           "tipo": "pdf",
           "titulo": "Ejercicios de Examenes Finales - Arquitectura de Computadoras - By Geradem",
-          "archivo": "Recursos Extras/Finales/Ejercicios de Examenes Finales - Arquitectura de Computadoras - By Geradem.pdf",
+          "archivo": "Recursos Extras/Examenes/Finales/Ejercicios de Examenes Finales - Arquitectura de Computadoras - By Geradem.pdf",
           "ext": "pdf",
           "bytes": 805844
         },
         {
-          "tipo": "imagen",
-          "titulo": "PHOTO-2026-02-09-17-45-26",
-          "archivo": "Recursos Extras/Finales/PHOTO-2026-02-09-17-45-26.jpg",
-          "ext": "jpg",
-          "bytes": 106464
+          "tipo": "pagina",
+          "titulo": "Final 17-12-2026 - enunciado",
+          "archivo": "Recursos Extras/Examenes/Finales/Final 17-12-2026 - enunciado.html",
+          "ext": "html",
+          "bytes": 5463
         },
         {
           "tipo": "imagen",
-          "titulo": "PHOTO-2026-02-09-17-45-26(1)",
-          "archivo": "Recursos Extras/Finales/PHOTO-2026-02-09-17-45-26(1).jpg",
-          "ext": "jpg",
-          "bytes": 96917
-        },
-        {
-          "tipo": "imagen",
-          "titulo": "PHOTO-2026-02-09-17-45-26(2)",
-          "archivo": "Recursos Extras/Finales/PHOTO-2026-02-09-17-45-26(2).jpg",
-          "ext": "jpg",
-          "bytes": 372517
-        },
-        {
-          "tipo": "imagen",
-          "titulo": "PHOTO-2026-02-09-17-45-26(3)",
-          "archivo": "Recursos Extras/Finales/PHOTO-2026-02-09-17-45-26(3).jpg",
+          "titulo": "Final 2023-08-03",
+          "archivo": "Recursos Extras/Examenes/Finales/Final 2023-08-03.jpg",
           "ext": "jpg",
           "bytes": 133832
         },
         {
           "tipo": "imagen",
-          "titulo": "PHOTO-2026-02-09-17-45-26(4)",
-          "archivo": "Recursos Extras/Finales/PHOTO-2026-02-09-17-45-26(4).jpg",
+          "titulo": "Final 2025-02-20",
+          "archivo": "Recursos Extras/Examenes/Finales/Final 2025-02-20.jpg",
+          "ext": "jpg",
+          "bytes": 106464
+        },
+        {
+          "tipo": "imagen",
+          "titulo": "Final 2025-02-27",
+          "archivo": "Recursos Extras/Examenes/Finales/Final 2025-02-27.jpg",
           "ext": "jpg",
           "bytes": 88662
+        },
+        {
+          "tipo": "imagen",
+          "titulo": "Final 2025-03-06",
+          "archivo": "Recursos Extras/Examenes/Finales/Final 2025-03-06.jpg",
+          "ext": "jpg",
+          "bytes": 372517
+        },
+        {
+          "tipo": "imagen",
+          "titulo": "Final sin fecha - alarma",
+          "archivo": "Recursos Extras/Examenes/Finales/Final sin fecha - alarma.jpg",
+          "ext": "jpg",
+          "bytes": 96917
+        },
+        {
+          "tipo": "pdf",
+          "titulo": "1er parcial resuelto",
+          "archivo": "Recursos Extras/Examenes/Parciales/1er parcial resuelto.pdf",
+          "ext": "pdf",
+          "bytes": 25223898
+        },
+        {
+          "tipo": "pdf",
+          "titulo": "1er PARCIAL",
+          "archivo": "Recursos Extras/Examenes/Parciales/1er_PARCIAL.pdf",
+          "ext": "pdf",
+          "bytes": 25220162
+        },
+        {
+          "tipo": "pdf",
+          "titulo": "2do parcial resuelto",
+          "archivo": "Recursos Extras/Examenes/Parciales/2do parcial resuelto (1).pdf",
+          "ext": "pdf",
+          "bytes": 11694846
+        },
+        {
+          "tipo": "pdf",
+          "titulo": "3er parcial resuelto",
+          "archivo": "Recursos Extras/Examenes/Parciales/3er parcial resuelto.pdf",
+          "ext": "pdf",
+          "bytes": 7477961
+        },
+        {
+          "tipo": "pdf",
+          "titulo": "09. Compilado 1er parcial",
+          "archivo": "Recursos Extras/Examenes/Parciales/09. Compilado 1er parcial.pdf",
+          "ext": "pdf",
+          "bytes": 5461404
         }
       ]
     },
@@ -1171,14 +1178,6 @@
       "subtitulo": "Exámenes, simulacros y páginas de estudio",
       "ruta": "Recursos Extras/Preparar el Final",
       "items": [
-        {
-          "tipo": "pagina",
-          "titulo": "Final 17-12-2026 - enunciado",
-          "archivo": "Recursos Extras/Preparar el Final/Final 17-12-2026 - enunciado.html",
-          "ext": "html",
-          "bytes": 5460,
-          "descripcion": "Assembler, registro con biestables RS, T y D, y detector de secuencias. Sin resolver."
-        },
         {
           "tipo": "enlace",
           "titulo": "Final de Arquitectura - laboratorios, simulacros y flashcards",

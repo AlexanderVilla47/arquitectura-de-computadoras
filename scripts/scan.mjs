@@ -46,7 +46,7 @@ const EXTRAS = [
     orden: 90,
   },
   {
-    ruta: 'Recursos Extras/Finales',
+    ruta: 'Recursos Extras/Examenes',
     id: '91-finales-parciales',
     titulo: 'Finales y Parciales Resueltos',
     subtitulo: 'Exámenes resueltos',

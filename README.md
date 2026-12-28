@@ -141,13 +141,16 @@ Aula Cursado Especial/
   Videos Teoria.docx        tabla de videos con sus links de YouTube
 Recursos Extras/
   Teoria/                   apuntes completos y resúmenes
-  Finales/                  parciales y finales resueltos
+  Examenes/Finales/         finales: fotos, PDF y resueltos
+  Examenes/Parciales/       parciales: enunciados y resueltos
   Material Propio/<N Tema>/ simuladores y apuntes propios, por tema
-  Preparar el Final/        último final y links a páginas de estudio
+  Preparar el Final/        links a páginas de estudio
   *.pdf                     compilados y práctica suelta
 _Entrada/                   buzón: tirá acá lo nuevo y después se clasifica
 _NoPublicar/                fuera del repo: libros con copyright y originales
 data/curso.json             inventario generado del material
+data/ejercicios-examenes.md ejercicios de parciales y finales por tema (editable a mano)
+data/figuras/               dibujos y circuitos de esos ejercicios
 data/roadmap.json           temas del roadmap (editable a mano)
 data/organizacion.json      dónde va cada cosa y cómo se llama (editable a mano)
 scripts/
@@ -269,10 +272,10 @@ El recorrido completo y los temas de teoría que seguro toman.
 - [Clase de ejercicios I](https://www.youtube.com/watch?v=lOPADeQ4RM0&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=18&pp=iAQB0gcJCa0JAYcqIYzv)
 - [Clase de ejercicios II](https://www.youtube.com/watch?v=pj_t_Tf7oPY&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=19&pp=iAQB)
 - [Secuenciales: más ejercicios resueltos](Recursos%20Extras/EJERCICIOS%20RESUELTOS%20DE%20SECUENCIALES.pdf)
-- [Separador de vigas: ejercicio resuelto](Recursos%20Extras/Finales/EJ1_PARCIAL.pdf)
-- [Alarma con temporizador: ejercicio resuelto](Recursos%20Extras/Finales/EJERCICIO_Alarma.pdf)
-- [Comparador de dos números en serie: ejercicio resuelto](Recursos%20Extras/Finales/Ejercicio%202.pdf)
-- [Semáforo con pulsador peatonal: ejercicio resuelto](Recursos%20Extras/Teoria/ARQ_FinalPractica_Diciembre_2025.pdf)
+- [Separador de vigas: ejercicio resuelto](Recursos%20Extras/Examenes/Finales/EJ1_PARCIAL.pdf)
+- [Alarma con temporizador: ejercicio resuelto](Recursos%20Extras/Examenes/Finales/EJERCICIO_Alarma.pdf)
+- [Comparador de dos números en serie: ejercicio resuelto](Recursos%20Extras/Examenes/Finales/Ejercicio%202.pdf)
+- [Semáforo con pulsador peatonal: ejercicio resuelto](Recursos%20Extras/Examenes/Finales/ARQ_FinalPractica_Diciembre_2025.pdf)
 
 **Comprobar**
 
@@ -420,36 +423,38 @@ El recorrido completo y los temas de teoría que seguro toman.
 <details>
 <summary><b>Exámenes</b></summary>
 
+[162 ejercicios de finales y parciales, por tema](data/ejercicios-examenes.md)
+
 **Qué toman**
 
 - [Ranking de temas de teoría, 2019 a 2022](Recursos%20Extras/ranking%20temas%20%202019%20a%202022.pdf)
 - [Final teórico: análisis de 21 exámenes y apunte](https://claude.ai/artifact/VFch6YUXcjnCFj8DMXtvUR)
 
-**Finales: enunciados**
+**Finales: originales**
 
-- [Final práctico del 17-12-2026](Recursos%20Extras/Preparar%20el%20Final/Final%2017-12-2026%20-%20enunciado.html)
-- [Final del 06-03-2025](Recursos%20Extras/Finales/PHOTO-2026-02-09-17-45-26(2).jpg)
-- [Final del 27-02-2025](Recursos%20Extras/Finales/PHOTO-2026-02-09-17-45-26(4).jpg)
-- [Final del 20-02-2025](Recursos%20Extras/Finales/PHOTO-2026-02-09-17-45-26.jpg)
-- [Final del 03-08-2023](Recursos%20Extras/Finales/PHOTO-2026-02-09-17-45-26(3).jpg)
-- [Ejercicio de la alarma (sin fecha)](Recursos%20Extras/Finales/PHOTO-2026-02-09-17-45-26(1).jpg)
+- [Final práctico del 17-12-2026](Recursos%20Extras/Examenes/Finales/Final%2017-12-2026%20-%20enunciado.html)
+- [Final del 06-03-2025](Recursos%20Extras/Examenes/Finales/Final%202025-03-06.jpg)
+- [Final del 27-02-2025](Recursos%20Extras/Examenes/Finales/Final%202025-02-27.jpg)
+- [Final del 20-02-2025](Recursos%20Extras/Examenes/Finales/Final%202025-02-20.jpg)
+- [Final del 03-08-2023](Recursos%20Extras/Examenes/Finales/Final%202023-08-03.jpg)
+- [Ejercicio de la alarma (sin fecha)](Recursos%20Extras/Examenes/Finales/Final%20sin%20fecha%20-%20alarma.jpg)
 
-**Finales: practicar**
+**Finales: resueltos y para practicar**
 
-- [Separador de vigas: ejercicio resuelto](Recursos%20Extras/Finales/EJ1_PARCIAL.pdf)
-- [Semáforo con pulsador peatonal: ejercicio resuelto](Recursos%20Extras/Teoria/ARQ_FinalPractica_Diciembre_2025.pdf)
-- [Alarma con temporizador: ejercicio resuelto](Recursos%20Extras/Finales/EJERCICIO_Alarma.pdf)
-- [Comparador de dos números en serie: ejercicio resuelto](Recursos%20Extras/Finales/Ejercicio%202.pdf)
-- [Ejercicios de finales agrupados por tema](Recursos%20Extras/Finales/Ejercicios%20de%20Examenes%20Finales%20-%20Arquitectura%20de%20Computadoras%20-%20By%20Geradem.pdf)
+- [Separador de vigas: ejercicio resuelto](Recursos%20Extras/Examenes/Finales/EJ1_PARCIAL.pdf)
+- [Semáforo con pulsador peatonal: ejercicio resuelto](Recursos%20Extras/Examenes/Finales/ARQ_FinalPractica_Diciembre_2025.pdf)
+- [Alarma con temporizador: ejercicio resuelto](Recursos%20Extras/Examenes/Finales/EJERCICIO_Alarma.pdf)
+- [Comparador de dos números en serie: ejercicio resuelto](Recursos%20Extras/Examenes/Finales/Ejercicio%202.pdf)
+- [Ejercicios de finales agrupados por tema](Recursos%20Extras/Examenes/Finales/Ejercicios%20de%20Examenes%20Finales%20-%20Arquitectura%20de%20Computadoras%20-%20By%20Geradem.pdf)
 - [Finales prácticos: 75 ejercicios por tema](https://claude.ai/artifact/Tkhbp2MRymcW7zz9NkbLec)
 - [Final: laboratorios, simulacros y flashcards](https://claude.ai/artifact/FTC3EEscvF89Y3L5U2zQhd)
 
-**Parciales**
+**Parciales: originales**
 
-- [Primer parcial resuelto](Recursos%20Extras/Finales/1er%20parcial%20resuelto.pdf)
-- [Segundo parcial resuelto](Recursos%20Extras/Finales/2do%20parcial%20resuelto%20(1).pdf)
-- [Tercer parcial resuelto](Recursos%20Extras/Finales/3er%20parcial%20resuelto.pdf)
-- [Primer parcial: enunciados de varios años](Recursos%20Extras/Finales/09.%20Compilado%201er%20parcial.pdf)
+- [Primer parcial resuelto](Recursos%20Extras/Examenes/Parciales/1er%20parcial%20resuelto.pdf)
+- [Segundo parcial resuelto](Recursos%20Extras/Examenes/Parciales/2do%20parcial%20resuelto%20(1).pdf)
+- [Tercer parcial resuelto](Recursos%20Extras/Examenes/Parciales/3er%20parcial%20resuelto.pdf)
+- [Primer parcial: enunciados de varios años](Recursos%20Extras/Examenes/Parciales/09.%20Compilado%201er%20parcial.pdf)
 - [Parciales anteriores](Recursos%20Extras/Cuestionarios/07-parciales-anteriores.html)
 
 **Repasar antes del parcial**

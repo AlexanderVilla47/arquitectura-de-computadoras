@@ -17,12 +17,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { leerEjercicios } from './lib/ejercicios.mjs';
 import { organizar } from './lib/organizacion.mjs';
 import { RAIZ, esc, hrefDeRuta, tamanoLegible } from './lib/util.mjs';
 
 const ENTRADA = path.join(RAIZ, 'data', 'curso.json');
 const ORGANIZACION = path.join(RAIZ, 'data', 'organizacion.json');
 const ROADMAP = path.join(RAIZ, 'data', 'roadmap.json');
+const EJERCICIOS = path.join(RAIZ, 'data', 'ejercicios-examenes.md');
 const SITIO = path.join(RAIZ, 'site');
 const DIR_SECCIONES = path.join(SITIO, 'secciones');
 const README = path.join(RAIZ, 'README.md');
@@ -793,6 +795,44 @@ a { color: inherit; text-decoration: none; }
 .rm-nota { color: var(--apagado); margin: 0 0 6px; max-width: 68ch; }
 .rm-nota a { text-decoration: underline; text-underline-offset: 3px; }
 
+/* ========================= Ejercicios de examen ======================= */
+
+.filtro { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+.filtro button {
+  font: inherit; font-size: .9rem; color: var(--apagado); cursor: pointer;
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: 999px; padding: 8px 16px;
+}
+.filtro button:hover { color: var(--tinta); }
+.filtro button[aria-pressed="true"] { color: var(--fondo); background: var(--tinta); border-color: var(--tinta); }
+.filtro button:focus-visible, .ej summary:focus-visible, .ej .tabla:focus-visible, .ej a:focus-visible {
+  outline: 2px solid hsl(var(--senal) 80% 50%); outline-offset: 2px;
+}
+
+.ej { border: 1px solid var(--borde); border-radius: 10px; background: var(--superficie); margin: 8px 0; scroll-margin-top: 110px; }
+.ej summary { display: flex; align-items: center; gap: 12px; padding: 13px 16px; cursor: pointer; list-style: none; }
+.ej summary::-webkit-details-marker { display: none; }
+.ej summary::before { content: "+"; font-family: var(--mono); color: var(--apagado); width: 1ch; flex: none; }
+.ej[open] summary::before { content: "−"; }
+.ej summary:hover { background: var(--elevada); border-radius: 10px; }
+.ej-tit { flex: 1; min-width: 0; font-weight: 600; }
+.ej-marcas { display: flex; gap: 6px; flex: none; }
+.marca { font-size: .78rem; border: 1px solid var(--borde-vivo); border-radius: 999px; padding: 2px 9px; color: var(--apagado); }
+.marca.final { color: var(--tinta); border-color: currentColor; }
+.ej-cuerpo { padding: 2px 16px 18px; border-top: 1px solid var(--borde); overflow-wrap: anywhere; }
+.ej-cuerpo p { margin: 14px 0 0; max-width: 72ch; }
+.ej-cuerpo ul { margin: 12px 0 0; padding-left: 20px; }
+.ej-cuerpo li { margin: 5px 0; }
+.ej-cuerpo .origenes { list-style: none; padding: 0; margin: 14px 0 0; color: var(--apagado); font-size: .92rem; }
+.ej-cuerpo a, .tema-nota a { text-decoration: underline; text-underline-offset: 3px; }
+.ej-cuerpo code { font-family: var(--mono); font-size: .92em; }
+.ej-cuerpo img { display: block; max-width: 100%; max-height: 460px; height: auto; margin: 16px 0 0; border-radius: 6px; background: #fff; }
+.neg { display: inline-block; border-top: 1px solid currentColor; line-height: 1.15; padding-top: 1px; margin: 2px 2px 0; }
+.ej .tabla { overflow-x: auto; margin: 14px 0 0; }
+.ej table { border-collapse: collapse; min-width: 100%; font-size: .92rem; }
+.ej th, .ej td { border: 1px solid var(--borde); padding: 8px 10px; text-align: left; vertical-align: top; min-width: 9ch; overflow-wrap: normal; }
+.ej th { background: var(--elevada); }
+[hidden] { display: none !important; }
+
 /* ============================ Pie de sección ========================== */
 
 .nav-pies {
@@ -1106,6 +1146,7 @@ function conteoDe(seccion) {
   const otros = vivos.filter((i) => i.tipo !== 'video' && i.tipo !== 'cuestionario').length;
   const preguntas = vivos.reduce((suma, i) => suma + (i.preguntas ?? 0), 0);
   return [
+    seccion.ejercicios ? `${seccion.ejercicios.total} ejercicios por tema` : null,
     videos ? `${videos} video${videos === 1 ? '' : 's'}` : null,
     otros ? `${otros} material${otros === 1 ? '' : 'es'}` : null,
     preguntas ? `${preguntas} preguntas` : null,
@@ -1191,13 +1232,84 @@ ${b.items.map((it) => fila(it, subida, numerar ? it.n : null)).join('\n')}
   return `${seccion.bloques.length > 1 ? `    <nav class="atajos" aria-label="En esta página">${atajos}</nav>\n` : ''}${bloques}`;
 }
 
+const FILTRO_EJERCICIOS = `
+(function () {
+  var botones = [].slice.call(document.querySelectorAll('.filtro button'));
+  var temas = [].slice.call(document.querySelectorAll('.tema'));
+  function filtrar(cual) {
+    botones.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.ver === cual)); });
+    temas.forEach(function (t) {
+      var visibles = 0;
+      [].forEach.call(t.querySelectorAll('.ej'), function (e) {
+        e.hidden = cual !== 'todos' && !e.hasAttribute('data-' + cual);
+        if (!e.hidden) visibles++;
+      });
+      t.hidden = !visibles;
+      var atajo = document.querySelector('.atajos a[href="#' + t.id + '"]');
+      atajo.hidden = !visibles;
+      atajo.querySelector('b').textContent = visibles;
+    });
+  }
+  botones.forEach(function (b) { b.addEventListener('click', function () { filtrar(b.dataset.ver); }); });
+  // Un link a un ejercicio (por ejemplo, desde el buscador) lo muestra abierto.
+  function abrir() {
+    var e = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!e || !e.classList.contains('ej')) return;
+    if (e.hidden) filtrar('todos');
+    e.open = true;
+    e.scrollIntoView();
+  }
+  window.addEventListener('hashchange', abrir);
+  abrir();
+})();
+`;
+
+/** Primero los ejercicios por tema; abajo, los exámenes de donde salieron. */
+function cuerpoExamenes(seccion, subida) {
+  const { ejercicios } = seccion;
+  const cuantos = (clave) => ejercicios.temas.reduce((n, t) => n + t.ejercicios.filter((e) => e[clave]).length, 0);
+  const atajos = ejercicios.temas
+    .map((t) => `<a href="#${t.id}">${esc(t.titulo)}<b>${t.ejercicios.length}</b></a>`)
+    .join('');
+  const uno = (e) => `      <details class="ej" id="${e.id}"${e.final ? ' data-final' : ''}${e.parcial ? ' data-parcial' : ''}>
+        <summary><span class="ej-tit">${esc(e.titulo)}</span><span class="ej-marcas">${e.final ? '<span class="marca final">Final</span>' : ''}${e.parcial ? '<span class="marca">Parcial</span>' : ''}</span></summary>
+        <div class="ej-cuerpo">
+<ul class="origenes">${e.origenes.map((o) => `<li>${{ F: '<b>Final</b> · ', P: '<b>Parcial</b> · ', R: '' }[o.tipo]}${ejercicios.enLinea(o.texto, subida)}</li>`).join('')}</ul>
+${ejercicios.cuerpo(e.lineas, subida)}
+        </div>
+      </details>`;
+  const temas = ejercicios.temas
+    .map(
+      (t) => `    <section class="tema" id="${t.id}">
+      <h2 class="rm-tit">${esc(t.titulo)}</h2>
+${t.nota ? `      <p class="rm-nota tema-nota">${ejercicios.enLinea(t.nota, subida)}</p>\n` : ''}${t.ejercicios.map(uno).join('\n')}
+    </section>`,
+    )
+    .join('\n');
+
+  return `    <p class="rm-nota">Todos los ejercicios de finales y parciales que tenemos, ordenados por tema. Los que se repiten están una sola vez, con todas las fechas en que se tomaron. “ver” abre el examen original.</p>
+    <div class="filtro" role="group" aria-label="Qué ejercicios mostrar">
+      <button type="button" data-ver="todos" aria-pressed="true">Todos (${ejercicios.total})</button>
+      <button type="button" data-ver="final" aria-pressed="false">De finales (${cuantos('final')})</button>
+      <button type="button" data-ver="parcial" aria-pressed="false">De parciales (${cuantos('parcial')})</button>
+    </div>
+    <nav class="atajos" aria-label="Temas">${atajos}<a href="#originales">Exámenes originales</a></nav>
+${temas}
+    <h2 class="rm-tit" id="originales">Exámenes originales y material de repaso</h2>
+    <p class="rm-nota">Las fotos y los PDF de donde salieron los ejercicios, separados en finales y parciales.</p>
+${cuerpoBloques(seccion, subida)}
+<script>${FILTRO_EJERCICIOS}</script>`;
+}
+
 function paginaSeccion(seccion, { anterior, siguiente } = {}) {
   const subida = '../../';
 
   const cuerpo =
     seccion.tipo === 'roadmap'
       ? cuerpoRoadmap(seccion)
-      : cuerpoBloques(seccion, subida);
+      : seccion.ejercicios
+        ? cuerpoExamenes(seccion, subida)
+        : cuerpoBloques(seccion, subida);
 
   const salto = (s, lado) =>
     s
@@ -1295,6 +1407,12 @@ function indiceDeBusqueda(paginas) {
   const entradas = new Map();
   for (const p of paginas) {
     entradas.set(p.id, { t: p.nombre, l: 'Página', u: `secciones/${p.id}.html`, k: '' });
+    for (const t of p.ejercicios?.temas ?? []) {
+      for (const e of t.ejercicios) {
+        const u = `secciones/${p.id}.html#${e.id}`;
+        entradas.set(u, { t: e.titulo, l: `Ejercicio de examen › ${t.titulo}`, u, k: e.texto.slice(0, 400) });
+      }
+    }
     for (const b of p.bloques ?? []) {
       for (const i of b.items) {
         if (i.faltante) continue;
@@ -1434,6 +1552,9 @@ function indiceMarkdown(paginas) {
     if (p.tipo === 'roadmap') {
       lineas.push('El recorrido completo y los temas de teoría que seguro toman.', '');
     }
+    if (p.ejercicios) {
+      lineas.push(`[${p.ejercicios.total} ejercicios de finales y parciales, por tema](data/ejercicios-examenes.md)`, '');
+    }
     for (const b of p.bloques ?? []) {
       lineas.push(`**${b.titulo}**`, '');
       for (const i of b.items) {
@@ -1480,6 +1601,9 @@ function main() {
   const { paginas, avisos } = organizar(curso, organizacion, roadmap);
   const temas = paginas.filter((p) => p.grupo === 'unidades');
 
+  const examenes = paginas.find((p) => p.id === '91-finales-parciales');
+  examenes.ejercicios = leerEjercicios(fs.readFileSync(EJERCICIOS, 'utf8'));
+
   fs.mkdirSync(DIR_SECCIONES, { recursive: true });
   fs.writeFileSync(path.join(SITIO, 'estilos.css'), CSS, 'utf8');
   fs.writeFileSync(path.join(SITIO, 'index.html'), paginaIndice(curso, paginas), 'utf8');
@@ -1492,6 +1616,9 @@ function main() {
       paginaSeccion(p, vecinos),
       'utf8',
     );
+  }
+  for (const ruta of [...examenes.ejercicios.archivos(), ...examenes.ejercicios.figuras]) {
+    if (!fs.existsSync(path.join(RAIZ, ruta))) avisos.push(`Falta un archivo de los ejercicios de examen: ${ruta}`);
   }
   for (const [id, destino] of Object.entries(REDIRECCIONES)) {
     fs.writeFileSync(path.join(DIR_SECCIONES, `${id}.html`), paginaRedireccion(destino), 'utf8');

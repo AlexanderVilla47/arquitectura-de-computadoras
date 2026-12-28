@@ -235,22 +235,22 @@
               "titulo": "Secuenciales: más ejercicios resueltos"
             },
             {
-              "archivo": "Recursos Extras/Finales/EJ1_PARCIAL.pdf",
+              "archivo": "Recursos Extras/Examenes/Finales/EJ1_PARCIAL.pdf",
               "titulo": "Separador de vigas: ejercicio resuelto",
               "descripcion": "Ejercicio 1 del final del 20-02-2025."
             },
             {
-              "archivo": "Recursos Extras/Finales/EJERCICIO_Alarma.pdf",
+              "archivo": "Recursos Extras/Examenes/Finales/EJERCICIO_Alarma.pdf",
               "titulo": "Alarma con temporizador: ejercicio resuelto",
               "descripcion": "Diagrama de estados y circuito con biestables T."
             },
             {
-              "archivo": "Recursos Extras/Finales/Ejercicio 2.pdf",
+              "archivo": "Recursos Extras/Examenes/Finales/Ejercicio 2.pdf",
               "titulo": "Comparador de dos números en serie: ejercicio resuelto",
               "descripcion": "Circuito secuencial con dos registros de desplazamiento."
             },
             {
-              "archivo": "Recursos Extras/Teoria/ARQ_FinalPractica_Diciembre_2025.pdf",
+              "archivo": "Recursos Extras/Examenes/Finales/ARQ_FinalPractica_Diciembre_2025.pdf",
               "titulo": "Semáforo con pulsador peatonal: ejercicio resuelto",
               "descripcion": "Ejercicio 2 del final práctico de diciembre de 2025."
             }
@@ -643,63 +643,63 @@
           ]
         },
         {
-          "titulo": "Finales: enunciados",
+          "titulo": "Finales: originales",
           "items": [
             {
-              "archivo": "Recursos Extras/Preparar el Final/Final 17-12-2026 - enunciado.html",
+              "archivo": "Recursos Extras/Examenes/Finales/Final 17-12-2026 - enunciado.html",
               "titulo": "Final práctico del 17-12-2026"
             },
             {
-              "archivo": "Recursos Extras/Finales/PHOTO-2026-02-09-17-45-26(2).jpg",
+              "archivo": "Recursos Extras/Examenes/Finales/Final 2025-03-06.jpg",
               "titulo": "Final del 06-03-2025",
               "descripcion": "Suma en serie, tabla de memoria y lenguaje de máquina."
             },
             {
-              "archivo": "Recursos Extras/Finales/PHOTO-2026-02-09-17-45-26(4).jpg",
+              "archivo": "Recursos Extras/Examenes/Finales/Final 2025-02-27.jpg",
               "titulo": "Final del 27-02-2025",
               "descripcion": "Assembler, Hamming y cinta transportadora de pelotas."
             },
             {
-              "archivo": "Recursos Extras/Finales/PHOTO-2026-02-09-17-45-26.jpg",
+              "archivo": "Recursos Extras/Examenes/Finales/Final 2025-02-20.jpg",
               "titulo": "Final del 20-02-2025",
               "descripcion": "Separador de vigas, buses y registros, y Assembler."
             },
             {
-              "archivo": "Recursos Extras/Finales/PHOTO-2026-02-09-17-45-26(3).jpg",
+              "archivo": "Recursos Extras/Examenes/Finales/Final 2023-08-03.jpg",
               "titulo": "Final del 03-08-2023",
               "descripcion": "Autómata con dos entradas, Assembler y Hamming."
             },
             {
-              "archivo": "Recursos Extras/Finales/PHOTO-2026-02-09-17-45-26(1).jpg",
+              "archivo": "Recursos Extras/Examenes/Finales/Final sin fecha - alarma.jpg",
               "titulo": "Ejercicio de la alarma (sin fecha)"
             }
           ]
         },
         {
-          "titulo": "Finales: practicar",
+          "titulo": "Finales: resueltos y para practicar",
           "items": [
             {
-              "archivo": "Recursos Extras/Finales/EJ1_PARCIAL.pdf",
+              "archivo": "Recursos Extras/Examenes/Finales/EJ1_PARCIAL.pdf",
               "titulo": "Separador de vigas: ejercicio resuelto",
               "descripcion": "Ejercicio 1 del final del 20-02-2025."
             },
             {
-              "archivo": "Recursos Extras/Teoria/ARQ_FinalPractica_Diciembre_2025.pdf",
+              "archivo": "Recursos Extras/Examenes/Finales/ARQ_FinalPractica_Diciembre_2025.pdf",
               "titulo": "Semáforo con pulsador peatonal: ejercicio resuelto",
               "descripcion": "Ejercicio 2 del final práctico de diciembre de 2025."
             },
             {
-              "archivo": "Recursos Extras/Finales/EJERCICIO_Alarma.pdf",
+              "archivo": "Recursos Extras/Examenes/Finales/EJERCICIO_Alarma.pdf",
               "titulo": "Alarma con temporizador: ejercicio resuelto",
               "descripcion": "Diagrama de estados y circuito con biestables T."
             },
             {
-              "archivo": "Recursos Extras/Finales/Ejercicio 2.pdf",
+              "archivo": "Recursos Extras/Examenes/Finales/Ejercicio 2.pdf",
               "titulo": "Comparador de dos números en serie: ejercicio resuelto",
               "descripcion": "Circuito secuencial con dos registros de desplazamiento."
             },
             {
-              "archivo": "Recursos Extras/Finales/Ejercicios de Examenes Finales - Arquitectura de Computadoras - By Geradem.pdf",
+              "archivo": "Recursos Extras/Examenes/Finales/Ejercicios de Examenes Finales - Arquitectura de Computadoras - By Geradem.pdf",
               "titulo": "Ejercicios de finales agrupados por tema",
               "descripcion": "Recopilación de Geradem."
             },
@@ -714,22 +714,22 @@
           ]
         },
         {
-          "titulo": "Parciales",
+          "titulo": "Parciales: originales",
           "items": [
             {
-              "archivo": "Recursos Extras/Finales/1er parcial resuelto.pdf",
+              "archivo": "Recursos Extras/Examenes/Parciales/1er parcial resuelto.pdf",
               "titulo": "Primer parcial resuelto"
             },
             {
-              "archivo": "Recursos Extras/Finales/2do parcial resuelto (1).pdf",
+              "archivo": "Recursos Extras/Examenes/Parciales/2do parcial resuelto (1).pdf",
               "titulo": "Segundo parcial resuelto"
             },
             {
-              "archivo": "Recursos Extras/Finales/3er parcial resuelto.pdf",
+              "archivo": "Recursos Extras/Examenes/Parciales/3er parcial resuelto.pdf",
               "titulo": "Tercer parcial resuelto"
             },
             {
-              "archivo": "Recursos Extras/Finales/09. Compilado 1er parcial.pdf",
+              "archivo": "Recursos Extras/Examenes/Parciales/09. Compilado 1er parcial.pdf",
               "titulo": "Primer parcial: enunciados de varios años",
               "descripcion": "Ojo: dos páginas son de Algoritmos y Estructuras de Datos."
             },
@@ -864,7 +864,7 @@
   ],
   "ocultos": [
     {
-      "archivo": "Recursos Extras/Finales/1er_PARCIAL.pdf",
+      "archivo": "Recursos Extras/Examenes/Parciales/1er_PARCIAL.pdf",
       "motivo": "Idéntico a \"1er parcial resuelto.pdf\" (54 de 54 páginas)."
     },
     {
