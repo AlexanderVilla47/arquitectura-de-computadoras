@@ -1,7 +1,7 @@
 {
   "curso": "Arquitectura de Computadoras",
   "subtitulo": "UTN FRRE",
-  "generado": "2026-12-28T22:49:45.138Z",
+  "generado": "2026-12-28T23:38:19.280Z",
   "pendientes": [],
   "secciones": [
     {
@@ -687,6 +687,13 @@
         },
         {
           "tipo": "pdf",
+          "titulo": "Apunte Arq de Computadoras UTN FRRE 2017",
+          "archivo": "Recursos Extras/Teoria/Apunte Arq de Computadoras UTN FRRE 2017.pdf",
+          "ext": "pdf",
+          "bytes": 5481910
+        },
+        {
+          "tipo": "pdf",
           "titulo": "Apunte Arquitectura Aldo",
           "archivo": "Recursos Extras/Teoria/Apunte Arquitectura Aldo.pdf",
           "ext": "pdf",
@@ -740,6 +747,13 @@
           "archivo": "Recursos Extras/Teoria/Arquitectura 8086.pdf",
           "ext": "pdf",
           "bytes": 2780157
+        },
+        {
+          "tipo": "pdf",
+          "titulo": "Mega apunte de Mariano",
+          "archivo": "Recursos Extras/Teoria/Mega apunte de Mariano.pdf",
+          "ext": "pdf",
+          "bytes": 5946541
         },
         {
           "tipo": "pdf",

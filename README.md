@@ -479,6 +479,8 @@ Cómo estudiar, el recorrido completo y los temas de teoría que seguro toman.
 **Apuntes completos**
 
 - [Apunte de Nicolás Alegre (2019)](Recursos%20Extras/Teoria/Apunte%20Arq%20de%20Comp%20(2019)%20-%20Nicol%C3%A1s%20Alegre.pdf)
+- [Apunte de Albiach y Galliardi (2017)](Recursos%20Extras/Teoria/Apunte%20Arq%20de%20Computadoras%20UTN%20FRRE%202017.pdf)
+- [Mega apunte de Mariano](Recursos%20Extras/Teoria/Mega%20apunte%20de%20Mariano.pdf)
 - [Apunte de Black](Recursos%20Extras/Teoria/Apunte%20Arquitectura_Black.pdf)
 - [Apunte de Aldo](Recursos%20Extras/Teoria/Apunte%20Arquitectura%20Aldo.pdf)
 - [Resumen de Majo y Martín](Recursos%20Extras/Teoria/ResumenArqui_majoymartin.pdf)
