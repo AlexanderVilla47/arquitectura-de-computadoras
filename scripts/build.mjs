@@ -793,7 +793,35 @@ a { color: inherit; text-decoration: none; }
 
 .rm-tit { font-size: 1.35rem; margin: 44px 0 6px; scroll-margin-top: 110px; }
 .rm-nota { color: var(--apagado); margin: 0 0 6px; max-width: 68ch; }
-.rm-nota a { text-decoration: underline; text-underline-offset: 3px; }
+.rm-nota a, .paso a, .prioridades a { text-decoration: underline; text-underline-offset: 3px; }
+.rm-sub { font-size: 1.08rem; margin: 30px 0 8px; }
+.rm-nota strong, .paso strong { color: var(--tinta); }
+.rm-aviso { border: 1px solid var(--borde-vivo); border-radius: 10px; background: var(--superficie); padding: 13px 16px; margin: 16px 0; }
+
+.caminos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+.camino { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--borde); border-radius: 12px; background: var(--superficie); padding: 16px 18px; }
+.camino:hover { background: var(--elevada); border-color: var(--borde-vivo); }
+.camino b { font-size: 1.02rem; }
+.camino span { color: var(--apagado); }
+.camino .ir { margin-top: auto; padding-top: 6px; color: var(--tinta); font-size: .92rem; text-decoration: underline; text-underline-offset: 3px; }
+
+.pasos { list-style: none; counter-reset: paso; padding: 0; margin: 12px 0; }
+.paso { counter-increment: paso; position: relative; padding: 0 0 16px 46px; max-width: 72ch; color: var(--apagado); }
+.paso::before {
+  content: counter(paso); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; font-family: var(--mono); font-size: .85rem; color: var(--tinta);
+  border: 1px solid var(--borde-vivo); background: var(--superficie);
+}
+.paso strong { display: block; }
+
+.prioridades { list-style: none; padding: 0; margin: 12px 0; }
+.prioridades li { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--borde); }
+.prioridades span { color: var(--apagado); font-size: .94rem; }
+@media (max-width: 720px) { .caminos, .prioridades li { grid-template-columns: 1fr; } }
+
+.plegable summary { font-weight: 600; }
+.plegable summary > span:first-child { flex: 1; min-width: 0; }
+.plegable .lista { margin: 0; padding: 0 12px 8px; }
 
 /* ========================= Ejercicios de examen ======================= */
 
@@ -1177,8 +1205,59 @@ function encabezadoSeccion(seccion) {
   </header>`;
 }
 
-/** Primero todos los temas en orden; abajo, lo que seguro toman en teoría. */
-function cuerpoRoadmap(seccion) {
+/** Texto de roadmap.json: **negrita** y [texto](enlace). */
+const conEnlaces = (texto) =>
+  esc(texto)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
+
+/** Consejos para elegir la teoría, estudiar cada tema y preparar el final. */
+function guiaDeEstudio({ intro, teoria, teoria_nota: nota, pasos, simulacro, final }) {
+  const parrafo = (texto, clase = 'rm-nota') => `    <p class="${clase}">${conEnlaces(texto)}</p>`;
+  return `    <h2 class="rm-tit" id="como-estudiar">Cómo estudiar</h2>
+${parrafo(intro)}
+    <h3 class="rm-sub">1. Elegí con qué aprender la teoría</h3>
+    <div class="caminos">
+${teoria.map((t) => `      <a class="camino" href="${t.enlace}"><b>${esc(t.titulo)}</b><span>${esc(t.texto)}</span><span class="ir">${esc(t.accion)}</span></a>`).join('\n')}
+    </div>
+${parrafo(nota)}
+    <h3 class="rm-sub">2. En cada tema, seguí estos pasos</h3>
+    <ol class="pasos">
+${pasos.map((p) => `      <li class="paso"><strong>${esc(p.titulo)}</strong>${conEnlaces(p.texto)}</li>`).join('\n')}
+    </ol>
+    <h3 class="rm-sub">3. Cerrá con simulacros</h3>
+${parrafo(simulacro)}
+    <h2 class="rm-tit" id="final">Si vas directo al final</h2>
+    <h3 class="rm-sub">Práctica</h3>
+${parrafo(final.practica)}
+    <ol class="prioridades">
+${final.prioridades.map((p) => `      <li><a href="${p.enlace}">${esc(p.titulo)}</a><span>${esc(p.cuanto)}</span><span>Antes repasá: ${esc(p.antes)}</span></li>`).join('\n')}
+    </ol>
+${parrafo(final.aviso, 'rm-nota rm-aviso')}
+    <h3 class="rm-sub">Teoría</h3>
+${parrafo(final.teoria)}
+${parrafo(final.ritmo)}`;
+}
+
+/** Los videos del profe, numerados y agrupados, en desplegables. */
+function videosEnOrden(videos, subida) {
+  const grupos = videos.bloques
+    .map(
+      (b) => `    <details class="ej plegable">
+      <summary><span>${esc(b.titulo)}</span><span class="marca">${b.items.length} videos</span></summary>
+      <ul class="lista">
+${b.items.map((it) => fila(it, subida, it.n)).join('\n')}
+      </ul>
+    </details>`,
+    )
+    .join('\n');
+  return `    <h2 class="rm-tit" id="videos">Los videos del profe, en orden</h2>
+    <p class="rm-nota">Son ${videos.items.length} y siguen el orden de la materia. Mirá los de un tema, practicalo y recién ahí pasá al siguiente.</p>
+${grupos}`;
+}
+
+/** La guía y los videos; después todos los temas y, abajo, lo que seguro toman en teoría. */
+function cuerpoRoadmap(seccion, subida) {
   const { temas, seguro_en_teoria: seguro } = seccion.datos;
   const h = matizDe(seccion);
   const cuantos = (grupos, clave) => grupos.reduce((n, g) => n + g[clave].length, 0);
@@ -1200,9 +1279,11 @@ ${filas.join('\n')}
     )
     .join('\n');
 
-  return `    <nav class="atajos" aria-label="En esta página"><a href="#completo">Roadmap completo<b>${cuantos(temas, 'subtemas')}</b></a><a href="#critico">Lo que le encanta tomar a Mauro<b>${cuantos(seguro, 'temas')}</b></a></nav>
+  return `    <nav class="atajos" aria-label="En esta página"><a href="#como-estudiar">Cómo estudiar</a><a href="#final">Si vas directo al final</a><a href="#videos">Videos en orden<b>${seccion.videos.items.length}</b></a><a href="#completo">Roadmap completo<b>${cuantos(temas, 'subtemas')}</b></a><a href="#critico">Lo que le encanta tomar a Mauro<b>${cuantos(seguro, 'temas')}</b></a></nav>
+${guiaDeEstudio(seccion.datos.como_estudiar)}
+${videosEnOrden(seccion.videos, subida)}
     <h2 class="rm-tit" id="completo">Roadmap completo</h2>
-    <p class="rm-nota">Todos los temas, en orden y sin plazos: avanzá a tu ritmo. <a href="00-videos-teoria.html">Ver todos los videos en orden.</a></p>
+    <p class="rm-nota">Todos los temas, en orden y sin plazos: avanzá a tu ritmo.</p>
 ${completo}
     <h2 class="rm-tit" id="critico">ESTO LE ENCANTA TOMAR A MAURO: ESTUDIAR SÍ O SÍ</h2>
     <p class="rm-nota">Temas de teoría. Es muy muy probable que te tome esto.</p>
@@ -1306,7 +1387,7 @@ function paginaSeccion(seccion, { anterior, siguiente } = {}) {
 
   const cuerpo =
     seccion.tipo === 'roadmap'
-      ? cuerpoRoadmap(seccion)
+      ? cuerpoRoadmap(seccion, subida)
       : seccion.ejercicios
         ? cuerpoExamenes(seccion, subida)
         : cuerpoBloques(seccion, subida);
@@ -1550,7 +1631,7 @@ function indiceMarkdown(paginas) {
   for (const p of paginas) {
     lineas.push('<details>', `<summary><b>${esc(p.titulo)}</b></summary>`, '');
     if (p.tipo === 'roadmap') {
-      lineas.push('El recorrido completo y los temas de teoría que seguro toman.', '');
+      lineas.push('Cómo estudiar, los videos en orden, el recorrido completo y los temas de teoría que seguro toman.', '');
     }
     if (p.ejercicios) {
       lineas.push(`[${p.ejercicios.total} ejercicios de finales y parciales, por tema](data/ejercicios-examenes.md)`, '');
@@ -1601,6 +1682,7 @@ function main() {
   const { paginas, avisos } = organizar(curso, organizacion, roadmap);
   const temas = paginas.filter((p) => p.grupo === 'unidades');
 
+  paginas.find((p) => p.tipo === 'roadmap').videos = paginas.find((p) => p.tipo === 'videos');
   const examenes = paginas.find((p) => p.id === '91-finales-parciales');
   examenes.ejercicios = leerEjercicios(fs.readFileSync(EJERCICIOS, 'utf8'));
 

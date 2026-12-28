@@ -646,7 +646,35 @@ a { color: inherit; text-decoration: none; }
 
 .rm-tit { font-size: 1.35rem; margin: 44px 0 6px; scroll-margin-top: 110px; }
 .rm-nota { color: var(--apagado); margin: 0 0 6px; max-width: 68ch; }
-.rm-nota a { text-decoration: underline; text-underline-offset: 3px; }
+.rm-nota a, .paso a, .prioridades a { text-decoration: underline; text-underline-offset: 3px; }
+.rm-sub { font-size: 1.08rem; margin: 30px 0 8px; }
+.rm-nota strong, .paso strong { color: var(--tinta); }
+.rm-aviso { border: 1px solid var(--borde-vivo); border-radius: 10px; background: var(--superficie); padding: 13px 16px; margin: 16px 0; }
+
+.caminos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+.camino { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--borde); border-radius: 12px; background: var(--superficie); padding: 16px 18px; }
+.camino:hover { background: var(--elevada); border-color: var(--borde-vivo); }
+.camino b { font-size: 1.02rem; }
+.camino span { color: var(--apagado); }
+.camino .ir { margin-top: auto; padding-top: 6px; color: var(--tinta); font-size: .92rem; text-decoration: underline; text-underline-offset: 3px; }
+
+.pasos { list-style: none; counter-reset: paso; padding: 0; margin: 12px 0; }
+.paso { counter-increment: paso; position: relative; padding: 0 0 16px 46px; max-width: 72ch; color: var(--apagado); }
+.paso::before {
+  content: counter(paso); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; font-family: var(--mono); font-size: .85rem; color: var(--tinta);
+  border: 1px solid var(--borde-vivo); background: var(--superficie);
+}
+.paso strong { display: block; }
+
+.prioridades { list-style: none; padding: 0; margin: 12px 0; }
+.prioridades li { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--borde); }
+.prioridades span { color: var(--apagado); font-size: .94rem; }
+@media (max-width: 720px) { .caminos, .prioridades li { grid-template-columns: 1fr; } }
+
+.plegable summary { font-weight: 600; }
+.plegable summary > span:first-child { flex: 1; min-width: 0; }
+.plegable .lista { margin: 0; padding: 0 12px 8px; }
 
 /* ========================= Ejercicios de examen ======================= */
 

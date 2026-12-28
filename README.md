@@ -183,7 +183,7 @@ _Generado por `npm run build` — no lo edites a mano._
 <details>
 <summary><b>Roadmap</b></summary>
 
-El recorrido completo y los temas de teoría que seguro toman.
+Cómo estudiar, los videos en orden, el recorrido completo y los temas de teoría que seguro toman.
 
 </details>
 
