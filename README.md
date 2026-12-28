@@ -1,7 +1,7 @@
 # Arquitectura de Computadoras — UTN FRRE
 
 Aula estática con todo el material de **Arquitectura de Computadoras**:
-la planificación semana a semana, las 39 clases en video y las 8 unidades con sus
+un roadmap para avanzar a tu ritmo, las 39 clases en video y las 8 unidades con sus
 guías, presentaciones y prácticos, más los apuntes y finales que fui juntando.
 
 **Para usarla: abrí [`site/index.html`](site/index.html)** con doble clic. No necesita
@@ -158,9 +158,9 @@ _Generado por `npm run build` — no lo edites a mano._
 ### Para empezar
 
 <details>
-<summary><b>Cronograma</b> — _Planificación semana por semana_</summary>
+<summary><b>Roadmap</b> — _Todo el recorrido, a tu ritmo_</summary>
 
-Planificación de 16 semanas.
+Roadmap completo de 16 etapas y versión crítica.
 
 </details>
 
@@ -212,7 +212,7 @@ Planificación de 16 semanas.
 ### Unidades
 
 <details>
-<summary><b>1. Sistemas de Numeración y Codificación</b> — _Semanas 1 a 3_</summary>
+<summary><b>1. Sistemas de Numeración y Codificación</b></summary>
 
 - [00 Codificación Ejercicios Complementarios](Aula%20Cursado%20Especial/Archivos/1.%20Sistemas%20de%20Numeraci%C3%B3n%20y%20Codificaci%C3%B3n/00%20Codificaci%C3%B3n%20Ejercicios%20Complementarios.pdf)
 - [00 Codificacion Guia](Aula%20Cursado%20Especial/Archivos/1.%20Sistemas%20de%20Numeraci%C3%B3n%20y%20Codificaci%C3%B3n/00%20Codificacion%20Guia.pdf)
@@ -224,7 +224,7 @@ Planificación de 16 semanas.
 </details>
 
 <details>
-<summary><b>2. Algebra de Boole y Circuitos Combinacionales</b> — _Semana 4_</summary>
+<summary><b>2. Algebra de Boole y Circuitos Combinacionales</b></summary>
 
 - [00 Logica Guia Autoestudio](Aula%20Cursado%20Especial/Archivos/2.%20Algebra%20de%20Boole%20y%20Circuitos%20Combinacionales/00%20Logica%20Guia%20Autoestudio.pdf)
 - [00 Logica Guia Resuelta](Aula%20Cursado%20Especial/Archivos/2.%20Algebra%20de%20Boole%20y%20Circuitos%20Combinacionales/00%20Logica%20Guia%20Resuelta.pdf)
@@ -237,7 +237,7 @@ Planificación de 16 semanas.
 </details>
 
 <details>
-<summary><b>3. Circuitos Secuenciales</b> — _Semanas 5 y 6_</summary>
+<summary><b>3. Circuitos Secuenciales</b></summary>
 
 - [02 Secuenciales Guia](Aula%20Cursado%20Especial/Archivos/3.%20Circuitos%20Secuenciales/02%20Secuenciales%20Guia.pdf)
 - [02 Secuenciales-Ejecicio5 bis](Aula%20Cursado%20Especial/Archivos/3.%20Circuitos%20Secuenciales/02%20Secuenciales-Ejecicio5%20bis.pdf)
@@ -248,7 +248,7 @@ Planificación de 16 semanas.
 </details>
 
 <details>
-<summary><b>4. ALU</b> — _Semanas 7 y 8_</summary>
+<summary><b>4. ALU</b></summary>
 
 - [03-Guia ALU](Aula%20Cursado%20Especial/Archivos/4.%20ALU/03-Guia%20ALU.pdf)
 - [ALU-3SumQuinario-BCD](Aula%20Cursado%20Especial/Archivos/4.%20ALU/ALU-3SumQuinario-BCD.pdf)
@@ -258,7 +258,7 @@ Planificación de 16 semanas.
 </details>
 
 <details>
-<summary><b>5. Memoria Central</b> — _Semana 9_</summary>
+<summary><b>5. Memoria Central</b></summary>
 
 - [04-Guia Memoria Central](Aula%20Cursado%20Especial/Archivos/5.%20Memoria%20Central/04-Guia%20Memoria%20Central.pdf)
 - [04-IntroMC (1)](Aula%20Cursado%20Especial/Archivos/5.%20Memoria%20Central/04-IntroMC%20(1).pdf)
@@ -267,7 +267,7 @@ Planificación de 16 semanas.
 </details>
 
 <details>
-<summary><b>6. Unidad de Control</b> — _Semana 10_</summary>
+<summary><b>6. Unidad de Control</b></summary>
 
 - [05-GuiaUC](Aula%20Cursado%20Especial/Archivos/6.%20Unidad%20de%20Control/05-GuiaUC.pdf)
 - [05-IntroUC](Aula%20Cursado%20Especial/Archivos/6.%20Unidad%20de%20Control/05-IntroUC%20(1).pdf)
@@ -275,7 +275,7 @@ Planificación de 16 semanas.
 </details>
 
 <details>
-<summary><b>7. Lenguaje de Máquina</b> — _Semanas 11 a 13_</summary>
+<summary><b>7. Lenguaje de Máquina</b></summary>
 
 - [06-GuiaLenguajeMaquina](Aula%20Cursado%20Especial/Archivos/7.%20Lenguaje%20de%20M%C3%A1quina/06-GuiaLenguajeMaquina.pdf)
 - [06-IntroLengMaquina-05](Aula%20Cursado%20Especial/Archivos/7.%20Lenguaje%20de%20M%C3%A1quina/06-IntroLengMaquina-05.pdf)
@@ -284,7 +284,7 @@ Planificación de 16 semanas.
 </details>
 
 <details>
-<summary><b>8. Assembler</b> — _Semanas 14 a 16_</summary>
+<summary><b>8. Assembler</b></summary>
 
 - [8086 Material Complementario-20260915](Aula%20Cursado%20Especial/Archivos/8.%20Assembler/8086%20Material%20Complementario-20260915.zip)
 - [Assembler Ejercicios Resueltos](Aula%20Cursado%20Especial/Archivos/8.%20Assembler/Assembler%20Ejercicios%20Resueltos.pdf)

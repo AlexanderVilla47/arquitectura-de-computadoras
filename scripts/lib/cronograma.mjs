@@ -77,5 +77,7 @@ export function parsearCronograma(ruta) {
     });
   }
 
-  return { titulo, subtitulo, meta, encabezados: ENCABEZADOS, filas };
+  // The campus paste numbers rows by week; the roadmap shows them as steps.
+  const encabezados = ['Etapa', ...ENCABEZADOS.slice(1)];
+  return { titulo, subtitulo, meta, encabezados, filas };
 }

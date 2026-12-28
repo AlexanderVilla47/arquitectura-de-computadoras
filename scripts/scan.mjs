@@ -34,6 +34,7 @@ const SUBTITULO = 'UTN FRRE';
 const SALIDA = path.join(RAIZ, 'data', 'curso.json');
 const DIR_AULA = 'Aula Cursado Especial/Archivos';
 const ARCHIVO_CRONOGRAMA = 'Aula Cursado Especial/cronograma';
+const ARCHIVO_CRITICO = 'Aula Cursado Especial/roadmap-critico.json';
 const ARCHIVO_VIDEOS = 'Aula Cursado Especial/Videos Teoria.docx';
 const DIR_CUESTIONARIOS = 'Recursos Extras/Cuestionarios';
 const DIR_ENTRADA = '_Entrada';
@@ -78,18 +79,6 @@ const EXTRAS = [
     orden: 95,
   },
 ];
-
-/** Semanas de cada unidad, tal como figuran en el aula real. */
-const SEMANAS = {
-  1: 'Semanas 1 a 3',
-  2: 'Semana 4',
-  3: 'Semanas 5 y 6',
-  4: 'Semanas 7 y 8',
-  5: 'Semana 9',
-  6: 'Semana 10',
-  7: 'Semanas 11 a 13',
-  8: 'Semanas 14 a 16',
-};
 
 /** Erratas del material original que no vale la pena arrastrar a la web. */
 const CORRECCIONES = {
@@ -241,14 +230,19 @@ function idDeSeccion(nombreCarpeta) {
 function seccionCronograma() {
   if (!existe(ARCHIVO_CRONOGRAMA)) return null;
   return {
-    id: '00-cronograma',
+    id: '00-roadmap',
     orden: 1,
     grupo: 'inicio',
     tipo: 'cronograma',
-    titulo: 'Cronograma',
-    subtitulo: 'Planificación semana por semana',
+    titulo: 'Roadmap',
+    subtitulo: 'Todo el recorrido, a tu ritmo',
     ruta: ARCHIVO_CRONOGRAMA,
-    datos: parsearCronograma(abs(ARCHIVO_CRONOGRAMA)),
+    datos: {
+      ...parsearCronograma(abs(ARCHIVO_CRONOGRAMA)),
+      critico: existe(ARCHIVO_CRITICO)
+        ? JSON.parse(fs.readFileSync(abs(ARCHIVO_CRITICO), 'utf8'))
+        : null,
+    },
     items: [],
   };
 }
@@ -303,7 +297,7 @@ function seccionesDeUnidades() {
         grupo: 'unidades',
         tipo: 'archivos',
         titulo: e.name,
-        subtitulo: SEMANAS[n] ?? '',
+        subtitulo: '',
         ruta: rutaRel,
         items: [
           ...desambiguar(listar(rutaRel).map(itemDeArchivo)),

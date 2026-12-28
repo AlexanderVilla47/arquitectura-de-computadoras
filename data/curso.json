@@ -1,28 +1,23 @@
 {
   "curso": "Arquitectura de Computadoras",
   "subtitulo": "UTN FRRE",
-  "generado": "2026-12-28T20:57:58.590Z",
+  "generado": "2026-12-28T21:24:55.726Z",
   "pendientes": [],
   "secciones": [
     {
-      "id": "00-cronograma",
+      "id": "00-roadmap",
       "orden": 1,
       "grupo": "inicio",
       "tipo": "cronograma",
-      "titulo": "Cronograma",
-      "subtitulo": "Planificación semana por semana",
+      "titulo": "Roadmap",
+      "subtitulo": "Todo el recorrido, a tu ritmo",
       "ruta": "Aula Cursado Especial/cronograma",
       "datos": {
-        "titulo": "PLANIFICACIÓN",
+        "titulo": "ROADMAP",
         "subtitulo": "Arquitectura de Computadoras",
-        "meta": [
-          {
-            "etiqueta": "DURACIÓN",
-            "valor": "16 semanas"
-          }
-        ],
+        "meta": [],
         "encabezados": [
-          "Semana",
+          "Etapa",
           "Unidad temática",
           "Actividad teórica (video)",
           "Actividad práctica"
@@ -140,7 +135,112 @@
             "videos": 2,
             "practica": "Guía TP Unidad IV, V"
           }
-        ]
+        ],
+        "critico": {
+          "fuentes": "Orientativo, no es una garantía. Sale del ranking de temas de finales e integradores teóricos 2019-2022, del práctico del final del 17-12-2026 y de la recopilación de ejercicios de finales.",
+          "bloques": [
+            {
+              "titulo": "1. Práctica del final: lo primero",
+              "temas": [
+                {
+                  "tema": "Programar en Assembler 8086",
+                  "motivo": "Ejercicio de 40% en el último final",
+                  "seccion": "08-assembler"
+                },
+                {
+                  "tema": "Registros con biestables RS, T y D",
+                  "motivo": "Ejercicio de 40% en el último final",
+                  "seccion": "03-circuitos-secuenciales"
+                },
+                {
+                  "tema": "Diagrama de estados para detectar secuencias",
+                  "motivo": "Ejercicio de 20% en el último final",
+                  "seccion": "03-circuitos-secuenciales"
+                },
+                {
+                  "tema": "Hamming, BCD, Aiken, Gray y exceso 3",
+                  "motivo": "Se repite en la recopilación de finales",
+                  "seccion": "01-sistemas-numeracion"
+                }
+              ]
+            },
+            {
+              "titulo": "2. Teoría que más se repite (3 veces o más)",
+              "temas": [
+                {
+                  "tema": "Punto flotante: formato, fases y ejemplo",
+                  "motivo": "5 veces",
+                  "seccion": "04-alu"
+                },
+                {
+                  "tema": "Jerarquía de memorias, con cada nivel",
+                  "motivo": "5 veces",
+                  "seccion": "05-memoria-central"
+                },
+                {
+                  "tema": "8086",
+                  "motivo": "5 veces",
+                  "seccion": "08-assembler"
+                },
+                {
+                  "tema": "Autómata: definición, funciones y esquema",
+                  "motivo": "4 veces",
+                  "seccion": "03-circuitos-secuenciales"
+                },
+                {
+                  "tema": "Biestables: tablas de funcionamiento y excitación",
+                  "motivo": "3 veces",
+                  "seccion": "03-circuitos-secuenciales"
+                },
+                {
+                  "tema": "Sumador/sustractor binario y desbordamiento",
+                  "motivo": "3 veces",
+                  "seccion": "04-alu"
+                },
+                {
+                  "tema": "Ecuación lógica y diagrama de LEC",
+                  "motivo": "3 veces",
+                  "seccion": "06-unidad-control"
+                },
+                {
+                  "tema": "Cronogramas de las instrucciones SAI y ALM",
+                  "motivo": "3 veces cada uno",
+                  "seccion": "06-unidad-control"
+                },
+                {
+                  "tema": "Canales: enlace programado y programa de canal",
+                  "motivo": "3 veces cada uno",
+                  "seccion": "90-apuntes-teoria"
+                }
+              ]
+            },
+            {
+              "titulo": "3. Si te queda tiempo (2 veces)",
+              "temas": [
+                {
+                  "tema": "División en ABACUS y suma en punto fijo",
+                  "motivo": "2 veces cada uno",
+                  "seccion": "04-alu"
+                },
+                {
+                  "tema": "Diagrama completo de ABACUS, SRM y secuenciador explícito",
+                  "motivo": "2 veces cada uno",
+                  "seccion": "06-unidad-control"
+                },
+                {
+                  "tema": "Clasificación de memorias, direccionamiento e histéresis",
+                  "motivo": "2 veces cada uno",
+                  "seccion": "05-memoria-central"
+                },
+                {
+                  "tema": "Monoestables y báscula",
+                  "motivo": "2 veces",
+                  "seccion": "03-circuitos-secuenciales"
+                }
+              ]
+            }
+          ]
+        }
       },
       "items": []
     },
@@ -434,7 +534,7 @@
       "grupo": "unidades",
       "tipo": "archivos",
       "titulo": "1. Sistemas de Numeración y Codificación",
-      "subtitulo": "Semanas 1 a 3",
+      "subtitulo": "",
       "ruta": "Aula Cursado Especial/Archivos/1. Sistemas de Numeración y Codificación",
       "items": [
         {
@@ -487,7 +587,7 @@
       "grupo": "unidades",
       "tipo": "archivos",
       "titulo": "2. Algebra de Boole y Circuitos Combinacionales",
-      "subtitulo": "Semana 4",
+      "subtitulo": "",
       "ruta": "Aula Cursado Especial/Archivos/2. Algebra de Boole y Circuitos Combinacionales",
       "items": [
         {
@@ -545,7 +645,7 @@
       "grupo": "unidades",
       "tipo": "archivos",
       "titulo": "3. Circuitos Secuenciales",
-      "subtitulo": "Semanas 5 y 6",
+      "subtitulo": "",
       "ruta": "Aula Cursado Especial/Archivos/3. Circuitos Secuenciales",
       "items": [
         {
@@ -585,7 +685,7 @@
       "grupo": "unidades",
       "tipo": "archivos",
       "titulo": "4. ALU",
-      "subtitulo": "Semanas 7 y 8",
+      "subtitulo": "",
       "ruta": "Aula Cursado Especial/Archivos/4. ALU",
       "items": [
         {
@@ -624,7 +724,7 @@
       "grupo": "unidades",
       "tipo": "archivos",
       "titulo": "5. Memoria Central",
-      "subtitulo": "Semana 9",
+      "subtitulo": "",
       "ruta": "Aula Cursado Especial/Archivos/5. Memoria Central",
       "items": [
         {
@@ -656,7 +756,7 @@
       "grupo": "unidades",
       "tipo": "archivos",
       "titulo": "6. Unidad de Control",
-      "subtitulo": "Semana 10",
+      "subtitulo": "",
       "ruta": "Aula Cursado Especial/Archivos/6. Unidad de Control",
       "items": [
         {
@@ -681,7 +781,7 @@
       "grupo": "unidades",
       "tipo": "archivos",
       "titulo": "7. Lenguaje de Máquina",
-      "subtitulo": "Semanas 11 a 13",
+      "subtitulo": "",
       "ruta": "Aula Cursado Especial/Archivos/7. Lenguaje de Máquina",
       "items": [
         {
@@ -713,7 +813,7 @@
       "grupo": "unidades",
       "tipo": "archivos",
       "titulo": "8. Assembler",
-      "subtitulo": "Semanas 14 a 16",
+      "subtitulo": "",
       "ruta": "Aula Cursado Especial/Archivos/8. Assembler",
       "items": [
         {

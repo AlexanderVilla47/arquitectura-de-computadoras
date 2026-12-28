@@ -808,6 +808,9 @@ a { color: inherit; text-decoration: none; }
 .grupo:first-of-type { margin-top: 26px; }
 
 /* ========================= Tabla del cronograma ======================= */
+.crono-tit { margin: 2rem 0 .4rem; font-size: 1.25rem; scroll-margin-top: 5rem; }
+.crono-nota { margin: 0 0 1rem; opacity: .8; }
+.crono-nota a { text-decoration: underline; }
 
 .meta-crono {
   display: flex;
@@ -1152,7 +1155,7 @@ function fila(item, subida, indice) {
  * semanas el cronograma, preguntas los bancos, archivos el resto.
  */
 function conteoDe(seccion) {
-  if (seccion.tipo === 'cronograma') return `${seccion.datos.filas.length} semanas`;
+  if (seccion.tipo === 'cronograma') return `${seccion.datos.filas.length} etapas`;
 
   const vivos = seccion.items.filter((i) => !i.faltante);
 
@@ -1217,6 +1220,8 @@ function cuerpoCronograma(seccion) {
     .join('\n');
 
   return `${pastillas ? `    <div class="meta-crono">\n      ${pastillas}\n    </div>` : ''}
+    <h2 class="crono-tit" id="completo">Roadmap completo</h2>
+    <p class="crono-nota">Sin plazos: avanzá etapa por etapa, a tu ritmo.${d.critico ? ' <a href="#critico">¿Poco tiempo? Mirá el roadmap crítico.</a>' : ''}</p>
     <div class="tabla-caja">
       <table>
         <thead><tr>${d.encabezados.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
@@ -1224,7 +1229,31 @@ function cuerpoCronograma(seccion) {
 ${filas}
         </tbody>
       </table>
-    </div>`;
+    </div>${cuerpoCritico(d.critico)}`;
+}
+
+function cuerpoCritico(critico) {
+  if (!critico) return '';
+  const bloques = critico.bloques
+    .map((bloque) => {
+      const temas = bloque.temas
+        .map(
+          (t) => `      <li><a class="fila" href="${encodeURIComponent(t.seccion)}.html">
+        <span class="fila-cuerpo"><span class="fila-nom">${esc(t.tema)}</span><span class="fila-desc">${esc(t.motivo)}</span></span>
+      </a></li>`,
+        )
+        .join('\n');
+      return `    <div class="grupo">${esc(bloque.titulo)}</div>
+    <ul class="lista">
+${temas}
+    </ul>`;
+    })
+    .join('\n');
+
+  return `
+    <h2 class="crono-tit" id="critico">Roadmap crítico: si tenés poco tiempo</h2>
+    <p class="crono-nota">${esc(critico.fuentes)}</p>
+${bloques}`;
 }
 
 function cuerpoItems(seccion, subida) {
@@ -1347,7 +1376,7 @@ function paginaIndice(curso) {
   const preguntas = curso.secciones
     .flatMap((s) => s.items.filter((i) => !i.faltante))
     .reduce((suma, i) => suma + (i.preguntas ?? 0), 0);
-  const semanas =
+  const etapas =
     curso.secciones.find((s) => s.tipo === 'cronograma')?.datos.filas.length ?? 0;
 
   const lecturas = [
@@ -1355,7 +1384,7 @@ function paginaIndice(curso) {
     [String(archivos.length), 'Archivos'],
     [String(videos.length), 'Videos'],
     preguntas ? [String(preguntas), 'Preguntas'] : null,
-    [String(semanas), 'Semanas'],
+    [String(etapas), 'Etapas'],
   ]
     .filter(Boolean)
     .map(
@@ -1374,13 +1403,13 @@ function paginaIndice(curso) {
       html: `  <section class="hero">
     <div class="kicker">UTN FRRE</div>
     <h1>Arquitectura<br><span class="brillo">de Computadoras</span></h1>
-    <p>Todo el material del cursado en un solo lugar: la planificación semana a semana, las clases en video, las ocho unidades con sus guías y prácticos, y los cuestionarios para practicar el parcial.</p>
+    <p>Todo el material del cursado en un solo lugar: un roadmap para avanzar a tu ritmo, las clases en video, las ocho unidades con sus guías y prácticos, y los cuestionarios para practicar el parcial.</p>
     <div class="lecturas">
 ${lecturas}
     </div>
   </section>
 
-${bloque('Para empezar', 'Planificación y clases', inicio, 'dos', 120)}
+${bloque('Para empezar', 'Roadmap y clases', inicio, 'dos', 120)}
 
 ${bloque('Unidades', 'Material del cursado', unidades, 'tres', 240)}
 
@@ -1415,7 +1444,7 @@ function indiceMarkdown(curso) {
       lineas.push('<details>', `<summary><b>${s.titulo}</b>${sub}</summary>`, '');
 
       if (s.tipo === 'cronograma') {
-        lineas.push(`Planificación de ${s.datos.filas.length} semanas.`, '');
+        lineas.push(`Roadmap completo de ${s.datos.filas.length} etapas y versión crítica.`, '');
       } else if (!s.items.length) {
         lineas.push('_Sin material cargado._', '');
       } else {
