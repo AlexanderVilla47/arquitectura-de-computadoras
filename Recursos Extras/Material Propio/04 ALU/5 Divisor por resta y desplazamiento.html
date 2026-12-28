@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Divisor Resta-Desplazamiento</title></head><body><p style="margin:0;padding:10px 16px;font:14px system-ui,sans-serif"><a style="color:inherit" href="../../../site/secciones/94-material-propio.html">← Volver al aula</a></p>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>
+/* Layout: selector de método arriba; banco de registros como la lámina (S, AC, MC, B), panel "antes/después" del corrimiento, organigrama del método elegido; controles fijos abajo */
+:root{
+  --bg:#eef2f8; --surface:#ffffff; --ink:#14213d; --muted:#56657f; --line:#c8d2e2;
+  --accent:#1f5fd6; --accent-ink:#ffffff; --accent-soft:#dbe6fb;
+  --go:#1b8a57; --go-soft:#d6f0e3; --warn:#b86e00; --warn-soft:#fbead0; --no:#b4373c; --no-soft:#f8dcdd;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1322; --surface:#141d31; --ink:#e5ebf6; --muted:#97a6c0; --line:#2a3754;
+  --accent:#6f9fff; --accent-ink:#0c1322; --accent-soft:#1d2d52;
+  --go:#46c48a; --go-soft:#173a2b; --warn:#f0a940; --warn-soft:#3b2b12; --no:#f07a7f; --no-soft:#3d1c20; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1322; --surface:#141d31; --ink:#e5ebf6; --muted:#97a6c0; --line:#2a3754;
+  --accent:#6f9fff; --accent-ink:#0c1322; --accent-soft:#1d2d52;
+  --go:#46c48a; --go-soft:#173a2b; --warn:#f0a940; --warn-soft:#3b2b12; --no:#f07a7f; --no-soft:#3d1c20; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 0}
+header h1{font-size:1.35rem;margin:0 0 4px;text-wrap:balance;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted);font-size:.92rem;max-width:62ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.lbl{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+code{font-family:var(--mono);font-size:.92em;background:var(--accent-soft);color:var(--accent);padding:0 4px;border-radius:4px}
+
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.modes button{flex:1 1 auto}
+.modes button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.load{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px;align-items:end;margin-top:14px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field input,.field select{font-family:var(--mono);font-size:1rem;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.loadbtns{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.err{grid-column:1/-1;color:var(--no);font-size:.85rem;margin:0}
+.err:empty{display:none}
+
+button{font-family:var(--sans);font-size:.9rem;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+
+.main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;margin-top:16px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
+
+.bank-scroll{overflow-x:auto;padding-bottom:4px}
+.bank{display:grid;gap:6px 3px;max-width:600px;margin-top:8px}
+.headrow{grid-row:1;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.chip{font-family:var(--mono);font-size:.64rem;font-weight:700;letter-spacing:.05em;padding:2px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.chip.go{background:var(--go);color:var(--surface)}
+.chip.neg{background:var(--no);color:var(--surface)}
+.chip.hide{visibility:hidden}
+.cell{grid-row:2;display:flex;flex-direction:column;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 0 4px;transition:background .25s,border-color .25s}
+.cell .nm{font-family:var(--mono);font-size:.52rem;color:var(--muted)}
+.cell .bit{font-family:var(--mono);font-size:1.15rem;font-weight:700;line-height:1.2}
+.cell.sign{border-style:dashed}
+.cell.sign.neg{background:var(--no-soft);border-color:var(--no);border-style:solid}
+.cell.chg{background:var(--accent);border-color:var(--accent)}
+.cell.chg .bit,.cell.chg .nm{color:var(--accent-ink)}
+.cell.probe{box-shadow:0 0 0 3px var(--warn);border-color:var(--warn)}
+.cell.done{background:var(--go-soft);border-color:var(--go)}
+.unit{grid-row:3;text-align:center;font-family:var(--mono);font-size:.66rem;font-weight:700;letter-spacing:.05em;padding:6px 2px;border-radius:6px;border:1px solid var(--line);color:var(--muted);background:var(--bg);transition:all .25s}
+.unit.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.unit.yes{background:var(--go);color:var(--surface);border-color:var(--go)}
+.unit.no{background:var(--no);color:var(--surface);border-color:var(--no)}
+.bcell{grid-row:4}
+.readout{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-family:var(--mono);font-size:.82rem}
+.readout span{color:var(--muted)}
+.shift{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--accent-soft);font-family:var(--mono);font-size:.85rem;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;overflow-x:auto}
+.shift .k{color:var(--muted);font-size:.7rem;align-self:center;text-transform:uppercase;letter-spacing:.06em}
+.shift .v{white-space:nowrap}
+.shift .mv{background:var(--warn);color:var(--surface);border-radius:3px;padding:0 2px}
+.shift .sep{color:var(--muted)}
+
+.msg h2{margin:2px 0 6px;font-size:1.02rem;text-wrap:balance}
+.msg p{margin:0;max-width:65ch}
+
+.flow svg{width:100%;height:auto;display:block;max-width:330px;margin:0 auto}
+.flow .n rect,.flow .n polygon{fill:var(--surface);stroke:var(--line);stroke-width:1.4;transition:fill .25s,stroke .25s}
+.flow .n text{fill:var(--ink);font-family:var(--mono);font-size:11px;text-anchor:middle;transition:fill .25s}
+.flow .n.on rect,.flow .n.on polygon{fill:var(--accent);stroke:var(--accent)}
+.flow .n.on text{fill:var(--accent-ink);font-weight:700}
+.flow .n.dec.on polygon{fill:var(--warn);stroke:var(--warn)}
+.flow .e{fill:none;stroke:var(--muted);stroke-width:1.3}
+.flow .t{fill:var(--muted);font-family:var(--mono);font-size:10px}
+.flow marker path{fill:var(--muted)}
+
+.controls{position:sticky;bottom:0;z-index:5;margin-top:18px;background:var(--surface);border-top:1px solid var(--line);padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.controls .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.controls .count{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin-left:auto}
+@media (max-width:480px){.controls button{padding:9px 11px}.load{grid-template-columns:1fr 1fr}.load .nbits{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Divisor por resta y desplazamiento</h1>
+    <p>Elegí el método, cargá el dividendo (el número que se divide) y el divisor (el que divide), y avanzá de a un paso.</p>
+  </header>
+
+  <section class="panel">
+    <div class="lbl">Método</div>
+    <div class="modes" id="modes">
+      <button data-m="lamina">Con comparador (lámina)</button>
+      <button data-m="rest">Con restauración</button>
+      <button data-m="sin">Sin restauración</button>
+    </div>
+    <div class="load">
+      <div class="field nbits">
+        <label class="lbl" for="n">Bits (n)</label>
+        <select id="n"><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option></select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="dd">Dividendo</label>
+        <input id="dd" inputmode="numeric" autocomplete="off" value="11101">
+      </div>
+      <div class="field">
+        <label class="lbl" for="dv">Divisor</label>
+        <input id="dv" inputmode="numeric" autocomplete="off" value="00101">
+      </div>
+      <p class="err" id="err"></p>
+      <div class="loadbtns">
+        <button class="primary" id="load">Cargar</button>
+        <button id="ex">Ejemplo de la lámina</button>
+        <button id="rnd">Aleatorio</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="main">
+    <div class="col">
+      <section class="panel" aria-label="Registros">
+        <div class="lbl">Registros</div>
+        <div class="bank-scroll"><div class="bank" id="bank"></div></div>
+        <div class="shift" id="shift" hidden></div>
+        <div class="readout" id="readout"></div>
+      </section>
+      <section class="panel msg" aria-live="polite">
+        <div class="lbl" id="msgtag"></div>
+        <h2 id="msgh"></h2>
+        <p id="msgp"></p>
+      </section>
+    </div>
+
+    <section class="panel flow" aria-label="Organigrama">
+      <div class="lbl" id="flowlbl">Organigrama</div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs></svg>
+
+      <svg id="fl-lamina" viewBox="0 0 312 500" role="img" aria-label="Organigrama con comparador">
+        <path class="e" d="M125 38V54" marker-end="url(#ar)"/><path class="e" d="M125 86V100" marker-end="url(#ar)"/><path class="e" d="M125 132V146" marker-end="url(#ar)"/><path class="e" d="M125 178V200" marker-end="url(#ar)"/><path class="e" d="M125 232V250" marker-end="url(#ar)"/>
+        <path class="e" d="M63 278H57V318" marker-end="url(#ar)"/><text class="t" x="22" y="290">no</text>
+        <path class="e" d="M187 278H252V318" marker-end="url(#ar)"/><text class="t" x="198" y="271">sí</text>
+        <path class="e" d="M57 346V378H125"/><path class="e" d="M252 358V378H125V394" marker-end="url(#ar)"/>
+        <path class="e" d="M195 424H252V462" marker-end="url(#ar)"/><text class="t" x="204" y="417">sí</text>
+        <path class="e" d="M55 424H6V190H123" marker-end="url(#ar)"/><text class="t" x="12" y="440">no</text>
+        <g class="n" data-k="inicio"><rect x="75" y="10" width="100" height="28" rx="14"/><text x="125" y="28">INICIO</text></g>
+        <g class="n" data-k="dac"><rect x="45" y="54" width="160" height="32" rx="4"/><text x="125" y="74">Dividendo → AC</text></g>
+        <g class="n" data-k="desmc"><rect x="45" y="100" width="160" height="32" rx="4"/><text x="125" y="120">DESD (AC) → MC</text></g>
+        <g class="n" data-k="dvb"><rect x="45" y="146" width="160" height="32" rx="4"/><text x="125" y="166">Divisor → B</text></g>
+        <g class="n" data-k="desi"><rect x="45" y="200" width="160" height="32" rx="4"/><text x="125" y="220">DESI (AC)+(MC)</text></g>
+        <g class="n dec" data-k="comp"><polygon points="125,250 187,278 125,306 63,278"/><text x="125" y="282">¿AC ≥ B?</text></g>
+        <g class="n" data-k="q0"><rect x="14" y="318" width="86" height="28" rx="4"/><text x="57" y="336">0 → MC0</text></g>
+        <g class="n" data-k="q1"><rect x="194" y="318" width="114" height="40" rx="4"/><text x="251" y="334">1 → MC0</text><text x="251" y="350">(AC)−(B) → AC</text></g>
+        <g class="n dec" data-k="nes"><polygon points="125,394 195,424 125,454 55,424"/><text x="125" y="421">¿Ya hizo</text><text x="125" y="434">n vueltas?</text></g>
+        <g class="n" data-k="fin"><rect x="212" y="462" width="80" height="28" rx="14"/><text x="252" y="480">FIN</text></g>
+      </svg>
+
+      <svg id="fl-rest" viewBox="0 0 312 548" role="img" aria-label="Organigrama con restauración" hidden>
+        <path class="e" d="M125 38V54" marker-end="url(#ar)"/><path class="e" d="M125 86V100" marker-end="url(#ar)"/><path class="e" d="M125 132V146" marker-end="url(#ar)"/><path class="e" d="M125 178V200" marker-end="url(#ar)"/><path class="e" d="M125 232V246" marker-end="url(#ar)"/><path class="e" d="M125 278V296" marker-end="url(#ar)"/>
+        <path class="e" d="M63 324H64V364" marker-end="url(#ar)"/><text class="t" x="22" y="318">no</text>
+        <path class="e" d="M187 324H251V364" marker-end="url(#ar)"/><text class="t" x="198" y="317">sí</text>
+        <path class="e" d="M64 404V420H125"/><path class="e" d="M251 392V420H125V436" marker-end="url(#ar)"/>
+        <path class="e" d="M195 466H252V504" marker-end="url(#ar)"/><text class="t" x="204" y="459">sí</text>
+        <path class="e" d="M55 466H4V190H123" marker-end="url(#ar)"/><text class="t" x="10" y="482">no</text>
+        <g class="n" data-k="inicio"><rect x="75" y="10" width="100" height="28" rx="14"/><text x="125" y="28">INICIO</text></g>
+        <g class="n" data-k="dac"><rect x="45" y="54" width="160" height="32" rx="4"/><text x="125" y="74">Dividendo → AC</text></g>
+        <g class="n" data-k="desmc"><rect x="45" y="100" width="160" height="32" rx="4"/><text x="125" y="120">DESD (AC) → MC</text></g>
+        <g class="n" data-k="dvb"><rect x="45" y="146" width="160" height="32" rx="4"/><text x="125" y="166">Divisor → B</text></g>
+        <g class="n" data-k="desi"><rect x="45" y="200" width="160" height="32" rx="4"/><text x="125" y="220">DESI (AC)+(MC)</text></g>
+        <g class="n" data-k="opm"><rect x="45" y="246" width="160" height="32" rx="4"/><text x="125" y="266">(AC) − (B) → AC</text></g>
+        <g class="n dec" data-k="sig2"><polygon points="125,296 187,324 125,352 63,324"/><text x="125" y="328">¿AC ≥ 0?</text></g>
+        <g class="n" data-k="q0"><rect x="10" y="364" width="108" height="40" rx="4"/><text x="64" y="380">0 → MC0</text><text x="64" y="396">(AC)+(B) → AC</text></g>
+        <g class="n" data-k="q1"><rect x="200" y="364" width="102" height="28" rx="4"/><text x="251" y="382">1 → MC0</text></g>
+        <g class="n dec" data-k="nes"><polygon points="125,436 195,466 125,496 55,466"/><text x="125" y="463">¿Ya hizo</text><text x="125" y="476">n vueltas?</text></g>
+        <g class="n" data-k="fin"><rect x="212" y="504" width="80" height="28" rx="14"/><text x="252" y="522">FIN</text></g>
+      </svg>
+
+      <svg id="fl-sin" viewBox="0 0 312 690" role="img" aria-label="Organigrama sin restauración" hidden>
+        <path class="e" d="M125 38V54" marker-end="url(#ar)"/><path class="e" d="M125 86V100" marker-end="url(#ar)"/><path class="e" d="M125 132V146" marker-end="url(#ar)"/><path class="e" d="M125 178V200" marker-end="url(#ar)"/><path class="e" d="M125 232V250" marker-end="url(#ar)"/>
+        <path class="e" d="M63 278H62V318" marker-end="url(#ar)"/><text class="t" x="20" y="290">no</text>
+        <path class="e" d="M187 278H251V318" marker-end="url(#ar)"/><text class="t" x="198" y="271">sí</text>
+        <path class="e" d="M62 346V362H125"/><path class="e" d="M251 346V362H125V376" marker-end="url(#ar)"/>
+        <path class="e" d="M63 404H62V444" marker-end="url(#ar)"/><text class="t" x="20" y="416">no</text>
+        <path class="e" d="M187 404H251V444" marker-end="url(#ar)"/><text class="t" x="198" y="397">sí</text>
+        <path class="e" d="M62 472V486H125"/><path class="e" d="M251 472V486H125V496" marker-end="url(#ar)"/>
+        <path class="e" d="M195 526H240V572" marker-end="url(#ar)"/><text class="t" x="204" y="519">sí</text>
+        <path class="e" d="M55 526H4V190H123" marker-end="url(#ar)"/><text class="t" x="10" y="542">no</text>
+        <path class="e" d="M240 612V640" marker-end="url(#ar)"/>
+        <g class="n" data-k="inicio"><rect x="75" y="10" width="100" height="28" rx="14"/><text x="125" y="28">INICIO</text></g>
+        <g class="n" data-k="dac"><rect x="45" y="54" width="160" height="32" rx="4"/><text x="125" y="74">Dividendo → AC</text></g>
+        <g class="n" data-k="desmc"><rect x="45" y="100" width="160" height="32" rx="4"/><text x="125" y="120">DESD (AC) → MC</text></g>
+        <g class="n" data-k="dvb"><rect x="45" y="146" width="160" height="32" rx="4"/><text x="125" y="166">Divisor → B</text></g>
+        <g class="n" data-k="desi"><rect x="45" y="200" width="160" height="32" rx="4"/><text x="125" y="220">DESI (AC)+(MC)</text></g>
+        <g class="n dec" data-k="sig1"><polygon points="125,250 187,278 125,306 63,278"/><text x="125" y="282">¿AC ≥ 0?</text></g>
+        <g class="n" data-k="opp"><rect x="10" y="318" width="104" height="28" rx="4"/><text x="62" y="336">(AC)+(B) → AC</text></g>
+        <g class="n" data-k="opm"><rect x="198" y="318" width="106" height="28" rx="4"/><text x="251" y="336">(AC)−(B) → AC</text></g>
+        <g class="n dec" data-k="sig2"><polygon points="125,376 187,404 125,432 63,404"/><text x="125" y="408">¿AC ≥ 0?</text></g>
+        <g class="n" data-k="q0"><rect x="18" y="444" width="88" height="28" rx="4"/><text x="62" y="462">0 → MC0</text></g>
+        <g class="n" data-k="q1"><rect x="206" y="444" width="90" height="28" rx="4"/><text x="251" y="462">1 → MC0</text></g>
+        <g class="n dec" data-k="nes"><polygon points="125,496 195,526 125,556 55,526"/><text x="125" y="523">¿Ya hizo</text><text x="125" y="536">n vueltas?</text></g>
+        <g class="n" data-k="corr"><rect x="170" y="572" width="138" height="40" rx="4"/><text x="239" y="588">Si AC &lt; 0:</text><text x="239" y="604">(AC)+(B) → AC</text></g>
+        <g class="n" data-k="fin"><rect x="200" y="640" width="80" height="28" rx="14"/><text x="240" y="658">FIN</text></g>
+      </svg>
+    </section>
+  </div>
+</div>
+
+<nav class="controls" aria-label="Controles">
+  <div class="in">
+    <button id="prev">◀ Anterior</button>
+    <button class="primary" id="next">Siguiente ▶</button>
+    <button id="play">Auto</button>
+    <button id="reset">Reiniciar</button>
+    <span class="count" id="count"></span>
+  </div>
+</nav>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const bin=(x,n)=>x.toString(2).padStart(n,'0');
+  const c=s=>'<code>'+s+'</code>';
+  let MODE='sin',N=5,steps=[],cur=0,timer=null;
+  const SIGNED=()=>MODE!=='lamina';
+
+  function acStr(v,n,signed){ return signed ? bin((v<0?v+(1<<(n+1)):v),n+1).replace(/^(.)/,'$1 ') : bin(v,n); }
+
+  function build(mode,n,D,d){
+    const mask=(1<<n)-1,out=[],signed=mode!=='lamina';
+    let AC=0,MC=0,B=0,ops=0,pend=false;
+    const a=()=>c(acStr(AC,n,signed)), b=v=>c(bin(v,n));
+    const S=()=>AC<0?1:0;
+    const push=(node,tag,h,p,ex)=>{if(node==='q0'||node==='q1')pend=false;out.push(Object.assign({node,tag,h,p,AC,MC,B,ops,pend},ex||{}));};
+
+    push('inicio','Inicio','Dividir '+bin(D,n)+' por '+bin(d,n),
+      'Dividendo (el que se divide): '+b(D)+'. Divisor (el que divide): '+b(d)+'. Al final, MC va a tener el resultado y AC lo que sobra.'+
+      (signed?' Acá AC tiene un bit extra a la izquierda, <b>S</b> (signo): 0 si AC es positivo, 1 si es negativo, porque en este método AC puede quedar negativo.':''));
+    AC=D;
+    push('dac','Preparación 1 de 3','Dividendo → AC','Se copia el dividendo en AC.');
+    MC=AC;AC=0;
+    push('desmc','Preparación 2 de 3','DESD (AC) → MC','El dividendo pasa entero de AC a MC, y AC queda en cero.');
+    B=d;
+    push('dvb','Preparación 3 de 3','Divisor → B','El divisor '+b(d)+' se carga en B y no cambia más.');
+
+    for(let i=1;i<=n;i++){
+      const tag='Vuelta '+i+' de '+n;
+      const top=(MC>>(n-1))&1, before={AC,MC};
+      AC=AC*2+top; MC=(MC<<1)&mask; pend=true;
+      push('desi',tag,'DESI (AC)+(MC): correr a la izquierda',
+        'Todos los bits de AC y de MC se corren un lugar a la izquierda (mirá el recuadro naranja: antes y después). El bit de la izquierda de MC, que es '+top+', entra en AC por la derecha. Es lo que en la división a mano es «bajar el bit siguiente». MC0 queda vacío (–) hasta que se decida qué bit del resultado va ahí.',
+        {shift:{before,after:{AC,MC},top}});
+
+      if(mode==='lamina'){
+        const cabe=AC>=B;
+        push('comp',tag,'¿AC ≥ B?  →  '+(cabe?'sí':'no'),
+          'AC = '+a()+' y B = '+b(B)+'. '+(cabe?'B es más chico o igual: el divisor cabe.':'B es más grande: el divisor no cabe.'),{probe:true,cmp:cabe?'yes':'no'});
+        if(cabe){const old=AC;MC|=1;AC-=B;ops++;
+          push('q1',tag,'1 → MC0 y (AC) − (B) → AC','Se anota 1 en MC0 y se resta: '+c(acStr(old,n,false))+' − '+b(B)+' = '+a()+'.',{op:'-',cmp:'yes'});
+        } else push('q0',tag,'0 → MC0','Se anota 0 en MC0. No se resta nada.',{cmp:'no'});
+      }
+      else if(mode==='rest'){
+        AC-=B;ops++;
+        push('opm',tag,'(AC) − (B) → AC','Resta sin preguntar si cabe: AC − B = '+a()+'.',{op:'-'});
+        const pos=AC>=0;
+        push('sig2',tag,'¿AC ≥ 0?  →  '+(pos?'sí':'no'),'Mirás el bit S de AC: es '+S()+'. '+(pos?'AC quedó positivo: el divisor cabía.':'AC quedó negativo: el divisor no cabía, la resta se pasó.'),{probe:true,cmp:pos?'yes':'no'});
+        if(pos){MC|=1;push('q1',tag,'1 → MC0','Se anota 1 en MC0.',{cmp:'yes'});}
+        else{AC+=B;ops++;
+          push('q0',tag,'0 → MC0 y restaurar: (AC) + (B) → AC','Se anota 0 en MC0. Y como la resta no correspondía, hay que deshacerla: se suma B de vuelta y AC vuelve a '+a()+'. <b>Esto es restaurar: una operación extra.</b>',{op:'+',cmp:'no'});}
+      }
+      else{
+        const pos=AC>=0;
+        push('sig1',tag,'¿AC ≥ 0?  →  '+(pos?'sí: esta vuelta resta':'no: esta vuelta suma'),
+          'Mirás el bit S de AC: es '+S()+'. '+(pos?'AC está positivo, así que esta vuelta <b>resta</b> B.':'AC está negativo porque en la vuelta anterior la resta se pasó y <b>no se deshizo</b>. Entonces esta vuelta, en vez de restar, <b>suma</b> B.'),{probe:true,cmp:pos?'yes':'no'});
+        if(pos){AC-=B;ops++;push('opm',tag,'(AC) − (B) → AC','AC − B = '+a()+'.',{op:'-'});}
+        else{AC+=B;ops++;push('opp',tag,'(AC) + (B) → AC','AC + B = '+a()+'. Esta única suma hace lo mismo que harían, con restauración, dos operaciones: deshacer la resta anterior y restar de nuevo.',{op:'+'});}
+        const p2=AC>=0;
+        push('sig2',tag,'¿AC ≥ 0?  →  '+(p2?'sí':'no'),'Mirás el bit S de AC: es '+S()+'.',{probe:true,cmp:p2?'yes':'no'});
+        if(p2){MC|=1;push('q1',tag,'1 → MC0','AC quedó positivo: se anota 1 en MC0.',{cmp:'yes'});}
+        else push('q0',tag,'0 → MC0','AC quedó negativo: se anota 0 en MC0. <b>No se deshace nada.</b> La vuelta siguiente va a sumar.',{cmp:'no'});
+      }
+      push('nes',tag,'¿Ya hizo las '+n+' vueltas?',i<n?'No, van '+i+'. Vuelve a correr a la izquierda.':'Sí, van '+n+'.');
+    }
+
+    if(mode==='sin'){
+      if(AC<0){AC+=B;ops++;
+        push('corr','Corrección final','Si AC < 0: (AC) + (B) → AC','Terminaron las vueltas con AC negativo, y lo que sobra de una división no puede ser negativo. Se suma B una sola vez: AC = '+a()+'. Es la única corrección del método, y se hace solo al final.',{op:'+'});}
+      else push('corr','Corrección final','Si AC < 0: (AC) + (B) → AC','AC terminó positivo, así que no hace falta corregir nada.');
+    }
+    push('fin','Resultado','FIN','En MC quedó el resultado: '+b(MC)+'. En AC quedó lo que sobra: '+a()+'. Sumas y restas hechas en total: <b>'+ops+'</b>.',{done:true});
+    return out;
+  }
+
+  function cells(){
+    const n=N,bank=$('bank'),sg=SIGNED(),w=n+(sg?1:0);
+    bank.style.gridTemplateColumns='repeat('+w+',minmax(24px,1fr)) 8px repeat('+n+',minmax(24px,1fr))';
+    let h='<div class="headrow" style="grid-column:1/'+(w+1)+'"><span class="lbl">'+(sg?'S + AC':'AC')+'</span><span class="chip hide" id="chipAC"></span></div>';
+    h+='<div class="headrow" style="grid-column:'+(w+2)+'/'+(w+n+2)+'"><span class="lbl">MC</span><span class="chip hide" id="chipMC"></span></div>';
+    if(sg) h+='<div class="cell sign" style="grid-column:1" id="cS"><span class="nm">S</span><span class="bit">0</span></div>';
+    for(let k=n-1;k>=0;k--) h+='<div class="cell" style="grid-column:'+(w-k)+'" id="cA'+k+'"><span class="nm">A'+k+'</span><span class="bit">0</span></div>';
+    for(let k=n-1;k>=0;k--) h+='<div class="cell" style="grid-column:'+(w+2+(n-1-k))+'" id="cM'+k+'"><span class="nm">MC'+k+'</span><span class="bit">0</span></div>';
+    h+='<div class="unit" id="u1" style="grid-column:1/'+(w+1)+'"></div>';
+    h+='<div class="unit" id="u2" style="grid-column:'+(w+2)+'/'+(w+n+2)+'"></div>';
+    for(let k=n-1;k>=0;k--) h+='<div class="cell bcell" style="grid-column:'+(w-k)+'" id="cB'+k+'"><span class="nm">B'+k+'</span><span class="bit">0</span></div>';
+    bank.innerHTML=h;
+  }
+
+  function setCell(id,v,chg,probe,done){const el=$(id);if(!el)return;el.querySelector('.bit').textContent=v;el.classList.toggle('chg',!!chg);el.classList.toggle('probe',!!probe);el.classList.toggle('done',!!done);}
+
+  function shiftHTML(sh){
+    const n=N,sg=SIGNED();
+    const acB=acStr(sh.before.AC,n,sg), mcB=bin(sh.before.MC,n);
+    const acA=acStr(sh.after.AC,n,sg), mcA=bin(sh.after.MC,n);
+    return '<span class="k">Antes</span><span class="v">AC '+acB+' <span class="sep">|</span> MC <span class="mv">'+mcB[0]+'</span>'+mcB.slice(1)+'</span>'+
+           '<span class="k">Después</span><span class="v">AC '+acA.slice(0,-1)+'<span class="mv">'+acA.slice(-1)+'</span> <span class="sep">|</span> MC '+mcA.slice(0,-1)+'–</span>';
+  }
+
+  function render(){
+    const s=steps[cur],p=cur>0?steps[cur-1]:null,n=N,sg=SIGNED();
+    const mod=n+1, ua=v=>(v<0?v+(1<<mod):v);
+    const ch=(r,k)=>p&&((((r==='AC'?ua(s.AC):s[r])>>k)&1)!==(((r==='AC'?ua(p.AC):p[r])>>k)&1));
+    const acv=ua(s.AC);
+    for(let k=0;k<n;k++){
+      setCell('cA'+k,(acv>>k)&1,ch('AC',k),s.probe,s.done);
+      setCell('cM'+k,(k===0&&s.pend)?'–':(s.MC>>k)&1,ch('MC',k)||(k===0&&s.pend&&s.node==='desi'),false,s.done);
+      setCell('cB'+k,(s.B>>k)&1,ch('B',k),s.probe&&MODE==='lamina',false);
+    }
+    if(sg){const sv=(acv>>n)&1;setCell('cS',sv,ch('AC',n),s.probe,false);$('cS').classList.toggle('neg',sv===1);}
+
+    const u1=$('u1');u1.className='unit';
+    if(s.op==='-'){u1.classList.add('on');u1.textContent='RESTA: AC − B';}
+    else if(s.op==='+'){u1.classList.add('on');u1.textContent='SUMA: AC + B';}
+    else u1.textContent=MODE==='lamina'?'SUSTRACTOR PARALELO':'SUMADOR / RESTADOR';
+    const u2=$('u2');u2.className='unit';
+    if(MODE==='lamina'){u2.textContent=s.cmp==='yes'?'CABE → 1':s.cmp==='no'?'NO CABE → 0':'COMPARADOR';}
+    else{u2.textContent=s.cmp==='yes'?'S = 0: POSITIVO':s.cmp==='no'?'S = 1: NEGATIVO':'MIRA EL SIGNO';}
+    if(s.cmp) u2.classList.add(s.cmp);
+
+    const ca=$('chipAC'),cm=$('chipMC');
+    if(s.done){ca.textContent='LO QUE SOBRA';ca.className='chip go';cm.textContent='RESULTADO';cm.className='chip go';}
+    else{
+      if(sg&&s.AC<0){ca.textContent='NEGATIVO';ca.className='chip neg';}else ca.className='chip hide';
+      if(s.node==='desi'){cm.textContent='← CORRE';cm.className='chip';}else cm.className='chip hide';
+    }
+    const sh=$('shift');
+    if(s.shift){sh.hidden=false;sh.innerHTML=shiftHTML(s.shift);}else sh.hidden=true;
+
+    $('readout').innerHTML='<div><span>Sumas y restas hechas:</span> <b>'+s.ops+'</b></div>';
+    $('msgtag').textContent=s.tag;$('msgh').textContent=s.h;$('msgp').innerHTML=s.p;
+
+    ['lamina','rest','sin'].forEach(m=>{$('fl-'+m).toggleAttribute('hidden',m!==MODE);});
+    $('flowlbl').textContent='Organigrama · '+({lamina:'con comparador',rest:'con restauración',sin:'sin restauración'})[MODE];
+    document.querySelectorAll('#fl-'+MODE+' .n').forEach(g=>g.classList.toggle('on',g.dataset.k===s.node));
+    $('count').textContent='Paso '+cur+' / '+(steps.length-1);
+    $('prev').disabled=cur===0;$('next').disabled=cur===steps.length-1;
+  }
+
+  function stop(){if(timer){clearInterval(timer);timer=null;$('play').textContent='Auto';}}
+  function go(i){cur=Math.max(0,Math.min(steps.length-1,i));render();}
+
+  function load(){
+    stop();
+    const n=+$('n').value,a=$('dd').value.trim(),b=$('dv').value.trim();
+    const err=t=>{$('err').textContent=t;};
+    if(!/^[01]+$/.test(a)||!/^[01]+$/.test(b)) return err('Usá solo ceros y unos.');
+    if(a.length>n||b.length>n) return err('Con n = '+n+' cada número puede tener hasta '+n+' bits.');
+    const D=parseInt(a,2),d=parseInt(b,2);
+    if(d===0) return err('No se puede dividir por cero.');
+    if(d>(1<<(n-1))) return err('Con '+n+' bits, el divisor no puede pasar de '+('1'+'0'.repeat(n-1))+': si no, AC se desborda al correr. Probá con un divisor más chico o subí n.');
+    err('');
+    $('dd').value=a.padStart(n,'0');$('dv').value=b.padStart(n,'0');
+    N=n;steps=build(MODE,n,D,d);cur=0;cells();render();
+    document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x.dataset.m===MODE));
+  }
+
+  $('modes').onclick=e=>{const t=e.target.closest('button');if(!t)return;MODE=t.dataset.m;load();};
+  $('load').onclick=load;
+  $('ex').onclick=()=>{$('n').value='5';$('dd').value='11101';$('dv').value='00101';load();};
+  $('rnd').onclick=()=>{const n=+$('n').value,d=1+Math.floor(Math.random()*(1<<(n-1))),D=Math.floor(Math.random()*(1<<n));$('dd').value=bin(D,n);$('dv').value=bin(d,n);load();};
+  $('prev').onclick=()=>{stop();go(cur-1);};
+  $('next').onclick=()=>{stop();go(cur+1);};
+  $('reset').onclick=()=>{stop();go(0);};
+  $('play').onclick=()=>{if(timer){stop();return;}if(cur===steps.length-1)go(0);$('play').textContent='Pausa';timer=setInterval(()=>{if(cur>=steps.length-1){stop();return;}go(cur+1);},1300);};
+  document.addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.key==='ArrowRight'){stop();go(cur+1);}else if(e.key==='ArrowLeft'){stop();go(cur-1);}});
+  load();
+})();
+</script>
+
+</body></html>

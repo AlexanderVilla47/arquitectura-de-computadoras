@@ -1,0 +1,354 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Multiplicador Celular</title></head><body><p style="margin:0;padding:10px 16px;font:14px system-ui,sans-serif"><a style="color:inherit" href="../../../site/secciones/94-material-propio.html">← Volver al aula</a></p>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>
+/* Layout: el circuito dibujado (compuertas AND, sumadores, cables encendidos según su valor) arriba de todo; debajo la explicación del paso y de la pieza tocada; leyenda y cuenta a mano al final */
+:root{
+  --bg:#eef2f8; --surface:#ffffff; --ink:#14213d; --muted:#56657f; --line:#c8d2e2;
+  --accent:#1f5fd6; --accent-ink:#ffffff; --accent-soft:#dbe6fb;
+  --go:#1b8a57; --go-soft:#d6f0e3; --warn:#c46f00; --warn-soft:#fbead0;
+  --wire0:#9aa7bc; --wire1:#1f5fd6; --board:#f7f9fc;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1322; --surface:#141d31; --ink:#e5ebf6; --muted:#97a6c0; --line:#2a3754;
+  --accent:#6f9fff; --accent-ink:#0c1322; --accent-soft:#1d2d52;
+  --go:#46c48a; --go-soft:#173a2b; --warn:#f0a940; --warn-soft:#3b2b12;
+  --wire0:#3e4c69; --wire1:#7fb0ff; --board:#101829; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1322; --surface:#141d31; --ink:#e5ebf6; --muted:#97a6c0; --line:#2a3754;
+  --accent:#6f9fff; --accent-ink:#0c1322; --accent-soft:#1d2d52;
+  --go:#46c48a; --go-soft:#173a2b; --warn:#f0a940; --warn-soft:#3b2b12;
+  --wire0:#3e4c69; --wire1:#7fb0ff; --board:#101829; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 0}
+header h1{font-size:1.35rem;margin:0 0 4px;text-wrap:balance;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted);font-size:.92rem;max-width:66ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.lbl{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+code{font-family:var(--mono);font-size:.88em;background:var(--accent-soft);color:var(--accent);padding:0 4px;border-radius:4px}
+
+button,select{font-family:var(--sans);font-size:.9rem;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+
+.inputs{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px}
+.inrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.inrow .dec{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.bitbtn{font-family:var(--mono);font-size:1rem;font-weight:700;width:36px;height:46px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.bitbtn small{font-size:.6rem;font-weight:400;color:var(--muted)}
+#yin,#xin{display:flex;flex-direction:row;gap:4px}
+.bitbtn.one{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+select{padding:7px 10px;font-family:var(--mono)}
+
+.board{margin-top:16px;padding:10px 0 6px}
+.board .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;padding:0 14px}
+.svg-scroll{overflow-x:auto;margin-top:6px;background:var(--board);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#circ{display:block;width:100%;min-width:480px;height:auto}
+.hint{font-size:.8rem;color:var(--muted);padding:8px 14px 0;margin:0}
+
+/* SVG */
+.wire{fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.w0{stroke:var(--wire0)}
+.w1{stroke:var(--wire1);stroke-width:2.6}
+.wn{stroke:var(--line);stroke-dasharray:3 3}
+.hin{stroke:var(--warn)!important;stroke-width:3.4!important;stroke-dasharray:none!important}
+.hout{stroke:var(--go)!important;stroke-width:3.4!important;stroke-dasharray:none!important}
+.dot0{fill:var(--wire0)} .dot1{fill:var(--wire1)} .dotn{fill:var(--line)}
+.gate{fill:var(--surface);stroke:var(--ink);stroke-width:1.4}
+.gate.on{fill:var(--accent-soft);stroke:var(--accent)}
+.gate.pend{stroke:var(--line)}
+.add{fill:var(--surface);stroke:var(--ink);stroke-width:1.4}
+.add.pend{stroke:var(--line)}
+.sel .gate,.sel .add{stroke:var(--warn);stroke-width:3;fill:var(--warn-soft)}
+.tl{fill:var(--muted);font-family:var(--mono);font-size:9px}
+.tv{fill:var(--ink);font-family:var(--mono);font-size:10px;font-weight:700}
+.tin{fill:var(--ink);font-family:var(--mono);font-size:11px;font-weight:700}
+.inbox{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.inbox.one{fill:var(--accent-soft);stroke:var(--accent)}
+.reg{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.reg.on{fill:var(--go-soft);stroke:var(--go)}
+.tap{cursor:pointer}
+.hit{fill:transparent}
+
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media (max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.msg h2{margin:2px 0 6px;font-size:1.02rem;text-wrap:balance}
+.msg p{margin:0 0 6px;max-width:65ch}
+.msg p:last-child{margin-bottom:0}
+
+.legend{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center;margin-top:10px;font-size:.88rem}
+.legend svg{display:block}
+.sumtab{display:grid;grid-template-columns:repeat(4,auto);gap:2px 14px;font-family:var(--mono);font-size:.8rem;margin-top:6px;font-variant-numeric:tabular-nums}
+.sumtab span:nth-child(-n+4){color:var(--muted);font-size:.68rem}
+
+.paper{display:grid;gap:2px 0;font-family:var(--mono);font-size:.9rem;margin-top:8px;font-variant-numeric:tabular-nums}
+.paper span{text-align:center;padding:1px 0}
+.paper .tag{font-size:.66rem;color:var(--muted);text-align:left;padding-left:8px;white-space:nowrap}
+.paper .rule{grid-column:1/-1;border-top:1.5px solid var(--ink);margin:2px 0}
+.paper .row-cur{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.paper .row-off{opacity:.3}
+
+.controls{position:sticky;bottom:0;z-index:5;margin-top:18px;background:var(--surface);border-top:1px solid var(--line);padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.controls .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.controls .count{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin-left:auto}
+@media (max-width:480px){.controls button{padding:9px 11px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Multiplicador celular en paralelo</h1>
+    <p>El circuito armado con sus compuertas AND y sus sumadores. Cada cable se pinta según lo que lleva: azul fuerte es 1, gris es 0. Tocá una compuerta o un sumador para ver qué le entra y qué le sale.</p>
+  </header>
+
+  <section class="panel">
+    <div class="inputs">
+      <div class="inrow"><label class="lbl" for="nsel">Bits</label>
+        <select id="nsel"><option value="3" selected>3 (para entender)</option><option value="4">4</option><option value="5">5 (como la figura)</option></select></div>
+      <div class="inrow"><span class="lbl">Multiplicando Y</span><span id="yin"></span><span class="dec" id="ydec"></span></div>
+      <div class="inrow"><span class="lbl">Multiplicador X</span><span id="xin"></span><span class="dec" id="xdec"></span></div>
+    </div>
+  </section>
+
+  <section class="panel board" aria-label="Circuito">
+    <div class="top"><span class="lbl">Circuito</span><span class="lbl" id="stepTag"></span></div>
+    <div class="svg-scroll"><svg id="circ" role="img" aria-label="Circuito del multiplicador celular"></svg></div>
+    <p class="hint">Líneas verticales: bits del multiplicando (y). Horizontales: bits del multiplicador (x). Naranja: lo que entra a la pieza tocada. Verde: lo que sale. Punteado: todavía no calculado en el recorrido.</p>
+  </section>
+
+  <div class="grid2">
+    <section class="panel msg" aria-live="polite">
+      <div class="lbl" id="msgtag"></div>
+      <h2 id="msgh"></h2>
+      <div id="msgp"></div>
+    </section>
+    <section class="panel msg" aria-live="polite">
+      <div class="lbl">Pieza tocada</div>
+      <h2 id="cellh"></h2>
+      <div id="cellp"></div>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="panel">
+      <div class="lbl">Las piezas</div>
+      <div class="legend">
+        <svg width="40" height="30" viewBox="0 0 40 30" aria-hidden="true"><path class="gate" d="M10 4H30V12A10 10 0 0 1 10 12Z"/><path class="wire w1" d="M14 0V4M26 0V4M20 22V30"/></svg>
+        <div><b>Compuerta AND.</b> Le entran dos bits por arriba y sale uno por abajo. Da 1 solo si los dos son 1. Es la que arma el producto parcial: x · y.</div>
+        <svg width="40" height="30" viewBox="0 0 40 30" aria-hidden="true"><rect class="add" x="4" y="6" width="32" height="18" rx="3"/><text class="tl" x="20" y="18" text-anchor="middle">SUM</text></svg>
+        <div><b>Sumador completo (SUM).</b> Suma 3 bits: <i>a</i> (de su AND), <i>b</i> (lo que baja de la fila de arriba) y <i>Ci</i> (acarreo que llega de la derecha). Saca <i>S</i> por abajo y <i>Co</i> (acarreo) por la izquierda.</div>
+        <svg width="40" height="30" viewBox="0 0 40 30" aria-hidden="true"><rect class="add" x="4" y="6" width="32" height="18" rx="3"/><text class="tl" x="20" y="18" text-anchor="middle">½SUM</text></svg>
+        <div><b>Medio sumador (½ SUM).</b> Igual pero suma solo 2 bits. Está a la derecha de cada fila porque ahí no hay nadie que le mande acarreo.</div>
+      </div>
+      <p style="margin:12px 0 0;font-size:.88rem">Cómo saca S y Co un sumador: hace la cuenta y escribe el total en binario de 2 bits. El de la derecha es S y el de la izquierda es Co.</p>
+      <div class="sumtab"><span>a+b+Ci</span><span>binario</span><span>Co</span><span>S</span>
+        <span>0</span><span>00</span><span>0</span><span>0</span>
+        <span>1</span><span>01</span><span>0</span><span>1</span>
+        <span>2</span><span>10</span><span>1</span><span>0</span>
+        <span>3</span><span>11</span><span>1</span><span>1</span></div>
+    </section>
+    <section class="panel">
+      <div class="lbl">La misma cuenta a mano</div>
+      <div class="paper" id="paper"></div>
+      <p style="margin:8px 0 0;font-size:.82rem;color:var(--muted)">Cada fila del circuito es uno de estos renglones: las AND arman el renglón y los sumadores lo suman a lo de arriba, corrido un lugar.</p>
+    </section>
+  </div>
+</div>
+
+<nav class="controls" aria-label="Controles">
+  <div class="in">
+    <button id="prev">◀ Anterior</button>
+    <button class="primary" id="next">Siguiente ▶</button>
+    <button id="all">Ver todo</button>
+    <span class="count" id="count"></span>
+  </div>
+</nav>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const bit=(v,k)=>(v>>k)&1, bin=(v,w)=>v.toString(2).padStart(w,'0'), c=s=>'<code>'+s+'</code>';
+  const CW=110,RH=124,X0=74,Y0=52;
+  const DEF={3:[0b101,0b011],4:[0b1011,0b1101],5:[0b11001,0b10101]};
+  let n=3,Y=DEF[3][0],X=DEF[3][1],step=0,sel='add-1-1',R;
+
+  function compute(){
+    const S=[],C=[],A=[],B=[],CI=[],rc=[];
+    for(let i=0;i<n;i++){S[i]=[];C[i]=[];A[i]=[];B[i]=[];CI[i]=[];
+      for(let j=0;j<n;j++){
+        const a=bit(X,i)&bit(Y,j); A[i][j]=a;
+        if(i===0){S[0][j]=a;C[0][j]=0;continue;}
+        const b= j<n-1 ? S[i-1][j+1] : rc[i-1];
+        const ci= j===0?0:C[i][j-1];
+        B[i][j]=b;CI[i][j]=ci;S[i][j]=a^b^ci;C[i][j]=(a&b)|(a&ci)|(b&ci);
+      }
+      rc[i]= i===0?0:C[i][n-1];
+    }
+    const P=[];
+    for(let i=0;i<n;i++) P[i]=S[i][0];
+    for(let k=1;k<n;k++) P[n-1+k]=S[n-1][k];
+    P[2*n-1]=rc[n-1];
+    return {S,C,A,B,CI,rc,P};
+  }
+
+  function geo(i,j){const cc=n-1-j,Xc=X0+cc*CW,Yc=Y0+i*RH;return {X:Xc,Y:Yc,vx:Xc+12,hy:Yc+12,gx:Xc+70,gTop:Yc+30,gBot:Yc+48,ax:Xc+40,ay:Yc+70};}
+
+  function draw(){
+    const aR=X0+n*CW, eacY=Y0+n*RH+10, egTop=eacY+16, egBot=egTop+18, regTop=egBot+10, H=regTop+40;
+    const laneX=i=>aR+16+(n-2-i)*34;
+    const W=aR+16+Math.max(0,n-2)*34+44;
+    const outX=k=> k===2*n-1 ? 44 : (k>=n-1 ? geo(n-1,k-(n-1)).X+68 : laneX(k));
+    const eac=step>=n?1:0;
+    const wires=[],dots=[];let shapes='',texts='';
+    const W_=(pts,v,row,from,feeds)=>wires.push({pts,v,row,from,feeds});
+    const D=(x,y,v,row)=>dots.push({x,y,v,row});
+    const vis=row=>row<=step;
+
+    // entradas
+    let inputs='';
+    for(let j=0;j<n;j++){const g=geo(0,j),b=bit(Y,j);
+      W_([[g.vx,32],[g.vx,Y0+(n-1)*RH+26]],b,-1);
+      inputs+='<g class="tap" data-v="y" data-k="'+j+'"><rect class="inbox'+(b?' one':'')+'" x="'+(g.vx-16)+'" y="6" width="32" height="26" rx="5"/><text class="tl" x="'+g.vx+'" y="16" text-anchor="middle">y'+j+'</text><text class="tin" x="'+g.vx+'" y="28" text-anchor="middle">'+b+'</text></g>';
+    }
+    for(let i=0;i<n;i++){const g=geo(i,n-1),b=bit(X,i);
+      W_([[52,g.hy],[aR-26,g.hy]],b,-1);
+      inputs+='<g class="tap" data-v="x" data-k="'+i+'"><rect class="inbox'+(b?' one':'')+'" x="8" y="'+(g.hy-13)+'" width="44" height="26" rx="5"/><text class="tl" x="20" y="'+(g.hy+3)+'" text-anchor="middle">x'+i+'</text><text class="tin" x="40" y="'+(g.hy+4)+'" text-anchor="middle">'+b+'</text></g>';
+    }
+
+    for(let i=0;i<n;i++) for(let j=0;j<n;j++){
+      const g=geo(i,j),aid='and-'+i+'-'+j,did='add-'+i+'-'+j,yj=bit(Y,j),xi=bit(X,i);
+      W_([[g.vx,g.Y+22],[g.gx-6,g.Y+22],[g.gx-6,g.gTop]],yj,-1,null,aid); D(g.vx,g.Y+22,yj,-1);
+      W_([[g.gx+6,g.hy],[g.gx+6,g.gTop]],xi,-1,null,aid); D(g.gx+6,g.hy,xi,-1);
+      const a=R.A[i][j], on=vis(i)&&a;
+      shapes+='<g class="tap'+(sel===aid?' sel':'')+'" data-sel="'+aid+'"><rect class="hit" x="'+(g.gx-16)+'" y="'+(g.gTop-6)+'" width="32" height="30"/><path class="gate'+(on?' on':'')+(vis(i)?'':' pend')+'" d="M'+(g.gx-10)+' '+g.gTop+'H'+(g.gx+10)+'V'+(g.gTop+8)+'A10 10 0 0 1 '+(g.gx-10)+' '+(g.gTop+8)+'Z"/></g>';
+      if(i>=1){
+        W_([[g.gx,g.gBot],[g.gx,g.ay]],a,i,aid,did);
+        if(j>=1) W_([[g.X+150,g.Y+83],[g.X+96,g.Y+83]],R.C[i][j-1],i,'add-'+i+'-'+(j-1),did);
+        if(i===1&&j===n-1){W_([[g.X+52,g.Y+58],[g.X+52,g.Y+70]],0,-1,null,did);texts+='<text class="tl" x="'+(g.X+52)+'" y="'+(g.Y+54)+'" text-anchor="middle">0</text>';}
+        const half=j===0;
+        shapes+='<g class="tap'+(sel===did?' sel':'')+'" data-sel="'+did+'"><rect class="add'+(vis(i)?'':' pend')+'" x="'+g.ax+'" y="'+g.ay+'" width="56" height="26" rx="4"/><text class="tl" x="'+(g.ax+28)+'" y="'+(g.ay+11)+'" text-anchor="middle">'+(half?'½SUM':'SUM')+'</text>'+
+          (vis(i)?'<text class="tv" x="'+(g.ax+28)+'" y="'+(g.ay+22)+'" text-anchor="middle">S'+R.S[i][j]+' Co'+R.C[i][j]+'</text>':'')+'</g>';
+      }
+      const sx=i===0?g.gx:g.ax+28, sy=i===0?g.gBot:g.ay+26, from=i===0?aid:did, sv=R.S[i][j];
+      if(i<n-1&&j>=1) W_([[sx,sy],[sx,g.Y+RH],[g.X+CW+52,g.Y+RH+58],[g.X+CW+52,g.Y+RH+70]],sv,i,from,'add-'+(i+1)+'-'+(j-1));
+      if(i<n-1&&j===0){const ty=i===0?g.Y+60:g.Y+106,lx=laneX(i);W_([[sx,sy],[sx,ty],[lx,ty],[lx,egTop]],sv,i,from,'eac-'+i);}
+      if(i===n-1) W_([[sx,sy],[sx,egTop]],sv,i,from,'eac-'+(n-1+j));
+      if(i>=1&&j===n-1){
+        const cv=R.C[i][n-1];
+        if(i<n-1) W_([[g.X+40,g.Y+83],[g.X+4,g.Y+83],[g.X+4,g.Y+RH+58],[g.X+52,g.Y+RH+58],[g.X+52,g.Y+RH+70]],cv,i,did,'add-'+(i+1)+'-'+(n-1));
+        else W_([[g.X+40,g.Y+83],[44,g.Y+83],[44,egTop]],cv,i,did,'eac-'+(2*n-1));
+      }
+    }
+
+    // EAC y registro A
+    W_([[8,eacY],[W-8,eacY]],eac,-1);
+    texts+='<text class="tl" x="10" y="'+(eacY-5)+'">EAC = '+eac+'</text>';
+    let regs='';
+    for(let k=0;k<2*n;k++){
+      const ox=outX(k),gx=ox+6,v=R.P[k]&eac;
+      W_([[ox+12,eacY],[ox+12,egTop]],eac,-1); D(ox+12,eacY,eac,-1);
+      shapes+='<path class="gate'+(eac&&R.P[k]?' on':'')+(eac?'':' pend')+'" d="M'+(gx-10)+' '+egTop+'H'+(gx+10)+'V'+(egTop+8)+'A10 10 0 0 1 '+(gx-10)+' '+(egTop+8)+'Z"/>';
+      W_([[gx,egBot],[gx,regTop]],v,n);
+      regs+='<rect class="reg'+(eac?' on':'')+'" x="'+(gx-14)+'" y="'+regTop+'" width="28" height="30" rx="4"/><text class="tl" x="'+gx+'" y="'+(regTop+10)+'" text-anchor="middle">A'+k+'</text><text class="tin" x="'+gx+'" y="'+(regTop+25)+'" text-anchor="middle">'+(eac?R.P[k]:'–')+'</text>';
+    }
+
+    const cls=w=>{let s='wire '+(vis(w.row)?(w.v?'w1':'w0'):'wn');if(w.feeds===sel)s+=' hin';else if(w.from===sel)s+=' hout';return s;};
+    const pr=w=>(w.feeds===sel||w.from===sel)?1:(vis(w.row)&&w.v?0.5:0);
+    const ws=wires.slice().sort((a,b)=>pr(a)-pr(b)).map(w=>'<polyline class="'+cls(w)+'" points="'+w.pts.map(p=>p.join(',')).join(' ')+'"/>').join('');
+    const ds=dots.map(d=>'<circle class="'+(vis(d.row)?(d.v?'dot1':'dot0'):'dotn')+'" cx="'+d.x+'" cy="'+d.y+'" r="3"/>').join('');
+    const svg=$('circ');
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    svg.style.minWidth=Math.round(W*0.92)+'px';
+    svg.innerHTML=ws+ds+shapes+texts+inputs+regs;
+  }
+
+  function acc(i){let v=0;for(let k=0;k<=i;k++) if(bit(X,k)) v+=Y<<k;return v;}
+
+  function stepText(){
+    if(step<n){
+      const i=step,xb=bit(X,i);
+      $('msgtag').textContent='Fila '+i+' · x'+i+' = '+xb;
+      $('stepTag').textContent='Recorriendo la fila '+i;
+      if(i===0){
+        $('msgh').textContent=xb?'x0 = 1: las AND copian el multiplicando':'x0 = 0: todas las AND dan 0';
+        $('msgp').innerHTML='<p>La línea horizontal x0 llega a todas las AND de la fila. Cada AND combina x0 con su y. Si x0 es 1, cada AND deja pasar su bit de y; si es 0, todas dan 0. Sale el primer renglón: '+c(bin(xb?Y:0,n))+'.</p>'+
+          '<p>Esta fila no tiene sumadores porque arriba no hay nada que sumar. El bit de la derecha va directo a <b>A0 = '+R.P[0]+'</b>. Los otros bajan en diagonal a los sumadores de la fila 1, un lugar más a la derecha.</p>';
+      } else {
+        $('msgh').textContent=xb?'x'+i+' = 1: se suma el multiplicando':'x'+i+' = 0: no se suma nada';
+        $('msgp').innerHTML='<p>Las AND de esta fila arman el renglón '+c(bin(xb?Y:0,n))+'. Cada AND le pasa su bit al sumador que tiene abajo (entrada <i>a</i>). Por la diagonal llega lo acumulado de la fila de arriba (entrada <i>b</i>), y por la derecha el acarreo (<i>Ci</i>).</p>'+
+          '<p>Los acarreos corren de derecha a izquierda, igual que cuando sumás a mano. Acumulado hasta acá: <b>'+acc(i)+'</b>. El bit de la derecha sale a <b>A'+i+' = '+R.P[i]+'</b>'+(i===n-1?'; el resto de esta última fila y su acarreo final son A'+n+' a A'+(2*n-1)+'.':'.')+'</p>';
+      }
+    } else {
+      let pv=0;for(let k=0;k<2*n;k++) pv+=R.P[k]<<k;
+      $('msgtag').textContent='Salida';
+      $('stepTag').textContent='EAC = 1';
+      $('msgh').textContent='EAC = 1: el registro A guarda el resultado';
+      $('msgp').innerHTML='<p>Abajo de todo, cada cable de salida pasa por una AND con la línea EAC. Mientras EAC es 0, esas AND dan 0 y el registro no recibe nada. Cuando EAC pasa a 1, dejan pasar los bits y A los guarda: '+c(R.P.slice().reverse().join(''))+' = <b>'+pv+'</b>. Comprobación: '+Y+' × '+X+' = '+(X*Y)+(pv===X*Y?' ✓':' ✗')+'.</p>'+
+        '<p>En el circuito real no hay filas primero y después: no hay reloj, todo es combinacional y los cables se acomodan solos. EAC se pone en 1 después de esperar lo que tarda el peor acarreo en atravesar la red (unas 2n + 1 = '+(2*n+1)+' etapas de sumador).</p>';
+    }
+    $('count').textContent=step<n?'Fila '+step+' / '+(n-1):'Salida';
+    $('prev').disabled=step===0;$('next').disabled=step===n;
+  }
+
+  function cellText(){
+    const m=sel.split('-'),kind=m[0],i=+m[1],j=+m[2],w=i+j;
+    let p='';
+    if(kind==='and'){
+      const a=R.A[i][j];
+      $('cellh').textContent='Compuerta AND · fila '+i+', columna '+j;
+      p+='<p>Le entran y'+j+' = '+bit(Y,j)+' (línea vertical) y x'+i+' = '+bit(X,i)+' (línea horizontal). Saca 1 solo si las dos son 1: <b>sale '+a+'</b>.</p>';
+      p+='<p>Ese bit es el producto parcial x'+i+' · y'+j+' y pesa 2<sup>'+w+'</sup> = '+(1<<w)+'. ';
+      if(i===0) p+= j===0?'Va directo a A0.</p>':'Baja en diagonal al sumador de la fila 1, columna '+(j-1)+', como su entrada <i>b</i>.</p>';
+      else p+='Baja al sumador de abajo como su entrada <i>a</i>.</p>';
+    } else {
+      const a=R.A[i][j],b=R.B[i][j],ci=R.CI[i][j],tot=a+b+ci,half=j===0;
+      $('cellh').textContent=(half?'Medio sumador':'Sumador completo')+' · fila '+i+', columna '+j;
+      p+='<p><i>a</i> = <b>'+a+'</b>, viene de la AND de arriba (x'+i+' · y'+j+').</p>';
+      p+='<p><i>b</i> = <b>'+b+'</b>, '+(j<n-1?'baja en diagonal de la fila '+(i-1)+', columna '+(j+1)+'.':(i===1?'es un 0 fijo: la fila 0 no tiene acarreo final.':'es el acarreo final de la fila '+(i-1)+'.'))+'</p>';
+      p+= half?'<p>No hay <i>Ci</i>: a la derecha no hay nadie, por eso alcanza con un medio sumador.</p>':'<p><i>Ci</i> = <b>'+ci+'</b>, el acarreo que le manda el sumador de la derecha.</p>';
+      p+='<p>Cuenta: '+a+' + '+b+(half?'':' + '+ci)+' = '+tot+' = '+c(bin(tot,2))+' en binario → <b>S = '+R.S[i][j]+'</b>, <b>Co = '+R.C[i][j]+'</b>.</p>';
+      p+='<p>S '+(j===0?'sale a A'+i+'.':(i<n-1?'baja en diagonal a la fila '+(i+1)+', columna '+(j-1)+'.':'sale a A'+w+'.'))+' Co '+(j<n-1?'va a la izquierda, al sumador de la columna '+(j+1)+'.':(i<n-1?'baja al sumador de la izquierda de la fila '+(i+1)+'.':'sale a A'+(2*n-1)+'.'))+'</p>';
+    }
+    if(i>step) p='<p style="color:var(--muted)">Esta fila todavía no se recorrió. Avanzá con Siguiente o tocá Ver todo.</p>'+p;
+    $('cellp').innerHTML=p;
+  }
+
+  function inputs(){
+    const mk=(id,val,name)=>{let h='';for(let k=n-1;k>=0;k--) h+='<button class="bitbtn'+(bit(val,k)?' one':'')+'" data-v="'+name+'" data-k="'+k+'" aria-label="'+name+k+'"><small>'+name+k+'</small>'+bit(val,k)+'</button>';$(id).innerHTML=h;};
+    mk('yin',Y,'y');mk('xin',X,'x');
+    $('ydec').textContent='= '+Y;$('xdec').textContent='= '+X;
+  }
+
+  function paper(){
+    const Wd=2*n;let h='';
+    $('paper').style.gridTemplateColumns='repeat('+Wd+',minmax(14px,22px)) auto';
+    const row=(val,width,shift,cls,tag)=>{const cs=[];for(let p=Wd-1;p>=0;p--){const k=p-shift;cs.push('<span class="'+cls+'">'+(k<0||k>=width?'':bit(val,k))+'</span>');}return cs.join('')+'<span class="tag '+cls+'">'+tag+'</span>';};
+    h+=row(Y,n,0,'','Y = '+Y);h+=row(X,n,0,'','× X = '+X);h+='<div class="rule"></div>';
+    for(let i=0;i<n;i++){const cls=i>step?'row-off':(i===step&&step<n?'row-cur':'');h+=row(bit(X,i)?Y:0,n,i,cls,'fila '+i);}
+    h+='<div class="rule"></div>';h+=row(step>=n?X*Y:0,Wd,0,step>=n?'':'row-off','= '+(step>=n?X*Y:'?'));
+    $('paper').innerHTML=h;
+  }
+
+  function render(){R=compute();inputs();draw();stepText();cellText();paper();}
+
+  document.addEventListener('click',e=>{
+    const t=e.target.closest('[data-v],[data-sel]');if(!t) return;
+    if(t.dataset.v){const k=+t.dataset.k;if(t.dataset.v==='x') X^=(1<<k);else Y^=(1<<k);render();return;}
+    sel=t.dataset.sel;render();
+  });
+  $('nsel').onchange=()=>{n=+$('nsel').value;Y=DEF[n][0];X=DEF[n][1];step=0;sel='add-1-1';render();};
+  $('prev').onclick=()=>{if(step>0){step--;render();}};
+  $('next').onclick=()=>{if(step<n){step++;render();}};
+  $('all').onclick=()=>{step=n;render();};
+  document.addEventListener('keydown',e=>{if(e.target.matches('select'))return;if(e.key==='ArrowRight'&&step<n){step++;render();}else if(e.key==='ArrowLeft'&&step>0){step--;render();}});
+  render();
+})();
+</script>
+
+</body></html>

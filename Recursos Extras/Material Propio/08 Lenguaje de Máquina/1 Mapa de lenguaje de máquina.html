@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Mapa de lenguaje de máquina</title></head><body><p style="margin:0;padding:10px 16px;font:14px system-ui,sans-serif"><a style="color:inherit" href="../../../site/secciones/94-material-propio.html">← Volver al aula</a></p>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{
+  --bg:#f6f7f8; --board:#ffffff; --ink:#1d2430; --muted:#5d6775; --line:#c9d0d9;
+  --red:#c2352b; --redsoft:#fbe9e7; --blue:#2453a6; --bluesoft:#e8eefa;
+  --green:#1f7a5a; --greensoft:#e2f3ec;
+  --hand:"Kalam","Comic Neue","Segoe Print",cursive;
+  --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161c; --board:#1a2029; --ink:#e6eaf0; --muted:#9aa4b2; --line:#36404d;
+  --red:#ff7b6e; --redsoft:#3a201e; --blue:#8fb2ff; --bluesoft:#1e2a44;
+  --green:#5fd3a6; --greensoft:#16352b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161c; --board:#1a2029; --ink:#e6eaf0; --muted:#9aa4b2; --line:#36404d;
+  --red:#ff7b6e; --redsoft:#3a201e; --blue:#8fb2ff; --bluesoft:#1e2a44;
+  --green:#5fd3a6; --greensoft:#16352b; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1150px;margin:0 auto;padding-block:20px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-direction:column;gap:2px;margin-bottom:14px}
+.unit{font-family:var(--hand);font-weight:700;color:var(--red);font-size:1rem;letter-spacing:.06em;text-transform:uppercase}
+h1{font-family:var(--hand);font-weight:700;font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:.9rem}
+.thread{background:var(--board);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:16px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.95rem}
+.thread .t{font-family:var(--hand);font-weight:700;color:var(--blue);font-size:1.05rem}
+.thread .q{color:var(--muted);font-size:.85rem}
+.thread .arr{color:var(--muted)}
+.board{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+@media (max-width:760px){.board{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--board);border:1px solid var(--line);border-radius:10px;padding:18px 18px 20px;display:flex;flex-direction:column;gap:18px;min-width:0}
+h2{font-family:var(--hand);font-weight:700;font-size:1.35rem;margin:0;line-height:1.2;color:var(--blue);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h3{font-family:var(--hand);font-weight:700;font-size:1.1rem;margin:0;line-height:1.25;display:flex;align-items:baseline;gap:8px}
+h3 .n{color:var(--red);font-size:1.2rem}
+.note{font-size:.82rem;color:var(--muted);font-weight:400;font-family:var(--body)}
+section{display:flex;flex-direction:column;gap:10px}
+section + section{padding-top:14px;border-top:1px dashed var(--line)}
+ul.tree{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:6px}
+ul.tree ul.tree{margin-top:6px}
+ul.tree>li{position:relative;padding-left:12px}
+ul.tree>li::before{content:"";position:absolute;left:-14px;top:.8em;width:20px;border-top:2px solid var(--line)}
+.lbl{font-weight:700}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.arr{color:var(--muted)}
+.c{display:inline-flex;align-items:center;justify-content:center;min-width:1.5em;padding:0 .35em;border-radius:999px;background:var(--redsoft);color:var(--red);font-weight:700;font-size:.85em;font-variant-numeric:tabular-nums;margin-right:3px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{background:var(--bluesoft);color:var(--blue);border-radius:6px;padding:2px 9px;font-weight:700;font-size:.9rem}
+.star{color:var(--red)}
+.vs{font-family:var(--hand);color:var(--red);font-weight:700}
+.quote{background:var(--greensoft);border-radius:8px;padding:10px 12px;font-size:.9rem}
+.quote .lbl{color:var(--green);font-family:var(--hand);font-size:1rem}
+.pend{color:var(--muted);font-style:italic}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:var(--bluesoft);color:var(--blue);padding:0 4px;border-radius:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--muted);margin-top:14px}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="unit">Arquitectura de Computadoras </span>
+    <h1>Mapa de lenguaje de máquina</h1>
+    <span class="sub">Esquema de pizarra · fuente: ARQUITECTURA - TEORIA</span>
+  </header>
+
+  <div class="board">
+    <div class="panel">
+      <section>
+        <h2>Lenguaje de máquina </h2>
+        <div class="quote"><span class="lbl">Definición de la cátedra</span><br>Sistema de códigos definidos para una arquitectura (interpretable por ella) que permite, a través de una instrucción de máquina debidamente codificada, solicitar a los circuitos lógicos intervinientes el desarrollo de un microprograma: el conjunto de <b>señales de gobierno impulsionales y de nivel</b> necesarias para ejecutar la instrucción en curso.</div>
+      </section>
+
+      <section>
+        <h3><span class="n">1</span> Definición</h3>
+        <ul class="tree">
+          <li><span class="lbl">Sistema de códigos</span> → definidos para una arquitectura
+            <ul class="tree"><li>binario: CO + dirección <code>00001 0110 1100</code></li><li>lenguaje <span class="vs">≠</span> programa <span class="note">(el programa está en la RAM)</span></li></ul>
+          </li>
+          <li><span class="lbl">Instrucción codificada</span> → el CO elige el microprograma</li>
+          <li><span class="lbl">Microprograma</span> → listita de pasos <span class="note">(cada paso = microinstrucción)</span>
+            <div class="tags" style="margin-top:6px"><span>impulsionales</span><span>de nivel</span></div>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h3><span class="n">2</span> Elementos y clasificación</h3>
+        <ul class="tree">
+          <li><span class="c">4</span>elementos informativos
+            <div class="tags" style="margin-top:6px"><span>operación</span><span>operandos</span><span>resultado</span><span>próxima instrucción</span></div>
+          </li>
+          <li><span class="c">4</span>arquitecturas <span class="note">según cuántas direcciones trae</span>
+            <ul class="tree">
+              <li><b>4 dir</b> → CO D1 D2 D3 DPI <span class="note">(sin contador de programa)</span></li>
+              <li><b>3 dir</b> → CO D1 D2 DR <span class="note">(memoria a memoria)</span></li>
+              <li><b>2 dir</b> → CO D1 D2 → resultado a D1 <span class="note">(ALU de 2 entradas)</span></li>
+              <li><b>1 dir</b> → CO D2 → resultado al AC <span class="note">(Abacus, se pisa el AC)</span></li>
+            </ul>
+          </li>
+          <li>Menos direcciones → instrucción corta <span class="vs">vs</span> más instrucciones</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="panel">
+      <section>
+        <h3><span class="n">3</span> Conjunto de instrucciones</h3>
+        <ul class="tree">
+          <li>De una decena a un centenar <span class="note">(RISC · CISC)</span></li>
+          <li><span class="c">5</span>alcanzan
+            <div class="tags" style="margin-top:6px"><span>suma</span><span>complementación</span><span>borrado</span><span>almacenamiento</span><span>desplazamiento</span></div>
+          </li>
+          <li>En hardware <span class="note">(rápido, más costo)</span> <span class="vs">vs</span> por programa <span class="note">(lento)</span></li>
+        </ul>
+      </section>
+
+      <section>
+        <h3><span class="n">4</span> Tipos de instrucciones</h3>
+        <ul class="tree">
+          <li><span class="lbl">Notación</span> → M <span class="vs">≠</span> (M) <span class="note">dirección vs contenido</span> · R registro · → se guarda en</li>
+          <li>Transferencia <span class="note">CAR · ALM · TRA · INT</span></li>
+          <li>Aritméticas <span class="note">SUM · SUS · MUL · DIV · flotante · decimal</span></li>
+          <li>Lógicas y desplazamiento <span class="note">COM · AND · OR · DESD · DESI</span></li>
+          <li>Ruptura de secuencia <span class="note">SAI · SA (si COND = V)</span></li>
+          <li>Otras <span class="note">conversión · cadenas · estructuras · gobierno y estado</span></li>
+        </ul>
+      </section>
+      <div class="legend" style="margin:0">
+        <span><span class="c">n</span> cantidad a recordar</span>
+        <span><span class="star">★</span> lo más preguntado</span>
+        <span><span class="vs">vs</span> pares para comparar</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body></html>

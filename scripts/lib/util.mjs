@@ -11,10 +11,11 @@ const TIPOS = {
   docx: ['.docx', '.doc', '.odt', '.rtf', '.pptx', '.ppt'],
   xlsx: ['.xlsx', '.xls', '.csv', '.ods'],
   imagen: ['.png', '.jpg', '.jpeg', '.gif', '.webp', '.bmp', '.svg', '.avif'],
+  pagina: ['.html', '.htm'],
   video: ['.mp4', '.mkv', '.avi', '.mov', '.webm', '.m4v'],
 };
 
-/** Clasifica un archivo por extensión: pdf | docx | xlsx | imagen | video | otro. */
+/** Clasifica un archivo por extensión: pdf | docx | xlsx | imagen | pagina | video | otro. */
 export function tipoDeArchivo(nombre) {
   const ext = path.extname(nombre).toLowerCase();
   for (const [tipo, exts] of Object.entries(TIPOS)) {

@@ -1,0 +1,382 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Multiplicador Suma-Desplazamiento</title></head><body><p style="margin:0;padding:10px 16px;font:14px system-ui,sans-serif"><a style="color:inherit" href="../../../site/secciones/94-material-propio.html">← Volver al aula</a></p>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>
+/* Layout: banco de registros arriba (como la lámina), organigrama al lado en desktop y debajo en móvil, barra de control fija abajo */
+:root{
+  --bg:#eef2f8; --surface:#ffffff; --ink:#14213d; --muted:#56657f; --line:#c8d2e2;
+  --accent:#1f5fd6; --accent-ink:#ffffff; --accent-soft:#dbe6fb;
+  --go:#1b8a57; --go-soft:#d6f0e3; --warn:#b86e00; --warn-soft:#fbead0;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1322; --surface:#141d31; --ink:#e5ebf6; --muted:#97a6c0; --line:#2a3754;
+  --accent:#6f9fff; --accent-ink:#0c1322; --accent-soft:#1d2d52;
+  --go:#46c48a; --go-soft:#173a2b; --warn:#f0a940; --warn-soft:#3b2b12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1322; --surface:#141d31; --ink:#e5ebf6; --muted:#97a6c0; --line:#2a3754;
+  --accent:#6f9fff; --accent-ink:#0c1322; --accent-soft:#1d2d52;
+  --go:#46c48a; --go-soft:#173a2b; --warn:#f0a940; --warn-soft:#3b2b12; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 0}
+header h1{font-size:1.35rem;margin:0 0 4px;text-wrap:balance;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted);font-size:.92rem;max-width:62ch}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.lbl{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* Carga */
+.load{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px;align-items:end;margin-top:14px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field input,.field select{font-family:var(--mono);font-size:1rem;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.dec{font-family:var(--mono);font-size:.75rem;color:var(--muted);min-height:1.1em}
+.loadbtns{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.err{grid-column:1/-1;color:var(--warn);font-size:.85rem;margin:0}
+.err:empty{display:none}
+
+button{font-family:var(--sans);font-size:.9rem;font-weight:600;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+
+.main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;margin-top:16px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
+
+/* Banco de registros */
+.bank-scroll{overflow-x:auto;padding-bottom:4px}
+.bank{display:grid;gap:6px 4px;max-width:600px;margin-top:8px}
+.strip{grid-row:2;grid-column:1/-1;border-radius:8px;background:var(--go-soft);border:1.5px solid transparent;margin:-4px -4px;transition:border-color .25s}
+.strip.on{border-color:var(--go)}
+.headrow{grid-row:1;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.chip{font-family:var(--mono);font-size:.66rem;font-weight:700;letter-spacing:.06em;padding:2px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.chip.hide{visibility:hidden}
+.cell{grid-row:2;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 0 4px;transition:background .25s,border-color .25s}
+.cell .nm{font-family:var(--mono);font-size:.58rem;color:var(--muted)}
+.cell .bit{font-family:var(--mono);font-size:1.15rem;font-weight:700;line-height:1.2}
+.cell.r{border-style:dashed}
+.cell.chg{background:var(--accent);border-color:var(--accent)}
+.cell.chg .bit,.cell.chg .nm{color:var(--accent-ink)}
+.cell.probe{box-shadow:0 0 0 3px var(--warn);border-color:var(--warn)}
+.adder{grid-row:3;text-align:center;font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.08em;padding:6px 0;border-radius:6px;border:1px solid var(--line);color:var(--muted);background:var(--bg);transition:all .25s}
+.adder.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.bcell{grid-row:4}
+.side{grid-row:3/5;align-self:center;font-family:var(--mono);font-size:.64rem;color:var(--muted);line-height:1.35;padding-left:6px}
+
+.readout{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-family:var(--mono);font-size:.8rem;font-variant-numeric:tabular-nums}
+.readout b{font-weight:600}
+.readout span{color:var(--muted)}
+.tested{display:flex;align-items:center;gap:4px;margin-top:8px;flex-wrap:wrap}
+.tested i{font-style:normal;font-family:var(--mono);font-weight:700;font-size:.8rem;width:22px;height:22px;display:grid;place-items:center;border-radius:5px;background:var(--warn-soft);color:var(--warn)}
+
+/* Explicación */
+.msg h2{margin:2px 0 6px;font-size:1.02rem;text-wrap:balance}
+.msg p{margin:0;max-width:65ch}
+.msg code{font-family:var(--mono);font-size:.88em;background:var(--accent-soft);color:var(--accent);padding:0 4px;border-radius:4px}
+
+/* Organigrama */
+.flow svg{width:100%;height:auto;display:block;max-width:330px;margin:0 auto}
+.flow .n rect,.flow .n polygon{fill:var(--surface);stroke:var(--line);stroke-width:1.4;transition:fill .25s,stroke .25s}
+.flow .n text{fill:var(--ink);font-family:var(--mono);font-size:11px;text-anchor:middle;transition:fill .25s}
+.flow .n.on rect,.flow .n.on polygon{fill:var(--accent);stroke:var(--accent)}
+.flow .n.on text{fill:var(--accent-ink);font-weight:700}
+.flow .n.dec.on polygon{fill:var(--warn);stroke:var(--warn)}
+.flow .e{fill:none;stroke:var(--muted);stroke-width:1.3}
+.flow .t{fill:var(--muted);font-family:var(--mono);font-size:10px}
+.flow marker path{fill:var(--muted)}
+
+/* Traza */
+.trace-scroll{max-height:300px;overflow:auto;margin-top:8px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:.76rem;font-variant-numeric:tabular-nums}
+th,td{padding:5px 8px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--surface);color:var(--muted);font-weight:600;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--accent-soft)}
+tbody tr.cur td{background:var(--accent);color:var(--accent-ink)}
+
+/* Controles */
+.controls{position:sticky;bottom:0;z-index:5;margin-top:18px;background:var(--surface);border-top:1px solid var(--line);padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.controls .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.controls .count{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}
+@media (max-width:480px){.controls button{padding:9px 11px}.load{grid-template-columns:1fr 1fr}.load .nbits{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Multiplicador secuencial por suma y desplazamiento</h1>
+    <p>Cargá dos números en binario y avanzá paso a paso. Se resalta en el organigrama el paso actual y, en los registros, los bits que cambiaron.</p>
+  </header>
+
+  <section class="panel load" aria-label="Datos de la multiplicación">
+    <div class="field nbits">
+      <label class="lbl" for="n">Bits (n)</label>
+      <select id="n"><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option></select>
+    </div>
+    <div class="field">
+      <label class="lbl" for="m">Multiplicando (B)</label>
+      <input id="m" inputmode="numeric" autocomplete="off" value="11001">
+      <span class="dec" id="mdec"></span>
+    </div>
+    <div class="field">
+      <label class="lbl" for="q">Multiplicador (MC)</label>
+      <input id="q" inputmode="numeric" autocomplete="off" value="10101">
+      <span class="dec" id="qdec"></span>
+    </div>
+    <p class="err" id="err"></p>
+    <div class="loadbtns">
+      <button class="primary" id="load">Cargar</button>
+      <button id="ex">Ejemplo del apunte</button>
+      <button id="rnd">Aleatorio</button>
+    </div>
+  </section>
+
+  <div class="main">
+    <div class="col">
+      <section class="panel" aria-label="Registros">
+        <div class="lbl">Registros</div>
+        <div class="bank-scroll"><div class="bank" id="bank"></div></div>
+        <div class="readout" id="readout"></div>
+        <div class="tested" id="tested"></div>
+      </section>
+
+      <section class="panel msg" aria-live="polite">
+        <div class="lbl" id="msgtag"></div>
+        <h2 id="msgh"></h2>
+        <p id="msgp"></p>
+      </section>
+
+      <section class="panel" aria-label="Traza completa">
+        <div class="lbl">Traza completa · tocá una fila para saltar</div>
+        <div class="trace-scroll" id="tracebox">
+          <table><thead><tr><th>#</th><th>Paso</th><th>R</th><th>AC</th><th>MC</th></tr></thead><tbody id="trace"></tbody></table>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel flow" aria-label="Organigrama">
+      <div class="lbl">Organigrama</div>
+      <svg viewBox="0 0 312 492" role="img" aria-label="Organigrama del multiplicador">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
+        <!-- aristas -->
+        <path class="e" d="M125 38V58" marker-end="url(#ar)"/>
+        <path class="e" d="M125 90V108" marker-end="url(#ar)"/>
+        <path class="e" d="M125 140V158" marker-end="url(#ar)"/>
+        <path class="e" d="M125 190V202" marker-end="url(#ar)"/>
+        <path class="e" d="M195 232H255V270" marker-end="url(#ar)"/>
+        <text class="t" x="206" y="225">no</text>
+        <path class="e" d="M125 262V330" marker-end="url(#ar)"/>
+        <text class="t" x="131" y="282">sí</text>
+        <path class="e" d="M255 302V316H125"/>
+        <path class="e" d="M125 362V383" marker-end="url(#ar)"/>
+        <path class="e" d="M205 415H255V455" marker-end="url(#ar)"/>
+        <text class="t" x="214" y="408">sí</text>
+        <path class="e" d="M45 415H16V196H123" marker-end="url(#ar)"/>
+        <text class="t" x="20" y="432">no</text>
+        <!-- nodos -->
+        <g class="n" id="f-inicio"><rect x="75" y="10" width="100" height="28" rx="14"/><text x="125" y="28">INICIO</text></g>
+        <g class="n" id="f-mac"><rect x="45" y="58" width="160" height="32" rx="4"/><text x="125" y="78">Multiplicador → AC</text></g>
+        <g class="n" id="f-desmc"><rect x="45" y="108" width="160" height="32" rx="4"/><text x="125" y="128">DESD (AC) → MC</text></g>
+        <g class="n" id="f-mb"><rect x="45" y="158" width="160" height="32" rx="4"/><text x="125" y="178">Multiplicando → B</text></g>
+        <g class="n dec" id="f-test"><polygon points="125,202 195,232 125,262 55,232"/><text x="125" y="236">¿MC0 = 0?</text></g>
+        <g class="n" id="f-suma"><rect x="203" y="270" width="104" height="32" rx="4"/><text x="255" y="290">(B)+(AC)→AC</text></g>
+        <g class="n" id="f-desp"><rect x="45" y="330" width="160" height="32" rx="4"/><text x="125" y="350">DESD (AC)+(MC)</text></g>
+        <g class="n dec" id="f-ultimo"><polygon points="125,383 205,415 125,447 45,415"/><text x="125" y="412">¿Último bit</text><text x="125" y="425">multiplicador?</text></g>
+        <g class="n" id="f-fin"><rect x="215" y="455" width="80" height="28" rx="14"/><text x="255" y="473">FIN</text></g>
+      </svg>
+    </section>
+  </div>
+</div>
+
+<nav class="controls" aria-label="Controles">
+  <div class="in">
+    <button id="prev" aria-label="Paso anterior">◀ Anterior</button>
+    <button class="primary" id="next" aria-label="Paso siguiente">Siguiente ▶</button>
+    <button id="play">Auto</button>
+    <button id="reset">Reiniciar</button>
+    <span class="count" id="count"></span>
+  </div>
+</nav>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const bin = (x,n) => x.toString(2).padStart(n,'0');
+  const c = s => '<code>'+s+'</code>';
+
+  let N=5, steps=[], cur=0, timer=null;
+
+  function build(n, M, Q){
+    const mask=(1<<n)-1, P=M*Q, out=[];
+    let R=0,A=0,B=0,MC=0,tested=[];
+    const push=(node,tag,h,p,extra)=>out.push(Object.assign({node,tag,h,p,R,A,B,MC,tested:tested.slice()},extra||{}));
+
+    push('inicio','Inicio','Todo arranca en cero',
+      'Multiplicando '+c(bin(M,n))+' = '+M+', multiplicador '+c(bin(Q,n))+' = '+Q+'. Lo que tiene que dar: '+M+' × '+Q+' = '+P+'. Tocá «Siguiente».',
+      {short:'Inicio'});
+
+    A=Q;
+    push('mac','Inicialización 1/3','Multiplicador → AC',
+      'Se copia el multiplicador '+c(bin(Q,n))+' en el acumulador AC. Es un paso de paso: en esta máquina MC no se carga directo, se llena desplazando lo que hay en AC.',
+      {short:'Mult. → AC'});
+
+    MC=A; A=0;
+    push('desmc','Inicialización 2/3','DESD (AC) → MC',
+      'Se corre el conjunto AC|MC '+n+' lugares a la derecha. Los '+n+' bits de AC pasan enteros a MC, y por la izquierda entran ceros: AC queda en '+c(bin(0,n))+'. Ahora MC tiene el multiplicador y AC está limpio para ir acumulando.',
+      {short:'DESD AC→MC'});
+
+    B=M;
+    push('mb','Inicialización 3/3','Multiplicando → B',
+      'B guarda el multiplicando '+c(bin(M,n))+' y no cambia más. Es lo que se le suma a AC cada vez que el bit del multiplicador es 1.',
+      {short:'Mcando → B'});
+
+    for(let i=1;i<=n;i++){
+      const bit=MC&1;
+      tested.push(bit);
+      push('test','Iteración '+i+' de '+n,'¿MC0 = 0?  →  MC0 = '+bit,
+        bit ? 'MC0 vale 1, la respuesta es NO. Este bit del multiplicador es 1, así que el producto parcial es el multiplicando entero: hay que sumarlo a AC.'
+            : 'MC0 vale 0, la respuesta es SÍ. Este bit del multiplicador es 0, así que el producto parcial es '+c(bin(0,n))+': no se suma nada y se va directo a desplazar.',
+        {probe:true,short:'¿MC0=0? ('+bit+')'});
+
+      if(bit){
+        const Aold=A, s=A+B; R=(s>>n)&1; A=s&mask;
+        push('suma','Iteración '+i+' de '+n,'(B) + (AC) → AC',
+          'AC '+c(bin(Aold,n))+' ('+Aold+') + B '+c(bin(B,n))+' ('+B+') = '+c(bin(s,n+1))+' ('+s+'). '+
+          (R ? 'No entra en '+n+' bits: el acarreo 1 va al registro R y AC queda en '+c(bin(A,n))+'.' : 'Entra en '+n+' bits, así que no hay acarreo: R = 0.'),
+          {adder:true,short:'B + AC → AC'});
+      }
+
+      const r=R, a0=A&1, gone=MC&1;
+      MC=(MC>>1)|(a0<<(n-1)); A=(A>>1)|(r<<(n-1)); R=0;
+      push('desp','Iteración '+i+' de '+n,'DESD (AC)+(MC)',
+        'Todo R|AC|MC se corre un lugar a la derecha. R ('+r+') entra en A'+(n-1)+', A0 ('+a0+') pasa a MC'+(n-1)+', y MC0 ('+gone+') se descarta porque ya se usó. '+
+        'Así el próximo bit del multiplicador queda en MC0, y lo acumulado se corre un lugar: es lo mismo que en la cuenta a mano correr cada producto parcial un lugar.',
+        {shift:true,short:'DESD R|AC|MC'});
+
+      push('ultimo','Iteración '+i+' de '+n,'¿Último bit del multiplicador?',
+        i<n ? 'Van '+i+' de '+n+' bits usados. NO es el último: se vuelve a mirar MC0.'
+            : 'Van '+n+' de '+n+' bits usados. SÍ, era el último: termina la multiplicación.',
+        {short:'¿Último? '+(i<n?'no':'sí')});
+    }
+
+    const prod=(A<<n)|MC;
+    push('fin','Resultado','FIN: AC|MC = '+prod,
+      'El producto queda repartido entre AC y MC: '+c(bin(A,n)+' '+bin(MC,n))+' = '+prod+'. Comprobación: '+M+' × '+Q+' = '+P+(prod===P?' ✓':' ✗')+
+      '. Ocupa 2n = '+(2*n)+' bits; por eso hace falta MC además de AC. En el camino MC pasó de tener el multiplicador a tener la mitad baja del producto.',
+      {done:true,short:'FIN'});
+    return out;
+  }
+
+  function cells(){
+    const bank=$('bank'), n=N;
+    bank.style.gridTemplateColumns='repeat('+(n+1)+',minmax(26px,1fr)) 8px repeat('+n+',minmax(26px,1fr)) auto';
+    let h='<div class="headrow" style="grid-column:1/'+(n+2)+'"><span class="lbl">R · AC (acumulador)</span><span class="chip hide" id="chipS">→ DESPLAZA</span></div>';
+    h+='<div class="headrow" style="grid-column:'+(n+3)+'/'+(2*n+3)+'"><span class="lbl">MC</span></div>';
+    h+='<div class="strip" id="strip"></div>';
+    h+='<div class="cell r" style="grid-column:1" id="cR"><span class="nm">R</span><span class="bit">0</span></div>';
+    for(let k=n-1;k>=0;k--) h+='<div class="cell" style="grid-column:'+(n+1-k)+'" id="cA'+k+'"><span class="nm">A'+k+'</span><span class="bit">0</span></div>';
+    for(let k=n-1;k>=0;k--) h+='<div class="cell" style="grid-column:'+(n+3+(n-1-k))+'" id="cM'+k+'"><span class="nm">MC'+k+'</span><span class="bit">0</span></div>';
+    h+='<div class="adder" id="adder" style="grid-column:1/'+(n+2)+'">SUMADOR PARALELO</div>';
+    for(let k=n-1;k>=0;k--) h+='<div class="cell bcell" style="grid-column:'+(n+1-k)+'" id="cB'+k+'"><span class="nm">B'+k+'</span><span class="bit">0</span></div>';
+    h+='<div class="side" style="grid-column:'+(n+3)+'/-1">B = multiplicando<br>(no cambia)</div>';
+    bank.innerHTML=h;
+  }
+
+  function setCell(id,val,chg,probe){
+    const el=$(id); if(!el) return;
+    el.querySelector('.bit').textContent=val;
+    el.classList.toggle('chg',!!chg);
+    el.classList.toggle('probe',!!probe);
+  }
+
+  function render(){
+    const s=steps[cur], p=cur>0?steps[cur-1]:null, n=N;
+    const ch=(reg,k)=>p && (((s[reg]>>k)&1)!==((p[reg]>>k)&1));
+    setCell('cR',s.R,p&&s.R!==p.R);
+    for(let k=0;k<n;k++){
+      setCell('cA'+k,(s.A>>k)&1,ch('A',k));
+      setCell('cM'+k,(s.MC>>k)&1,ch('MC',k),s.probe&&k===0);
+      setCell('cB'+k,(s.B>>k)&1,ch('B',k));
+    }
+    $('adder').classList.toggle('on',!!s.adder);
+    $('strip').classList.toggle('on',!!s.done);
+    $('chipS').classList.toggle('hide',!s.shift);
+
+    const AM=(s.A*Math.pow(2,n))+s.MC;
+    $('readout').innerHTML='<div><span>B</span> <b>'+bin(s.B,n)+'</b> <span>('+s.B+')</span></div>'+
+      '<div><span>AC</span> <b>'+bin(s.A,n)+'</b> <span>('+s.A+')</span></div>'+
+      '<div><span>MC</span> <b>'+bin(s.MC,n)+'</b> <span>('+s.MC+')</span></div>'+
+      (s.done?'<div><span>Producto AC|MC</span> <b>'+AM+'</b></div>':'');
+    $('tested').innerHTML='<span class="lbl">Bits testeados</span>'+(s.tested.length?s.tested.map(b=>'<i>'+b+'</i>').join(''):'<span class="lbl">—</span>');
+
+    $('msgtag').textContent=s.tag;
+    $('msgh').textContent=s.h;
+    $('msgp').innerHTML=s.p;
+
+    document.querySelectorAll('.flow .n').forEach(g=>g.classList.remove('on'));
+    $('f-'+s.node).classList.add('on');
+
+    $('count').textContent='Paso '+cur+' / '+(steps.length-1);
+    $('prev').disabled=cur===0;
+    $('next').disabled=cur===steps.length-1;
+
+    const rows=$('trace').children;
+    for(let i=0;i<rows.length;i++) rows[i].classList.toggle('cur',i===cur);
+    const row=rows[cur], box=$('tracebox');
+    if(row){const t=row.offsetTop-box.clientHeight/2+row.offsetHeight/2; box.scrollTop=Math.max(0,t);}
+  }
+
+  function fillTrace(){
+    const n=N;
+    $('trace').innerHTML=steps.map((s,i)=>'<tr data-i="'+i+'"><td>'+i+'</td><td>'+s.short+'</td><td>'+s.R+'</td><td>'+bin(s.A,n)+'</td><td>'+bin(s.MC,n)+'</td></tr>').join('');
+  }
+
+  function stop(){ if(timer){clearInterval(timer);timer=null;$('play').textContent='Auto';} }
+  function go(i){ cur=Math.max(0,Math.min(steps.length-1,i)); render(); }
+
+  function updDec(){
+    const v=x=>/^[01]+$/.test(x)?'= '+parseInt(x,2)+' en decimal':'';
+    $('mdec').textContent=v($('m').value.trim());
+    $('qdec').textContent=v($('q').value.trim());
+  }
+
+  function load(){
+    stop();
+    const n=+$('n').value, m=$('m').value.trim(), q=$('q').value.trim();
+    if(!/^[01]+$/.test(m)||!/^[01]+$/.test(q)){ $('err').textContent='Usá solo ceros y unos en los dos números.'; return; }
+    if(m.length>n||q.length>n){ $('err').textContent='Con n = '+n+' cada número puede tener hasta '+n+' bits. Subí n o acortá el número.'; return; }
+    $('err').textContent='';
+    $('m').value=m.padStart(n,'0'); $('q').value=q.padStart(n,'0'); updDec();
+    N=n; steps=build(n,parseInt(m,2),parseInt(q,2)); cur=0;
+    cells(); fillTrace(); render();
+  }
+
+  $('load').onclick=load;
+  $('ex').onclick=()=>{ $('n').value='5'; $('m').value='11001'; $('q').value='10101'; load(); };
+  $('rnd').onclick=()=>{ const n=+$('n').value, r=()=>bin(1+Math.floor(Math.random()*((1<<n)-1)),n); $('m').value=r(); $('q').value=r(); load(); };
+  $('m').oninput=updDec; $('q').oninput=updDec;
+  $('prev').onclick=()=>{stop();go(cur-1);};
+  $('next').onclick=()=>{stop();go(cur+1);};
+  $('reset').onclick=()=>{stop();go(0);};
+  $('play').onclick=()=>{
+    if(timer){stop();return;}
+    if(cur===steps.length-1) go(0);
+    $('play').textContent='Pausa';
+    timer=setInterval(()=>{ if(cur>=steps.length-1){stop();return;} go(cur+1); },1300);
+  };
+  $('trace').onclick=e=>{ const tr=e.target.closest('tr'); if(tr){stop();go(+tr.dataset.i);} };
+  document.addEventListener('keydown',e=>{
+    if(e.target.matches('input,select')) return;
+    if(e.key==='ArrowRight'){stop();go(cur+1);} else if(e.key==='ArrowLeft'){stop();go(cur-1);}
+  });
+
+  updDec(); load();
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,648 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Instrucciones del 8086</title></head><body><p style="margin:0;padding:10px 16px;font:14px system-ui,sans-serif"><a style="color:inherit" href="../../../site/secciones/94-material-propio.html">← Volver al aula</a></p>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{
+  --bg:#f4f1ea; --card:#fffdf8; --ink:#1f2328; --muted:#646a72; --line:#ddd6c8;
+  --accent:#d9480f; --accent-soft:#fde4d6; --teal:#0f766e; --teal-soft:#d5f0ec;
+  --blk:#f7f3ea; --good:#2f7d32; --good-soft:#e3f2e1; --bad:#c62828; --bad-soft:#fbe5e5;
+  --code-bg:#1d2127; --code-ink:#e6e1d6; --code-hl:#3a2a1e; --star:#c98a00;
+  --head:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14161a; --card:#1c1f24; --ink:#ece8df; --muted:#9aa0a8; --line:#30353d;
+  --accent:#ff8a4c; --accent-soft:#3a2418; --teal:#4fd1c0; --teal-soft:#16302d;
+  --blk:#22262c; --good:#6fcf75; --good-soft:#1d3320; --bad:#ff7b7b; --bad-soft:#3a1f1f;
+  --code-bg:#0e1013; --code-ink:#e6e1d6; --code-hl:#3a2a1e; --star:#f2c14e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14161a; --card:#1c1f24; --ink:#ece8df; --muted:#9aa0a8; --line:#30353d;
+  --accent:#ff8a4c; --accent-soft:#3a2418; --teal:#4fd1c0; --teal-soft:#16302d;
+  --blk:#22262c; --good:#6fcf75; --good-soft:#1d3320; --bad:#ff7b7b; --bad-soft:#3a1f1f;
+  --code-bg:#0e1013; --code-ink:#e6e1d6; --code-hl:#3a2a1e; --star:#f2c14e; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1240px;margin:0 auto;padding-block:18px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px;margin-bottom:12px}
+.kicker{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--head);font-weight:700;font-size:clamp(1.5rem,4.5vw,2.1rem);margin:2px 0 0;line-height:1.1;text-wrap:balance}
+.prog{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.prog b{color:var(--good)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;margin-bottom:6px;scrollbar-width:thin}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+  padding:5px 12px;font-family:var(--mono);font-size:.8rem;cursor:pointer;white-space:nowrap}
+.chip.cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .ok{color:var(--good);margin-left:4px}
+.chip.cur .ok{color:var(--bg)}
+.chip .st{color:var(--star)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"head sim" "exam sim" "err sim" "quiz sim";gap:14px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "exam" "sim" "err" "quiz"}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.head{grid-area:head;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.exam{grid-area:exam}.err{grid-area:err}.quiz{grid-area:quiz}
+.sim{grid-area:sim;position:sticky;top:max(10px,env(safe-area-inset-top,0px))}
+@media (max-width:900px){.sim{position:static}}
+.iname{font-family:var(--mono);font-weight:700;font-size:1.7rem;line-height:1}
+.itag{display:inline-block;margin-top:6px;font-size:.78rem;font-weight:600;color:var(--teal);background:var(--teal-soft);border-radius:6px;padding:2px 8px}
+.isub{color:var(--muted);font-size:.9rem;margin-left:6px}
+.hot{display:inline-block;margin-top:6px;margin-left:6px;font-size:.78rem;font-weight:700;color:var(--star)}
+h2{font-family:var(--head);font-size:1.05rem;margin:0 0 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.btn{border:1px solid var(--line);background:var(--blk);color:var(--ink);border-radius:8px;padding:6px 12px;font:600 .85rem var(--body);cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.know[aria-pressed="true"]{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.btn:disabled{opacity:.4;cursor:default}
+.ans{position:relative}
+.ans p{margin:0 0 8px}.ans ul,.ans ol{margin:0 0 8px;padding-left:20px}.ans li{margin:2px 0}
+.ans.covered>*{filter:blur(7px);user-select:none;pointer-events:none}
+.ans.covered::after{content:"Intentá decirla de memoria · tocá para ver";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  text-align:center;font-weight:700;color:var(--accent);cursor:pointer;padding:12px}
+code{font-family:var(--mono);font-size:.86em;background:var(--blk);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+table.jt{border-collapse:collapse;width:100%;font-size:.85rem;margin:4px 0 8px}
+.tw{overflow-x:auto}
+table.jt th,table.jt td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+table.jt th{font-family:var(--mono);font-size:.75rem;color:var(--muted);text-transform:uppercase}
+table.jt td:first-child{font-family:var(--mono);font-weight:700;white-space:nowrap}
+.err ul{margin:0;padding-left:18px}.err li{margin:4px 0}
+.x{color:var(--bad);font-weight:700}.v{color:var(--good);font-weight:700}
+
+/* simulador */
+.simtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.stepn{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.code{background:var(--code-bg);color:var(--code-ink);border-radius:8px;padding:8px 0;font-family:var(--mono);font-size:.82rem;margin:0 0 10px;overflow-x:auto}
+.code div{padding:1px 12px;white-space:pre;border-left:3px solid transparent}
+.code div.cur{background:var(--code-hl);border-left-color:var(--accent);color:#fff}
+.dia{width:100%;height:auto;display:block}
+.dia text{font-family:var(--body);fill:var(--ink);font-size:11px}
+.dia .lab{font-weight:700;font-size:11.5px}
+.dia .mono{font-family:var(--mono);font-size:10.5px}
+.dia .b{fill:var(--blk);stroke:var(--line);stroke-width:1.4;transition:fill .25s,stroke .25s}
+.dia .on>.b,.dia .b.on{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.2}
+.dia .ar{fill:none;stroke:var(--line);stroke-width:1.8;marker-end:url(#mk)}
+.dia .ar.bi{marker-start:url(#mks)}
+.dia .ar.dash{stroke-dasharray:4 3}
+.dia .ar.on{stroke:var(--accent);stroke-width:2.8;marker-end:url(#mkOn);stroke-dasharray:7 5;animation:flow .7s linear infinite}
+.dia .ar.bi.on{marker-start:url(#mkOnS)}
+@keyframes flow{to{stroke-dashoffset:-12}}
+@media (prefers-reduced-motion:reduce){.dia .ar.on{animation:none;stroke-dasharray:none}}
+.dia .qc{fill:var(--card);stroke:var(--line)}
+.dia .qc.full{fill:var(--teal);stroke:var(--teal)}
+.dia .rc{fill:var(--card);stroke:var(--line)}
+.dia .rc.on{fill:var(--accent);stroke:var(--accent)}
+.dia .rc.on + text{fill:#fff}
+.legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;font-family:var(--mono);font-size:.7rem;color:var(--muted);margin:2px 2px 8px}
+.panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:10px}
+.panels.one{grid-template-columns:minmax(0,1fr)}
+.pn{border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-width:0}
+.pn h3{margin:0 0 4px;font-family:var(--mono);font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tiles{display:flex;flex-wrap:wrap;gap:5px}
+.tile{border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-family:var(--mono);font-size:.78rem;background:var(--blk)}
+.tile b{color:var(--muted);font-weight:700;margin-right:5px}
+.tile.ch{border-color:var(--accent);background:var(--accent-soft);animation:pop .5s ease}
+.tile.hl{border-color:var(--teal);background:var(--teal-soft)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+.say{background:var(--blk);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;min-height:5.2em;margin-bottom:10px}
+.ctrls{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--line);border:0;padding:0;cursor:pointer}
+.dot.cur{background:var(--accent)}
+.hint{font-size:.75rem;color:var(--muted);text-align:center;margin-top:8px}
+kbd{font-family:var(--mono);font-size:.75rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--card)}
+
+/* quiz */
+.q{margin-bottom:14px}.q:last-child{margin-bottom:0}
+.qq{font-weight:600;margin-bottom:6px}
+.opts{display:grid;gap:6px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--blk);color:var(--ink);border-radius:8px;padding:7px 10px;font:.9rem var(--body);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.good{background:var(--good-soft);border-color:var(--good);color:var(--good);font-weight:700}
+.opt.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.why{font-size:.85rem;margin-top:6px;color:var(--muted)}
+.score{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="kicker">Arquitectura · 3er parcial · 8086</div>
+      <h1>Instrucciones del 8086</h1>
+    </div>
+    <div class="prog" id="prog"></div>
+  </header>
+
+  <nav class="chips" id="chips" aria-label="Instrucciones"></nav>
+
+  <main class="grid">
+    <section class="card head">
+      <div>
+        <div class="iname" id="iname"></div>
+        <span class="itag" id="itag"></span><span class="isub" id="isub"></span><span class="hot" id="ihot"></span>
+      </div>
+      <button class="btn know" id="know" aria-pressed="false">Ya la sé</button>
+    </section>
+
+    <section class="card exam">
+      <h2>Respuesta de examen <button class="btn" id="cover" aria-pressed="false">Tapar</button></h2>
+      <div class="ans" id="ans"></div>
+    </section>
+
+    <section class="card sim" id="sim">
+      <div class="simtop">
+        <h2 style="margin:0">Cómo se mueve por la arquitectura</h2>
+        <span class="stepn" id="stepn"></span>
+      </div>
+      <div class="code" id="code"></div>
+      <svg class="dia" id="dia" viewBox="0 0 680 282" role="img" aria-label="Diagrama simplificado del 8086 con la parte activa resaltada">
+        <defs>
+          <marker id="mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10z" fill="var(--line)"/></marker>
+          <marker id="mks" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10z" fill="var(--line)"/></marker>
+          <marker id="mkOn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10z" fill="var(--accent)"/></marker>
+          <marker id="mkOnS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10z" fill="var(--accent)"/></marker>
+        </defs>
+        <text x="16" y="12" class="mono" style="fill:var(--muted)">EU · unidad de ejecución</text>
+        <text x="262" y="12" class="mono" style="fill:var(--muted)">BIU · unidad de interfaz con el bus</text>
+
+        <!-- flechas (debajo de los bloques) -->
+        <path class="ar bi" data-id="a_regs" d="M212 64 H228"/>
+        <path class="ar" data-id="a_temp" d="M228 141 H214"/>
+        <path class="ar" data-id="a_alu_in" d="M114 156 V168"/>
+        <path class="ar" data-id="a_alu_out" d="M168 188 H228"/>
+        <path class="ar" data-id="a_flags" d="M76 208 L64 226"/>
+        <path class="ar dash" data-id="a_ctrl" d="M150 226 L140 210"/>
+        <path class="ar" data-id="a_cola_ctrl" d="M262 248 H214"/>
+        <path class="ar bi" data-id="a_rci" d="M246 40 H260"/>
+        <path class="ar" data-id="a_rci_sum" d="M378 34 H444 V70"/>
+        <path class="ar" data-id="a_seg_sum" d="M378 92 H394"/>
+        <path class="ar bi" data-id="a_rci_log" d="M396 158 H386 V52 H380"/>
+        <path class="ar" data-id="a_sum_log" d="M444 112 V126"/>
+        <path class="ar bi" data-id="a_log_ext" d="M520 150 H534"/>
+        <path class="ar bi" data-id="a_ext_mem" d="M554 140 H568"/>
+        <path class="ar" data-id="a_log_cola" d="M470 172 V206"/>
+
+        <!-- EU -->
+        <g data-id="regs"><rect class="b" x="16" y="18" width="196" height="94" rx="6"/>
+          <text x="24" y="33" class="lab">Registros</text>
+          <g id="regcells"></g>
+        </g>
+        <g data-id="temp"><rect class="b" x="16" y="126" width="196" height="30" rx="6"/><text x="114" y="145" text-anchor="middle" class="lab">Registros temporales</text></g>
+        <g data-id="alu"><path class="b" d="M52 168 H176 L156 208 H72 Z"/><text x="114" y="193" text-anchor="middle" class="lab">ALU</text></g>
+        <g data-id="flags"><rect class="b" x="16" y="226" width="96" height="44" rx="6"/><text x="64" y="252" text-anchor="middle" class="lab">Indicadores</text></g>
+        <g data-id="ctrl"><rect class="b" x="118" y="226" width="96" height="44" rx="6"/><text x="166" y="244" text-anchor="middle" class="lab">Sistema</text><text x="166" y="258" text-anchor="middle" class="lab">de control</text></g>
+        <g data-id="busint"><rect class="b" x="228" y="18" width="18" height="196" rx="4"/><text transform="translate(241 116) rotate(-90)" text-anchor="middle" class="mono">bus interno</text></g>
+
+        <!-- BIU -->
+        <g data-id="rci"><rect class="b" x="262" y="18" width="116" height="44" rx="6"/><text x="320" y="36" text-anchor="middle" class="lab">Reg. comunicación</text><text x="320" y="50" text-anchor="middle" class="lab">interna</text></g>
+        <g data-id="segs"><rect class="b" x="262" y="70" width="116" height="88" rx="6"/>
+          <text x="270" y="85" class="lab">Segmentos + IP</text>
+          <g id="segcells"></g>
+        </g>
+        <g data-id="sum"><rect class="b" x="396" y="70" width="96" height="42" rx="6"/><text x="444" y="95" text-anchor="middle" class="lab">Sumador Σ</text></g>
+        <g data-id="log"><rect class="b" x="396" y="128" width="124" height="44" rx="6"/><text x="458" y="146" text-anchor="middle" class="lab">Lógica de control</text><text x="458" y="160" text-anchor="middle" class="lab">del bus</text></g>
+        <g data-id="cola"><rect class="b" x="262" y="208" width="258" height="62" rx="6"/>
+          <text x="272" y="224" class="lab">Cola de instrucciones (6 bytes)</text>
+          <g id="qcells"></g>
+        </g>
+        <g data-id="busext"><rect class="b" x="536" y="18" width="18" height="252" rx="4"/><text transform="translate(549 144) rotate(-90)" text-anchor="middle" class="mono">bus externo</text></g>
+        <g data-id="mem"><rect class="b" x="570" y="18" width="96" height="252" rx="6"/><text x="618" y="140" text-anchor="middle" class="lab">Memoria</text><text x="618" y="156" text-anchor="middle" class="mono" style="fill:var(--muted)">1 MB</text></g>
+      </svg>
+      <div class="legend"><span>━ resaltado = lo que se usa en este paso</span><span>▮ cola llena / ▯ vacía</span></div>
+      <div class="panels" id="panels">
+        <div class="pn"><h3>Registros e indicadores</h3><div class="tiles" id="regs"></div></div>
+        <div class="pn" id="mempn"><h3>Memoria</h3><div class="tiles" id="mem"></div></div>
+      </div>
+      <div class="say" id="say" aria-live="polite"></div>
+      <div class="ctrls">
+        <button class="btn" id="prev">← Atrás</button>
+        <div class="dots" id="dots"></div>
+        <button class="btn pri" id="next">Siguiente →</button>
+      </div>
+      <div class="hint">Flechas <kbd>←</kbd> <kbd>→</kbd> del teclado o deslizá. Al final, <kbd>→</kbd> pasa a la instrucción siguiente.</div>
+    </section>
+
+    <section class="card err">
+      <h2>Errores típicos</h2>
+      <div id="err"></div>
+    </section>
+
+    <section class="card quiz">
+      <h2>Probate <span class="score" id="score"></span></h2>
+      <div id="quiz"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+const FETCH_ON = ["segs","r-CS","r-IP","a_seg_sum","sum","a_sum_log","log","a_log_ext","busext","a_ext_mem","mem","a_log_cola","cola","a_cola_ctrl","ctrl"];
+const F = (ln, extra) => Object.assign({ln, on:FETCH_ON,
+  t:"<b>Paso previo: traer la instrucción.</b> Antes de ejecutar la línea marcada, el 8086 tiene que buscarla en memoria (es igual para todas): el sumador arma CS × 10h + IP, la dirección sale por la lógica de control y el bus externo, los bytes de la instrucción vuelven a la <b>cola</b> (prefetch) y el <b>sistema de control</b> la saca y la decodifica. Desde el paso siguiente, se ejecuta."}, extra || {});
+const TO_TEMP = ["regs","a_regs","busint","a_temp","temp"];
+const BACK = ["alu","a_alu_out","busint","a_regs","regs"];
+const MEM_IN = ["mem","a_ext_mem","busext","a_log_ext","log","a_rci_log","rci","a_rci","busint","a_regs","regs"];
+const MEM_OUT = ["regs","a_regs","busint","a_rci","rci","a_rci_log","log","a_log_ext","busext","a_ext_mem","mem"];
+
+const I = [
+{id:"mov", name:"MOV", tag:"Transferencia", sub:"cargar / copiar",
+ exam:`<p><b>MOV</b> es una instrucción de <b>transferencia de datos</b>: copia el operando origen en el destino. Formato <code>MOV destino, origen</code>. El origen no cambia y <b>no afecta los flags</b>.</p>
+ <p><b>Acepta los 7 modos de direccionamiento</b> (ejemplos con el origen):</p>
+ <ol><li><b>Registro:</b> <code>MOV AX, BX</code></li>
+ <li><b>Valor o inmediato:</b> <code>MOV AX, 0500h</code></li>
+ <li><b>Directo:</b> <code>MOV AX, [1000h]</code> → DS:1000h</li>
+ <li><b>Indirecto mediante registro:</b> <code>MOV AX, [BX]</code> → DS:BX</li>
+ <li><b>Relativo a base:</b> <code>MOV AX, [BX+4]</code> → DS · <code>MOV AX, [BP+2]</code> → SS</li>
+ <li><b>Directo indexado:</b> <code>MOV AX, TABLA[SI]</code> → DS:TABLA+SI</li>
+ <li><b>Indexado a base:</b> <code>MOV AX, [BX+SI+2]</code> → DS:BX+SI+2</li></ol>
+ <p>Los modos de memoria (3 a 7) también sirven como <b>destino</b>: <code>MOV [BX], AX</code>. El inmediato solo puede ser origen.</p>
+ <p><b>Restricciones:</b></p>
+ <ol><li>No memoria → memoria: se pasa por un registro.</li>
+ <li>No inmediato → registro de segmento: se pasa por un registro general.</li>
+ <li>CS no puede ser destino: junto con IP indica la próxima instrucción; solo lo cambian los saltos lejanos.</li>
+ <li>Los dos operandos del mismo tamaño (8 o 16 bits).</li>
+ <li>Inmediato → memoria: se aclara el tamaño con <b>BYTE PTR</b> o <b>WORD PTR</b>.</li></ol>`,
+ err:`<ul><li><span class="x">✗</span> <code>MOV [1000h], [2000h]</code> → <span class="v">✓</span> <code>MOV AX, [2000h]</code> · <code>MOV [1000h], AX</code></li>
+ <li><span class="x">✗</span> <code>MOV DS, 2000h</code> → <span class="v">✓</span> <code>MOV AX, 2000h</code> · <code>MOV DS, AX</code></li>
+ <li><span class="x">✗</span> <code>MOV [BX], 5</code> (¿byte o word?) → <span class="v">✓</span> <code>MOV BYTE PTR [BX], 5</code></li>
+ <li><span class="x">✗</span> <code>MOV AL, BX</code>: 8 bits con 16 bits.</li>
+ <li><span class="x">✗</span> <code>MOV CS, AX</code>: CS no puede ser destino.</li></ul>`,
+ code:["MOV AX, [D756h]    ; modo directo"],
+ init:{CS:"3000h", IP:"0100h", DS:"2000h", AX:"????"}, mem:{"2D756h":"BBh","2D757h":"AAh"},
+ steps:[
+  F(0,{r:{IP:"0103h"}}),
+  {ln:0,on:["ctrl","a_ctrl"],t:"<b>Decodifica.</b> El sistema de control ve que el operando está en memoria, en el offset <b>D756h</b>, y manda las señales para ir a buscarlo."},
+  {ln:0,on:["busint","a_rci","rci","a_rci_sum","sum","segs","r-DS","a_seg_sum"],r:{"Dir. física":"2D756h"},t:"<b>Arma la dirección.</b> El offset viaja por el bus interno y los registros de comunicación interna al sumador, que le suma DS corrido: 2000h × 10h = 20000h, + D756h = <b>2D756h</b>."},
+  {ln:0,on:["sum","a_sum_log","log","a_log_ext","busext","a_ext_mem","mem"],mh:["2D756h","2D757h"],t:"<b>Pide el dato.</b> 2D756h sale por el bus de direcciones (20 bits) a la lógica de control y al bus externo. Como AX es de 16 bits, se leen <b>2 bytes</b>: 2D756h y 2D757h."},
+  {ln:0,on:MEM_IN.concat(["r-AX"]),r:{AX:"AABBh"},t:"<b>El dato llega a AX.</b> Vuelve por bus externo → lógica de control → reg. de comunicación interna → bus interno → AX. Little-endian: el byte de dirección más baja (BBh) va a AL y AAh a AH → <b>AX = AABBh</b>. Los flags no cambian."}
+ ],
+ quiz:[
+  {q:"¿Cuál de estas es válida?",o:["MOV DS, 2000h","MOV [BX], [SI]","MOV DS, AX","MOV CS, AX"],a:2,why:"A un registro de segmento se lo carga desde un registro general. Inmediato → segmento, memoria → memoria y CS como destino están prohibidos."},
+  {q:"BX = 1000h. MOV WORD PTR [BX], 5. ¿Qué queda en 1001h?",o:["05h","00h","No cambia","50h"],a:1,why:"WORD PTR escribe 0005h en 2 celdas. Little-endian: 05h en 1000h y 00h en 1001h."},
+  {q:"¿MOV modifica los flags?",o:["Sí, todos","Solo ZF","No","Solo si el destino es memoria"],a:2,why:"MOV solo copia; no pasa por la ALU."}
+ ]},
+
+{id:"push", name:"PUSH / POP", tag:"Transferencia · pila", sub:"guardar y recuperar", hot:"★ siempre la pregunta",
+ exam:`<p><b>PUSH</b> y <b>POP</b> son instrucciones de <b>transferencia de datos</b> que trabajan con la <b>pila</b>, ubicada en el segmento <b>SS</b>, cuyo tope está apuntado por <b>SP</b>. Siempre mueven <b>16 bits</b> (no existe PUSH AL) y no afectan los flags.</p>
+ <ul><li><code>PUSH operando</code>: <b>SP = SP − 2</b> y el valor se guarda en SS:[SP].</li>
+ <li><code>POP operando</code>: el valor de SS:[SP] se copia en el operando y <b>SP = SP + 2</b>.</li></ul>
+ <p>La pila es <b>LIFO</b> (el último que entra es el primero que sale) y crece hacia direcciones más bajas. Se usa para guardar registros temporalmente y en las subrutinas: CALL guarda la dirección de retorno en la pila y RET la recupera.</p>`,
+ err:`<ul><li><span class="x">✗</span> <code>PUSH AL</code>: la pila siempre trabaja con 16 bits.</li>
+ <li><span class="x">✗</span> Sacar en el mismo orden: <code>PUSH AX · PUSH BX · POP AX · POP BX</code> los intercambia. Los POP van en orden inverso.</li>
+ <li><span class="x">✗</span> En una subrutina, un PUSH sin su POP: RET vuelve a cualquier lado.</li></ul>`,
+ code:["PUSH AX","PUSH BX","POP CX","POP DX"],
+ init:{SS:"5000h", SP:"FFFEh", AX:"1234h", BX:"5678h", CX:"0000h", DX:"0000h"}, mem:{"5FFFAh":"--","5FFFBh":"--","5FFFCh":"--","5FFFDh":"--"},
+ steps:[
+  F(0),
+  {ln:0,on:["ctrl","a_ctrl","regs","r-SP"],r:{SP:"FFFCh"},t:"<b>PUSH AX · baja SP.</b> Primero SP = SP − 2: FFFEh → <b>FFFCh</b>. Baja 2 porque siempre se guardan 16 bits (2 bytes)."},
+  {ln:0,on:["regs","r-SP","a_regs","busint","a_rci","rci","a_rci_sum","sum","segs","r-SS","a_seg_sum"],r:{"Dir. física":"5FFFCh"},t:"<b>Dirección del tope.</b> El sumador hace SS × 10h + SP: 50000h + FFFCh = <b>5FFFCh</b>."},
+  {ln:0,on:MEM_OUT.concat(["r-AX"]),m:{"5FFFCh":"34h","5FFFDh":"12h"},t:"<b>Guarda AX.</b> AX sale por bus interno → reg. de comunicación interna → lógica de control → bus externo → memoria. Little-endian: <b>34h</b> en 5FFFCh y <b>12h</b> en 5FFFDh."},
+  {ln:1,on:MEM_OUT.concat(["r-BX","r-SP","segs","r-SS","a_seg_sum","sum","a_sum_log"]),r:{SP:"FFFAh","Dir. física":"5FFFAh"},m:{"5FFFAh":"78h","5FFFBh":"56h"},t:"<b>PUSH BX.</b> Mismo camino: SP = FFFAh, dirección 5FFFAh, y BX queda guardado: 78h y 56h. La pila <b>crece hacia abajo</b>."},
+  {ln:2,on:MEM_IN.concat(["r-CX","r-SP","sum","segs","r-SS"]),r:{"Dir. física":"5FFFAh",CX:"5678h",SP:"FFFCh"},mh:["5FFFAh","5FFFBh"],t:"<b>POP CX.</b> El sumador arma SS:SP = 5FFFAh, el dato viaja de memoria a CX por el camino inverso y después SP = SP + 2 = FFFCh. Sale <b>5678h</b>: el último que entró (LIFO)."},
+  {ln:3,on:MEM_IN.concat(["r-DX","r-SP","sum","segs","r-SS"]),r:{"Dir. física":"5FFFCh",DX:"1234h",SP:"FFFEh"},mh:["5FFFCh","5FFFDh"],t:"<b>POP DX.</b> Lee 5FFFCh → DX = <b>1234h</b> y SP vuelve a FFFEh. La pila quedó como al principio: un POP por cada PUSH."}
+ ],
+ quiz:[
+  {q:"SP = 0100h. Después de PUSH AX, ¿cuánto vale SP?",o:["0102h","00FEh","00FFh","0100h"],a:1,why:"PUSH primero resta 2 a SP: 0100h − 2 = 00FEh."},
+  {q:"PUSH AX · PUSH BX · POP AX. ¿Qué queda en AX?",o:["El valor original de AX","El valor de BX","0000h","Error"],a:1,why:"LIFO: sale primero lo último que entró, que es BX."},
+  {q:"¿Por qué no existe PUSH AL?",o:["AL no se puede leer","La pila siempre trabaja con 16 bits","AL es de segmento","Sí existe"],a:1,why:"PUSH y POP siempre mueven una palabra (16 bits)."}
+ ]},
+
+{id:"add", name:"ADD / SUB", tag:"Aritmética", sub:"sumar y restar",
+ exam:`<p><b>ADD</b> y <b>SUB</b> son instrucciones <b>aritméticas</b> de suma y resta. Formato: <code>ADD destino, origen</code> hace destino = destino + origen; <code>SUB destino, origen</code> hace destino = destino − origen. El resultado queda en el destino y el origen no cambia.</p>
+ <p><b>Afectan los flags</b> según el resultado: ZF = 1 si da cero, SF = 1 si da negativo, CF = 1 si hubo acarreo (suma) o préstamo (resta), OF = 1 si hubo desbordamiento con signo (además de AF y PF).</p>
+ <p>Operandos: registro, memoria o inmediato, del mismo tamaño, nunca los dos de memoria. ADC y SBB suman o restan además el CF.</p>`,
+ err:`<ul><li><span class="x">✗</span> <code>ADD [BX], [SI]</code>: memoria con memoria.</li>
+ <li>Ojo: <code>MOV AL, 3 · SUB AL, 5</code> → AL = <b>FEh</b> (−2), CF = 1 (pidió prestado), SF = 1.</li></ul>`,
+ code:["ADD AX, BX"],
+ init:{AX:"0005h", BX:"0003h", ZF:"?", SF:"?", CF:"?"},
+ steps:[
+  F(0),
+  {ln:0,on:["ctrl","a_ctrl"],t:"<b>Señales.</b> El secuenciador microprogramado elige el microprograma de ADD y manda señales a registros, ALU e indicadores."},
+  {ln:0,on:TO_TEMP.concat(["r-AX","r-BX"]),t:"<b>Operandos a los temporales.</b> AX (0005h) y BX (0003h) salen por el bus interno y quedan en los registros temporales, uno por cada entrada de la ALU."},
+  {ln:0,on:["temp","a_alu_in","alu"],t:"<b>La ALU suma.</b> 0005h + 0003h = <b>0008h</b>."},
+  {ln:0,on:BACK.concat(["r-AX"]),r:{AX:"0008h"},t:"<b>Resultado al destino.</b> 0008h vuelve por el bus interno y queda en AX. BX no cambia."},
+  {ln:0,on:["alu","a_flags","flags"],r:{ZF:"0",SF:"0",CF:"0"},t:"<b>Indicadores.</b> No dio cero → ZF = 0. No es negativo → SF = 0. No hubo acarreo → CF = 0."},
+  {ln:0,on:["cola","log","busext","a_log_cola","a_log_ext"],q:6,t:"<b>Mientras tanto, la BIU.</b> Como ADD AX, BX no usó memoria, la BIU siguió llenando la cola: eso es el <b>pipeline</b>. SUB hace el mismo camino, pero la ALU resta."}
+ ],
+ quiz:[
+  {q:"AL = 3. SUB AL, 5. ¿Qué queda?",o:["AL = −2 y no cambian flags","AL = FEh, CF = 1, SF = 1","AL = 02h, CF = 0","Error"],a:1,why:"3 − 5 = −2 = FEh en 8 bits. Tuvo que pedir prestado (CF = 1) y es negativo (SF = 1)."},
+  {q:"ADD AX, BX. ¿Dónde queda el resultado?",o:["BX","AX","En la pila","En los indicadores"],a:1,why:"El resultado siempre queda en el destino, el primer operando."},
+  {q:"¿Cuál es inválida?",o:["ADD AX, 5","ADD AX, [BX]","ADD [BX], [SI]","ADD AL, BL"],a:2,why:"No se puede operar memoria con memoria."}
+ ]},
+
+{id:"inc", name:"INC / DEC", tag:"Aritmética", sub:"sumar o restar 1",
+ exam:`<p><b>INC</b> suma 1 y <b>DEC</b> resta 1 al operando, que puede ser un registro o una posición de memoria. Son instrucciones <b>aritméticas</b> de un solo operando. Afectan los flags (ZF, SF, OF, AF, PF), <b>salvo CF, que no cambia</b>.</p>
+ <p>Se usan para <b>contadores e índices</b>: avanzar en una tabla o contar vueltas de un ciclo.</p>`,
+ err:`<ul><li><span class="x">✗</span> <code>INC 5</code>: necesita un registro o memoria.</li>
+ <li><span class="x">✗</span> <code>INC [BX]</code> es ambiguo → <span class="v">✓</span> <code>INC BYTE PTR [BX]</code></li>
+ <li>Pensar que INC prende CF al pasar de FFh a 00h: CF no cambia (ZF sí).</li></ul>`,
+ code:["DEC CX"],
+ init:{CX:"0001h", ZF:"0", CF:"1"},
+ steps:[
+  F(0),
+  {ln:0,on:TO_TEMP.concat(["r-CX"]),t:"<b>Operando al temporal.</b> CX (0001h) pasa por el bus interno a un registro temporal. El otro operando, el 1, es implícito."},
+  {ln:0,on:["temp","a_alu_in","alu"],t:"<b>La ALU resta 1.</b> 0001h − 1 = 0000h."},
+  {ln:0,on:BACK.concat(["r-CX"]),r:{CX:"0000h"},t:"<b>Vuelve a CX.</b> CX = 0000h."},
+  {ln:0,on:["alu","a_flags","flags"],r:{ZF:"1"},t:"<b>Indicadores.</b> Dio cero → <b>ZF = 1</b>. CF sigue en 1: <b>INC y DEC no tocan el acarreo</b>."}
+ ],
+ quiz:[
+  {q:"¿Qué flag NO modifican INC y DEC?",o:["ZF","SF","CF","OF"],a:2,why:"INC y DEC dejan CF como estaba."},
+  {q:"SI = 0004h. INC SI → ?",o:["SI = 0005h","SI = 0006h","SI = 0003h","SI = 0104h"],a:0,why:"INC suma 1 (no 2, aunque SI sea de 16 bits)."}
+ ]},
+
+{id:"mul", name:"MUL", tag:"Aritmética", sub:"multiplicar sin signo", hot:"★ la nombró el profe",
+ exam:`<p><b>MUL</b> es la instrucción <b>aritmética de multiplicación sin signo</b>. Tiene <b>un solo operando explícito</b>, el multiplicador, que puede ser registro o memoria (no inmediato). El otro operando es <b>implícito</b>:</p>
+ <ul><li>Operando de <b>8 bits</b>: AX = <b>AL</b> × operando.</li>
+ <li>Operando de <b>16 bits</b>: <b>DX:AX</b> = <b>AX</b> × operando (parte alta en DX, baja en AX).</li></ul>
+ <p>El resultado ocupa el doble de bits porque el producto puede duplicar el tamaño. CF y OF quedan en 0 si la mitad alta es 0, y en 1 si no. Para números con signo se usa IMUL.</p>`,
+ err:`<ul><li><span class="x">✗</span> <code>MUL 5</code> → <span class="v">✓</span> <code>MOV BL, 5</code> · <code>MUL BL</code></li>
+ <li>Olvidar que <code>MUL BX</code> pisa DX con la parte alta.</li></ul>`,
+ code:["MOV AL, 200","MOV BL, 4","MUL BL"],
+ init:{AX:"00C8h (AL=200)", BX:"0004h (BL=4)", CF:"?", OF:"?"},
+ steps:[
+  F(2),
+  {ln:2,on:["ctrl","a_ctrl"],t:"<b>Decodifica.</b> MUL tiene un solo operando explícito: BL, de 8 bits. El control sabe que el otro es <b>implícito: AL</b>."},
+  {ln:2,on:TO_TEMP.concat(["r-AX","r-BX"]),t:"<b>Operandos a los temporales.</b> AL (200) y BL (4) pasan por el bus interno a los registros temporales."},
+  {ln:2,on:["temp","a_alu_in","alu"],t:"<b>La ALU multiplica.</b> 200 × 4 = 800 = <b>0320h</b>. Ocupa 16 bits."},
+  {ln:2,on:BACK.concat(["r-AX"]),r:{AX:"0320h (AH=03h AL=20h)"},t:"<b>Resultado a AX.</b> El resultado de 16 bits ocupa todo AX: <b>AH = 03h</b> y <b>AL = 20h</b>."},
+  {ln:2,on:["alu","a_flags","flags"],r:{CF:"1",OF:"1"},t:"<b>Indicadores.</b> La mitad alta (AH) no es 0 → <b>CF = OF = 1</b>. Con 16 bits (<code>MUL BX</code>) el resultado iría a <b>DX:AX</b>."}
+ ],
+ quiz:[
+  {q:"AL = 10, BL = 3. MUL BL → ?",o:["AL = 30","AX = 001Eh, CF = 0","AX = 001Eh, CF = 1","DX:AX = 30"],a:1,why:"30 = 1Eh. El resultado va a AX; como AH = 0, CF = OF = 0."},
+  {q:"AX = 1000h, BX = 20h. MUL BX → ?",o:["AX = 20000h","DX = 0002h, AX = 0000h","DX = 0000h, AX = 2000h","Error"],a:1,why:"1000h × 20h = 20000h: no entra en 16 bits, la parte alta (0002h) va a DX y la baja (0000h) a AX."},
+  {q:"¿Es válida MUL 5?",o:["Sí","No: el operando no puede ser inmediato","Solo en 16 bits","Solo con signo"],a:1,why:"Se carga el 5 en un registro y se multiplica por ese registro."}
+ ]},
+
+{id:"div", name:"DIV", tag:"Aritmética", sub:"dividir sin signo", hot:"★ la nombró el profe",
+ exam:`<p><b>DIV</b> es la instrucción <b>aritmética de división sin signo</b>. Tiene <b>un solo operando explícito: el divisor</b>, registro o memoria. El dividendo es <b>implícito</b>:</p>
+ <ul><li>Divisor de <b>8 bits</b>: se divide <b>AX</b>; <b>cociente en AL</b> y <b>resto en AH</b>.</li>
+ <li>Divisor de <b>16 bits</b>: se divide <b>DX:AX</b>; <b>cociente en AX</b> y <b>resto en DX</b>.</li></ul>
+ <p>Si el divisor es 0 o el cociente no entra en el registro, hay error de división. Los flags quedan indefinidos. Con signo se usa IDIV, extendiendo antes el signo con CBW o CWD.</p>`,
+ err:`<ul><li>Dejar basura en DX antes de un <code>DIV BX</code>: DX es la parte alta del dividendo. Si el número entra en AX, <code>MOV DX, 0</code>; si es mayor que 65.535, DX lleva su parte alta.</li>
+ <li>Olvidar <code>MOV AH, 0</code> antes de un <code>DIV BL</code> si el dato está solo en AL.</li>
+ <li>Cociente demasiado grande: 1000 ÷ 2 no entra en AL → error.</li></ul>`,
+ code:["MOV AX, 203","MOV BL, 4","DIV BL"],
+ init:{AX:"00CBh (203)", BX:"0004h (BL=4)", CF:"0", ZF:"0"},
+ steps:[
+  F(2),
+  {ln:2,on:["ctrl","a_ctrl"],t:"<b>Decodifica.</b> El operando explícito es el <b>divisor</b>: BL, de 8 bits. El dividendo es <b>implícito: AX</b>."},
+  {ln:2,on:TO_TEMP.concat(["r-AX","r-BX"]),t:"<b>Operandos a los temporales.</b> AX (203) y BL (4) pasan por el bus interno a los registros temporales."},
+  {ln:2,on:["temp","a_alu_in","alu"],t:"<b>La ALU divide.</b> 203 ÷ 4 = <b>50</b>, resto <b>3</b>."},
+  {ln:2,on:BACK.concat(["r-AX"]),r:{AX:"0332h (AH=3 AL=50)"},t:"<b>Cociente y resto.</b> El cociente va a <b>AL = 50</b> (32h) y el resto a <b>AH = 3</b>. Con 16 bits (<code>DIV BX</code>) se divide DX:AX: cociente a AX y resto a DX."},
+  {ln:2,on:["flags"],r:{CF:"?",ZF:"?"},t:"<b>Indicadores.</b> Después de DIV los flags quedan <b>indefinidos</b>: no sirven para un salto."}
+ ],
+ quiz:[
+  {q:"AX = 20, BL = 6. DIV BL → ?",o:["AL = 3, AH = 2","AL = 2, AH = 3","AX = 3","AL = 3, DX = 2"],a:0,why:"20 ÷ 6 = 3 con resto 2. Cociente a AL, resto a AH."},
+  {q:"DX = 0, AX = 1000, BX = 7. DIV BX → ?",o:["AX = 142, DX = 6","AL = 142, AH = 6","AX = 6, DX = 142","DX:AX = 142"],a:0,why:"Divisor de 16 bits: se divide DX:AX. 1000 ÷ 7 = 142 resto 6 → AX = 142, DX = 6."},
+  {q:"Querés hacer 1000 ÷ BX con DIV BX. 1000 entra entero en AX. ¿Qué hacés con DX antes?",o:["Nada, DIV BX no lo usa","Lo pongo en 0","Le pongo 1000","Le copio BX"],a:1,why:"DIV BX siempre divide DX:AX. Si el número entra en AX, su parte alta es 0. Si fuera mayor que 65.535, DX llevaría su parte alta (ej.: 100.000 → DX = 0001h, AX = 86A0h)."}
+ ]},
+
+{id:"shl", name:"SHL / SHR", tag:"Desplazamiento", sub:"correr bits",
+ exam:`<p><b>SHL</b> y <b>SHR</b> son instrucciones de <b>desplazamiento</b> (en el resumen de la cátedra están entre las lógicas). Formato <code>SHL operando, cantidad</code>, con la cantidad <b>1 o CL</b>.</p>
+ <ul><li><b>SHL</b>: corre los bits a la <b>izquierda</b>; el que sale va a <b>CF</b> y entra un 0. Cada lugar <b>multiplica por 2</b>.</li>
+ <li><b>SHR</b>: corre a la <b>derecha</b>; el que sale va a <b>CF</b> y entra un 0. Cada lugar <b>divide por 2</b> sin signo.</li></ul>
+ <p>Cambian CF y OF. Con un número negativo se usa <b>SAR</b>, que conserva el bit de signo.</p>`,
+ err:`<ul><li><span class="x">✗</span> <code>SHL AL, 3</code> en el 8086 → <span class="v">✓</span> <code>MOV CL, 3</code> · <code>SHL AL, CL</code></li>
+ <li>Negativos: AL = F8h (−8). <code>SAR AL, 1</code> → FCh (−4) <span class="v">✓</span>. <code>SHR AL, 1</code> → 7Ch (+124) <span class="x">✗</span></li></ul>`,
+ code:["MOV AL, 10000001b","SHL AL, 1"],
+ init:{AL:"10000001b", CF:"0"},
+ steps:[
+  F(1),
+  {ln:1,on:TO_TEMP.concat(["r-AX"]),t:"<b>Operando al temporal.</b> AL (10000001b) pasa por el bus interno a un registro temporal."},
+  {ln:1,on:["temp","a_alu_in","alu"],t:"<b>La ALU corre los bits.</b> Todo un lugar a la izquierda, entra un 0 por la derecha: 1|0000001 → 0000001<b>0</b>."},
+  {ln:1,on:["alu","a_flags","flags"],r:{CF:"1"},t:"<b>El bit que sale va a CF.</b> El 1 de la izquierda cae en el acarreo: <b>CF = 1</b>."},
+  {ln:1,on:BACK.concat(["r-AX"]),r:{AL:"00000010b"},t:"<b>Resultado a AL.</b> AL = 00000010b. Cada lugar a la izquierda multiplica por 2; SHR hace lo mismo hacia la derecha y divide por 2."}
+ ],
+ quiz:[
+  {q:"AL = 5. SHL AL, 1 → ?",o:["AL = 10","AL = 2","AL = 6","AL = 5, CF = 1"],a:0,why:"Correr un lugar a la izquierda multiplica por 2: 00000101b → 00001010b = 10."},
+  {q:"¿SHL AL, 3 es válida en el 8086?",o:["Sí","No: la cantidad es 1 o CL","Solo con AX","Solo con SAR"],a:1,why:"Para más de un lugar se carga la cantidad en CL."},
+  {q:"Dividir −8 (F8h) por 2 conservando el signo:",o:["SHR AL, 1","SAR AL, 1","SHL AL, 1","ROR AL, 1"],a:1,why:"SAR repite el bit de signo: F8h → FCh (−4). SHR metería un 0 y daría +124."}
+ ]},
+
+{id:"cmp", name:"CMP", tag:"Aritmética", sub:"comparar",
+ exam:`<p><b>CMP</b> es la instrucción <b>aritmética de comparación</b>. Formato <code>CMP destino, origen</code>. Calcula destino − origen pero <b>no guarda el resultado</b>: los dos operandos quedan igual y solo se <b>actualizan los flags</b> (OF, SF, ZF, AF, PF y CF).</p>
+ <p>Se usa siempre antes de un <b>salto condicional</b>, que decide mirando esos flags. Acepta las mismas combinaciones de operandos que SUB.</p>`,
+ err:`<ul><li>Pensar que CMP cambia el destino: no guarda nada, solo deja flags.</li>
+ <li>Elegir mal el salto: después del CMP, sin signo es JA/JB y con signo JG/JL.</li></ul>`,
+ code:["MOV AL, 5","CMP AL, 7","JB menor"],
+ init:{AL:"05h", ZF:"?", CF:"?", SF:"?"},
+ steps:[
+  F(1),
+  {ln:1,on:TO_TEMP.concat(["r-AX","cola"]),t:"<b>Operandos a los temporales.</b> AL (5) va por el bus interno. El 7 vino dentro de la instrucción (inmediato), desde la cola."},
+  {ln:1,on:["temp","a_alu_in","alu"],t:"<b>La ALU resta.</b> 5 − 7 = −2 (FEh)."},
+  {ln:1,on:["alu","a_flags","flags"],r:{ZF:"0",CF:"1",SF:"1"},t:"<b>Solo los indicadores.</b> El resultado <b>se descarta</b>: AL sigue en 5. Quedan CF = 1 (pidió prestado), SF = 1 (negativo) y ZF = 0 (no son iguales)."},
+  {ln:2,on:["cola","a_cola_ctrl","ctrl","flags"],t:"<b>Llega JB.</b> El sistema de control mira CF: vale 1, así que 5 &lt; 7 sin signo y <b>salta</b> a «menor»."}
+ ],
+ quiz:[
+  {q:"AL = 5. CMP AL, 5 → ?",o:["ZF = 1","ZF = 0","AL = 0","CF = 1"],a:0,why:"5 − 5 = 0 → ZF = 1. AL sigue valiendo 5."},
+  {q:"¿CMP guarda el resultado de la resta?",o:["Sí, en el destino","No, solo actualiza flags","Sí, en AX","En la pila"],a:1,why:"Por eso se usa para comparar sin perder los datos."},
+  {q:"AL = 3. CMP AL, 7 · JB menor → ?",o:["Salta (CF = 1)","No salta","Salta por ZF","Error"],a:0,why:"3 − 7 pide prestado → CF = 1 → JB salta."}
+ ]},
+
+{id:"saltos", name:"Saltos", tag:"Ruptura de secuencia", sub:"JMP, JE, JA, JB, JG, JL…", hot:"★ todos los saltos",
+ exam:`<p>Los saltos condicionales se usan después de un <b>CMP</b>: el CMP deja los flags y el salto los mira para decidir si va a la etiqueta o sigue con la línea siguiente. <b>JMP</b> salta siempre.</p>
+ <div class="tw"><table class="jt"><thead><tr><th>Salto</th><th>Salta si…</th><th>Flags</th></tr></thead><tbody>
+ <tr><td>JE · JNE</td><td>igual · distinto</td><td>ZF = 1 · ZF = 0</td></tr>
+ <tr><td>JA</td><td>mayor, sin signo</td><td>CF = 0 y ZF = 0</td></tr>
+ <tr><td>JAE</td><td>mayor o igual, sin signo</td><td>CF = 0</td></tr>
+ <tr><td>JB</td><td>menor, sin signo</td><td>CF = 1</td></tr>
+ <tr><td>JBE</td><td>menor o igual, sin signo</td><td>CF = 1 o ZF = 1</td></tr>
+ <tr><td>JG</td><td>mayor, con signo</td><td>ZF = 0 y SF = OF</td></tr>
+ <tr><td>JGE</td><td>mayor o igual, con signo</td><td>SF = OF</td></tr>
+ <tr><td>JL</td><td>menor, con signo</td><td>SF ≠ OF</td></tr>
+ <tr><td>JLE</td><td>menor o igual, con signo</td><td>ZF = 1 o SF ≠ OF</td></tr>
+ <tr><td>JC JS JO JP</td><td>un solo flag en 1</td><td>CF · SF · OF · PF</td></tr>
+ <tr><td>JCXZ</td><td>CX = 0</td><td>—</td></tr></tbody></table></div>
+ <p><b>A</b>bove / <b>B</b>elow = sin signo. <b>G</b>reater / <b>L</b>ess = con signo. Todo salto que se toma cambia IP y vacía la cola.</p>`,
+ err:`<ul><li>Usar JA/JB con datos con signo, o JG/JL sin signo. El mismo FFh es 255 para JA y −1 para JG.</li>
+ <li>Los condicionales llegan de −128 a +127 bytes. Si la etiqueta queda lejos: condición contraria + JMP.</li></ul>`,
+ code:["      CMP AL, 3","      JE iguales","      INC BX","      ...","iguales:","      MOV CX, 0"],
+ init:{CS:"0700h", IP:"0102h", AL:"03h", ZF:"?"},
+ steps:[
+  {ln:0,on:["temp","a_alu_in","alu","a_flags","flags","r-AX"],r:{ZF:"1"},q:5,t:"<b>CMP AL, 3.</b> La ALU resta 3 − 3 = 0 y prende <b>ZF = 1</b>. Mientras, la cola ya tiene las instrucciones de abajo (JE, INC BX…)."},
+  {ln:1,on:["cola","a_cola_ctrl","ctrl","flags"],t:"<b>JE iguales.</b> Sale de la cola al sistema de control, que mira <b>ZF</b>. Vale 1 → salta. (Si valiera 0, seguiría con INC BX, que ya está en la cola: no pierde tiempo.)"},
+  {ln:1,on:["ctrl","a_ctrl","segs","r-IP"],r:{IP:"0120h"},t:"<b>Carga IP.</b> En IP se pone la dirección de la etiqueta «iguales» (0120h, de ejemplo)."},
+  {ln:1,on:["cola"],q:0,t:"<b>Se vacía la cola.</b> Lo que había (INC BX y las siguientes) ya no sirve: la BIU <b>descarta la cola</b>."},
+  {ln:5,on:FETCH_ON,q:3,t:"<b>Vuelve a buscar.</b> El sumador arma la nueva CS:IP = 07000h + 0120h = 07120h y la BIU llena la cola desde «iguales». Por eso un salto que se toma es más lento."}
+ ],
+ quiz:[
+  {q:"Datos sin signo. ¿Cuál salta si es menor?",o:["JL","JB","JG","JA"],a:1,why:"B = below = menor sin signo (CF = 1)."},
+  {q:"AL = FFh. CMP AL, 1 · JG mayor → ?",o:["Salta: 255 > 1","No salta: −1 < 1","Salta por CF","Error"],a:1,why:"JG es con signo: FFh = −1, que es menor que 1. JA sí saltaría."},
+  {q:"¿Qué pasa con la cola cuando se toma un salto?",o:["Nada","Se vacía y se vuelve a llenar desde la nueva dirección","Se duplica","Se guarda en la pila"],a:1,why:"Las instrucciones encoladas eran las de abajo; después del salto ya no sirven."}
+ ]},
+
+{id:"jge", name:"JGE", tag:"Salto con signo", sub:"mayor o igual", hot:"★ salió en un final",
+ exam:`<p><b>JGE</b> (<i>Jump if Greater or Equal</i>) es un <b>salto condicional para números con signo</b>. Se usa después de un CMP y salta si el primer operando es <b>mayor o igual</b> que el segundo. Lo decide con la condición <b>SF = OF</b>. Alias: JNL.</p>
+ <p><b>Por qué SF = OF:</b> si no hubo desbordamiento (OF = 0), el signo del resultado es correcto y SF = 0 significa mayor o igual. Si hubo desbordamiento (OF = 1), el signo quedó invertido y SF = 1 es el que significa mayor o igual. En los dos casos, SF = OF.</p>
+ <p>Ejemplo: <code>MOV AL, 5</code> · <code>CMP AL, 3</code> · <code>JGE mayor_igual</code> → SF = 0, OF = 0 → salta.</p>`,
+ err:`<ul><li>Usar JGE con datos sin signo: ahí va JAE (CF = 0).</li>
+ <li>Decir que JGE mira solo SF: con overflow el signo miente.</li></ul>`,
+ code:["CMP 5, 3        ; caso 1","CMP 3, 5        ; caso 2","CMP 100, -100   ; caso 3","JGE mayor_igual"],
+ init:{"Resultado":"—", SF:"?", OF:"?", "¿Salta?":"—"},
+ steps:[
+  {ln:0,on:["temp","a_alu_in","alu","a_flags","flags"],r:{"Resultado":"2",SF:"0",OF:"0"},t:"<b>Caso 1: 5 − 3 = 2.</b> Positivo y sin desborde: SF = 0, OF = 0."},
+  {ln:3,on:["flags","ctrl","cola","a_cola_ctrl"],r:{"¿Salta?":"Sí"},t:"<b>JGE mira SF = OF.</b> 0 = 0 → <b>salta</b> (5 ≥ 3 ✔)."},
+  {ln:1,on:["temp","a_alu_in","alu","a_flags","flags"],r:{"Resultado":"−2 (FEh)",SF:"1",OF:"0","¿Salta?":"—"},t:"<b>Caso 2: 3 − 5 = −2.</b> Negativo, sin desborde: SF = 1, OF = 0."},
+  {ln:3,on:["flags","ctrl","cola","a_cola_ctrl"],r:{"¿Salta?":"No"},t:"<b>SF ≠ OF</b> (1 ≠ 0) → <b>no salta</b> (3 &lt; 5 ✔)."},
+  {ln:2,on:["temp","a_alu_in","alu","a_flags","flags"],r:{"Resultado":"200 → C8h",SF:"1",OF:"1","¿Salta?":"—"},t:"<b>Caso 3: 100 − (−100) = 200.</b> En 8 bits con signo el máximo es 127: hay <b>desbordamiento</b> (OF = 1) y el signo sale invertido: C8h parece negativo (SF = 1)."},
+  {ln:3,on:["flags","ctrl","cola","a_cola_ctrl"],r:{"¿Salta?":"Sí"},t:"<b>SF = OF (1 = 1)</b> → <b>salta</b> (100 ≥ −100 ✔). Por eso JGE compara SF con OF: cuando hay overflow el signo miente y OF lo corrige."}
+ ],
+ quiz:[
+  {q:"AL = 3. CMP AL, 7 · JGE → ?",o:["Salta","No salta: SF = 1, OF = 0","Salta: CF = 1","Error"],a:1,why:"3 − 7 = −4: SF = 1, OF = 0 → SF ≠ OF → no salta."},
+  {q:"¿Qué condición mira JGE?",o:["ZF = 1","CF = 0","SF = OF","SF ≠ OF"],a:2,why:"SF ≠ OF es JL, su contrario."},
+  {q:"JGE sirve para números…",o:["Sin signo","Con signo","Solo positivos","BCD"],a:1,why:"G = greater = con signo. Sin signo sería JAE."}
+ ]},
+
+{id:"loop", name:"LOOP", tag:"Ruptura de secuencia", sub:"ciclos con CX",
+ exam:`<p><b>LOOP etiqueta</b> resta 1 a <b>CX</b> y, si CX no llegó a 0, salta a la etiqueta. Sirve para repetir algo un número fijo de veces: <code>MOV CX, N</code> antes y <code>LOOP</code> al final del cuerpo. No mira ni cambia flags.</p>
+ <p>Variantes: <b>LOOPE</b> repite mientras ZF = 1 y <b>LOOPNE</b> mientras ZF = 0 (además de CX ≠ 0). Sirven para buscar un valor en un vector y frenar apenas aparece.</p>`,
+ err:`<ul><li>Pisar CX dentro del ciclo: guardalo con <code>PUSH CX</code> / <code>POP CX</code>.</li>
+ <li>Entrar con CX = 0: da 65536 vueltas. Antes se puede usar <code>JCXZ</code>.</li></ul>`,
+ code:["      MOV CX, 3","ciclo:","      INC AX","      LOOP ciclo","      ..."],
+ init:{CX:"0003h", AX:"0000h"},
+ steps:[
+  {ln:2,on:["regs","r-AX","temp","alu","a_alu_in"],r:{AX:"0001h"},t:"<b>Vuelta 1.</b> INC AX → AX = 1."},
+  {ln:3,on:["regs","r-CX","ctrl","segs","r-IP"],r:{CX:"0002h"},t:"<b>LOOP.</b> CX = CX − 1 = 2. No es 0 → vuelve a «ciclo»: cambia IP y se vacía la cola, como en cualquier salto."},
+  {ln:2,on:["regs","r-AX","temp","alu","a_alu_in"],r:{AX:"0002h"},t:"<b>Vuelta 2.</b> AX = 2."},
+  {ln:3,on:["regs","r-CX","ctrl"],r:{CX:"0001h"},t:"<b>LOOP.</b> CX = 1 → vuelve."},
+  {ln:2,on:["regs","r-AX","temp","alu","a_alu_in"],r:{AX:"0003h"},t:"<b>Vuelta 3.</b> AX = 3."},
+  {ln:4,on:["regs","r-CX","ctrl"],r:{CX:"0000h"},t:"<b>LOOP: CX = 0 → sigue de largo.</b> Con CX = 3 el cuerpo se ejecutó 3 veces. LOOP no mira flags, solo CX."}
+ ],
+ quiz:[
+  {q:"MOV CX, 4 · ciclo: … · LOOP ciclo. ¿Cuántas veces se ejecuta el cuerpo?",o:["3","4","5","65536"],a:1,why:"Una vuelta por cada valor de CX: 4, 3, 2, 1."},
+  {q:"Si CX = 0 al llegar al LOOP la primera vez…",o:["No entra","Da 65536 vueltas","Error","Una vuelta"],a:1,why:"Resta 1 a 0 → FFFFh, que no es 0, y sigue hasta dar la vuelta completa."},
+  {q:"¿Qué mira LOOP para decidir?",o:["ZF","CF","CX","SF"],a:2,why:"LOOP solo mira CX (LOOPE y LOOPNE miran además ZF)."}
+ ]}
+];
+
+/* ---------- estado ---------- */
+const KEY = "ins8086-v1";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+const known = saved.known || {};
+let cur = Math.min(Math.max(saved.cur || 0, 0), I.length - 1), step = 0, covered = false;
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({known, cur})); } catch (e) {} };
+const $ = id => document.getElementById(id);
+
+/* celdas del diagrama */
+const REGN = ["AX","BX","CX","DX","SP","BP","SI","DI"];
+$("regcells").innerHTML = REGN.map((n, k) => {
+  const x = 24 + (k % 4) * 46, y = 42 + Math.floor(k / 4) * 32;
+  return `<rect class="rc" data-r="r-${n}" x="${x}" y="${y}" width="40" height="24" rx="4"/><text x="${x+20}" y="${y+16}" text-anchor="middle" class="mono">${n}</text>`;
+}).join("");
+const SEGN = ["CS","DS","SS","ES","IP"];
+$("segcells").innerHTML = SEGN.map((n, k) => {
+  const x = 270 + (k % 3) * 35, y = 94 + Math.floor(k / 3) * 30;
+  return `<rect class="rc" data-r="r-${n}" x="${x}" y="${y}" width="31" height="22" rx="4"/><text x="${x+15.5}" y="${y+15}" text-anchor="middle" class="mono">${n}</text>`;
+}).join("");
+$("qcells").innerHTML = Array.from({length:6}, (_, k) => `<rect class="qc" data-q="${k}" x="${274 + k*40}" y="234" width="34" height="24" rx="4"/>`).join("");
+
+const regOf = k => { const m = {AL:"AX",AH:"AX",BL:"BX",BH:"BX",CL:"CX",CH:"CX",DL:"DX",DH:"DX"}; return m[k] || k; };
+
+function stateAt(ins, s) {
+  let r = Object.assign({}, ins.init), m = Object.assign({}, ins.mem || {}), q = 4, ch = [], mch = [];
+  for (let k = 0; k <= s; k++) {
+    const st = ins.steps[k];
+    if (k === s) { ch = Object.keys(st.r || {}).filter(x => r[x] !== st.r[x]); mch = Object.keys(st.m || {}).filter(x => m[x] !== st.m[x]); }
+    Object.assign(r, st.r || {}); Object.assign(m, st.m || {});
+    if (st.q !== undefined) q = st.q;
+  }
+  return {r, m, q, ch, mch};
+}
+
+function renderChips() {
+  $("chips").innerHTML = I.map((x, k) =>
+    `<button class="chip${k === cur ? " cur" : ""}" data-k="${k}">${x.hot ? '<span class="st">★</span> ' : ""}${x.name}${known[x.id] ? '<span class="ok">✓</span>' : ""}</button>`).join("");
+  const n = I.filter(x => known[x.id]).length;
+  $("prog").innerHTML = `<b>${n}</b> / ${I.length} que ya sabés`;
+  const c = $("chips").querySelector(".cur"); if (c) c.scrollIntoView({block:"nearest", inline:"nearest"});
+}
+
+function renderIns() {
+  const x = I[cur];
+  $("iname").textContent = x.name; $("itag").textContent = x.tag; $("isub").textContent = x.sub;
+  $("ihot").textContent = x.hot || "";
+  $("know").setAttribute("aria-pressed", known[x.id] ? "true" : "false");
+  $("know").textContent = known[x.id] ? "✓ Ya la sé" : "Ya la sé";
+  $("ans").innerHTML = x.exam; $("ans").classList.toggle("covered", covered);
+  $("err").innerHTML = x.err;
+  $("dots").innerHTML = x.steps.map((_, k) => `<button class="dot" data-s="${k}" aria-label="Paso ${k+1}"></button>`).join("");
+  renderQuiz(); renderChips(); renderStep();
+}
+
+function renderStep() {
+  const x = I[cur], st = x.steps[step], S = stateAt(x, step);
+  $("stepn").textContent = `Paso ${step + 1} / ${x.steps.length}`;
+  $("code").innerHTML = x.code.map((l, k) => `<div class="${k === st.ln ? "cur" : ""}">${l.replace(/</g, "&lt;")}</div>`).join("");
+  const on = new Set(st.on || []);
+  document.querySelectorAll("#dia [data-id]").forEach(el => el.classList.toggle("on", on.has(el.dataset.id)));
+  // registros que cambian se resaltan solos en el diagrama
+  S.ch.forEach(k => on.add("r-" + regOf(k)));
+  document.querySelectorAll("#dia [data-r]").forEach(el => el.classList.toggle("on", on.has(el.dataset.r)));
+  document.querySelectorAll("#dia [data-q]").forEach(el => el.classList.toggle("full", +el.dataset.q < S.q));
+  $("regs").innerHTML = Object.keys(S.r).map(k => `<span class="tile${S.ch.includes(k) ? " ch" : ""}"><b>${k}</b>${S.r[k]}</span>`).join("");
+  const mk = Object.keys(S.m);
+  $("mempn").hidden = mk.length === 0;
+  $("panels").classList.toggle("one", mk.length === 0);
+  const mh = st.mh || [];
+  $("mem").innerHTML = mk.map(k => `<span class="tile${S.mch.includes(k) ? " ch" : mh.includes(k) ? " hl" : ""}"><b>${k}</b>${S.m[k]}</span>`).join("");
+  $("say").innerHTML = st.t;
+  document.querySelectorAll("#dots .dot").forEach((d, k) => d.classList.toggle("cur", k === step));
+  $("prev").disabled = cur === 0 && step === 0;
+  $("next").textContent = step === x.steps.length - 1 ? (cur < I.length - 1 ? "Siguiente instrucción →" : "Fin ✓") : "Siguiente →";
+  $("next").disabled = step === x.steps.length - 1 && cur === I.length - 1;
+}
+
+function renderQuiz() {
+  const x = I[cur];
+  $("quiz").innerHTML = x.quiz.map((q, i) =>
+    `<div class="q" data-i="${i}"><div class="qq">${i + 1}. ${q.q}</div><div class="opts">${q.o.map((o, j) => `<button class="opt" data-j="${j}">${o}</button>`).join("")}</div><div class="why" hidden></div></div>`).join("");
+  updScore();
+}
+function updScore() {
+  const qs = [...document.querySelectorAll("#quiz .q")];
+  const done = qs.filter(q => q.dataset.done).length, ok = qs.filter(q => q.dataset.done === "ok").length;
+  $("score").textContent = done ? `${ok}/${qs.length}` : "";
+}
+
+function go(k, s) { cur = (k + I.length) % I.length; step = s || 0; persist(); renderIns(); }
+function next() {
+  if (step < I[cur].steps.length - 1) { step++; renderStep(); }
+  else if (cur < I.length - 1) { go(cur + 1, 0); window.scrollTo({top:0, behavior:"smooth"}); }
+}
+function prev() {
+  if (step > 0) { step--; renderStep(); }
+  else if (cur > 0) { go(cur - 1, I[cur - 1].steps.length - 1); }
+}
+
+$("next").addEventListener("click", next);
+$("prev").addEventListener("click", prev);
+$("dots").addEventListener("click", e => { const d = e.target.closest(".dot"); if (d) { step = +d.dataset.s; renderStep(); } });
+$("chips").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) go(+c.dataset.k, 0); });
+$("know").addEventListener("click", () => { const id = I[cur].id; if (known[id]) delete known[id]; else known[id] = 1; persist(); renderIns(); });
+$("cover").addEventListener("click", () => { covered = !covered; $("cover").setAttribute("aria-pressed", covered); $("cover").textContent = covered ? "Destapar" : "Tapar"; $("ans").classList.toggle("covered", covered); });
+$("ans").addEventListener("click", () => { if ($("ans").classList.contains("covered")) $("ans").classList.remove("covered"); });
+$("quiz").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const qd = b.closest(".q"); if (qd.dataset.done) return;
+  const q = I[cur].quiz[+qd.dataset.i], j = +b.dataset.j;
+  qd.querySelectorAll(".opt").forEach((o, k) => { o.disabled = true; if (k === q.a) o.classList.add("good"); });
+  if (j !== q.a) b.classList.add("bad");
+  qd.dataset.done = j === q.a ? "ok" : "no";
+  const w = qd.querySelector(".why"); w.hidden = false; w.innerHTML = (j === q.a ? "✔ Bien. " : "✘ No. ") + q.why;
+  updScore();
+});
+document.addEventListener("keydown", e => {
+  if (e.target.closest && e.target.closest("input,textarea")) return;
+  if (e.key === "ArrowRight") { e.preventDefault(); next(); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
+});
+let tx = null;
+$("sim").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, {passive:true});
+$("sim").addEventListener("touchend", e => {
+  if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
+  if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
+});
+
+renderIns();
+</script>
+
+</body></html>

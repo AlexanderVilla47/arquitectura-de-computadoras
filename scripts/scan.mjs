@@ -62,6 +62,14 @@ const EXTRAS = [
     subtitulo: 'Compilados y guías resueltas',
     orden: 92,
   },
+  {
+    ruta: 'Recursos Extras/Material Propio',
+    agrupar: true, // cada subcarpeta es un tema, en orden de cursado
+    id: '94-material-propio',
+    titulo: 'Simuladores y Apuntes por Tema',
+    subtitulo: 'Material interactivo y resúmenes propios',
+    orden: 94,
+  },
 ];
 
 /** Semanas de cada unidad, tal como figuran en el aula real. */
@@ -298,6 +306,16 @@ function seccionesDeUnidades() {
     });
 }
 
+/** "04 ALU/2 Multiplicador.html" -> grupo "ALU", título "Multiplicador". */
+function agruparPorCarpeta(item) {
+  const sinNumero = (t) => t.replace(/^\d+\s+/, '');
+  return {
+    ...item,
+    titulo: sinNumero(item.titulo),
+    grupo: sinNumero(path.basename(path.dirname(item.archivo))),
+  };
+}
+
 function seccionesExtras() {
   return EXTRAS.filter((x) => existe(x.ruta)).map((x) => ({
     id: x.id,
@@ -308,7 +326,9 @@ function seccionesExtras() {
     subtitulo: x.subtitulo,
     ruta: x.ruta,
     items: [
-      ...desambiguar(listar(x.ruta, { soloNivel1: x.soloNivel1 }).map(itemDeArchivo)),
+      ...desambiguar(listar(x.ruta, { soloNivel1: x.soloNivel1 }).map(itemDeArchivo)).map(
+        (i) => (x.agrupar ? agruparPorCarpeta(i) : i),
+      ),
       ...enlacesDe(x.ruta),
     ],
   }));

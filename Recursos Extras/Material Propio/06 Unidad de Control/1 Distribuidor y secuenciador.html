@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Distribuidor y secuenciador</title></head><body><p style="margin:0;padding:10px 16px;font:14px system-ui,sans-serif"><a style="color:inherit" href="../../../site/secciones/94-material-propio.html">← Volver al aula</a></p>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: una sola escena chica: 4 lámparas arriba, 2 compuertas abajo, un botón */
+:root{
+  --bg:#f2f4f7; --surface:#ffffff; --fg:#162030; --muted:#5d6878; --line:#cfd6e0; --off:#e7ebf1;
+  --lvl:#2f5fd0; --lvl-soft:#dfe8fb; --imp:#d9661a; --imp-soft:#fbe9dc; --on:#1f7a4d; --on-soft:#dff2e7;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f141b; --surface:#171e28; --fg:#e3e9f2; --muted:#98a4b6; --line:#2f3a4a; --off:#222b38;
+  --lvl:#7ea2ff; --lvl-soft:#1c2846; --imp:#ff9d5c; --imp-soft:#3a2416; --on:#5fd09a; --on-soft:#15291f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141b; --surface:#171e28; --fg:#e3e9f2; --muted:#98a4b6; --line:#2f3a4a; --off:#222b38;
+  --lvl:#7ea2ff; --lvl-soft:#1c2846; --imp:#ff9d5c; --imp-soft:#3a2416; --on:#5fd09a; --on-soft:#15291f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:720px;margin:0 auto;display:grid;gap:18px}
+h1{font-size:1.45rem;margin:0}
+p{margin:0}
+.muted{color:var(--muted)}
+.gk{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:16px}
+.lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.lamps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lamp{border:2px solid var(--line);background:var(--off);border-radius:10px;padding:10px 6px;text-align:center;display:grid;gap:2px}
+.lamp b{font:600 1.05rem var(--mono)}
+.lamp span{font:600 1.4rem var(--mono);color:var(--muted)}
+.lamp.on{border-color:var(--on);background:var(--on-soft)}
+.lamp.on span{color:var(--on)}
+.cables{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cab{border-radius:10px;padding:10px 12px;font-size:.95rem}
+.cab.lvl{background:var(--lvl-soft)} .cab.imp{background:var(--imp-soft)}
+.cab .big{font-size:1.2rem}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:9px 16px;border-radius:8px;font-weight:600}
+.btn.main{background:var(--lvl);border-color:var(--lvl);color:var(--surface)}
+.btn:focus-visible,.sw:focus-visible{outline:2px solid var(--lvl);outline-offset:2px}
+.sw{border:2px solid var(--line);background:var(--off);color:var(--fg);border-radius:999px;padding:7px 14px;font-weight:600}
+.sw.on{border-color:var(--on);background:var(--on-soft);color:var(--on)}
+.gates{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.gates,.cables{grid-template-columns:1fr}}
+.gate{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:10px}
+.gate h3{margin:0;font:600 1.05rem var(--mono)}
+.ins{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font:600 .95rem var(--mono)}
+.in{border-radius:6px;padding:3px 9px;background:var(--off);color:var(--muted);border:1px solid transparent}
+.in.on{background:var(--on-soft);color:var(--on);border-color:var(--on)}
+.res{border-radius:8px;padding:10px;text-align:center;font-weight:600;background:var(--off);color:var(--muted)}
+.res.imp{background:var(--imp);color:var(--surface)}
+.res.lvl{background:var(--lvl);color:var(--surface)}
+.say{background:var(--off);border-radius:8px;padding:12px 14px}
+@media (prefers-reduced-motion:no-preference){.flash{animation:fl .45s ease-out 2}}
+@keyframes fl{50%{opacity:.35}}
+</style>
+
+<div class="wrap">
+  <h1>Distribuidor y secuenciador</h1>
+  <p class="muted">Una sola cosa por vez: apretá <b>Tic de reloj</b> y mirá cómo cambian las lámparas y las dos compuertas.</p>
+
+  <div class="card">
+    <div class="lbl">Distribuidor: 4 biestables, solo uno en 1</div>
+    <div class="lamps" id="lamps"></div>
+    <div class="cables">
+      <div class="cab lvl"><div class="lbl">Cable de nivel</div><div class="big" id="cLvl"></div><div class="muted">prendido toda la fase</div></div>
+      <div class="cab imp"><div class="lbl">Cable de impulso</div><div class="big" id="cImp"></div><div class="muted">un pulsito al arrancar la fase</div></div>
+    </div>
+    <div class="ctrl">
+      <button class="btn main" id="tic" type="button">Tic de reloj →</button>
+      <button class="sw on" id="swI" type="button" aria-pressed="true">I = 1 (ciclo de instrucción)</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Secuenciador: dos de sus compuertas</div>
+    <div class="gates">
+      <div class="gate">
+        <h3>ENI = <span class="gk">θ</span>1 · I</h3>
+        <div class="ins" id="gENI"></div>
+        <div class="res" id="rENI"></div>
+        <div class="muted" style="font-size:.88rem">Carga la instrucción en el registro I. Es un instante, por eso usa el cable de <b>impulso</b>.</div>
+      </div>
+      <div class="gate">
+        <h3>SRM = <span class="gk">Θ</span>0 · I</h3>
+        <div class="ins" id="gSRM"></div>
+        <div class="res" id="rSRM"></div>
+        <div class="muted" style="font-size:.88rem">Deja abierta la salida de M al bus. Tiene que durar, por eso usa el cable de <b>nivel</b>.</div>
+      </div>
+    </div>
+    <div class="say" id="say"></div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const gk=s=>s.replace(/[Θθ]/g,c=>`<span class="gk">${c}</span>`);
+let f=0, I=1;
+function inp(name,on){return `<span class="in ${on?"on":""}">${gk(name)}</span>`}
+function draw(flash){
+  $("lamps").innerHTML=[0,1,2,3].map(i=>`<div class="lamp ${i===f?"on":""}"><b>B${i}</b><span>${i===f?1:0}</span></div>`).join("");
+  $("cLvl").innerHTML=gk(`Θ${f}`)+" ▬";
+  $("cImp").innerHTML=gk(`θ${f}`)+" ⚡";
+  const eni=f===1&&I===1, srm=f===0&&I===1;
+  $("gENI").innerHTML=inp("θ1",f===1)+" · "+inp("I",I===1);
+  $("gSRM").innerHTML=inp("Θ0",f===0)+" · "+inp("I",I===1);
+  $("rENI").className="res"+(eni?" imp"+(flash?" flash":""):""); $("rENI").textContent=eni?"⚡ sale un pulso: carga I":"no sale nada";
+  $("rSRM").className="res"+(srm?" lvl":""); $("rSRM").textContent=srm?"▬ prendida toda la fase 0":"no sale nada";
+  let s;
+  if(I===0) s="Con I = 0 ninguna de las dos sale, aunque su cable de fase esté prendido: a las dos les falta el cable I.";
+  else if(f===0) s="Fase 0. Está prendido <b>"+gk("Θ0")+"</b>, así que <b>SRM</b> sale y se mantiene toda la fase. ENI no sale: su cable es "+gk("θ1")+" y todavía no llegó.";
+  else if(f===1) s="Fase 1. En el instante en que arrancó, salió el pulsito <b>"+gk("θ1")+"</b> y con I = 1 <b>ENI</b> dio un pulso. SRM se apagó porque "+gk("Θ0")+" se apagó.";
+  else s="Fase "+f+". Ninguna de estas dos compuertas tiene enchufado el cable de esta fase, así que no sale nada.";
+  $("say").innerHTML=s;
+}
+$("tic").onclick=()=>{f=(f+1)%4;draw(true)};
+$("swI").onclick=()=>{I=1-I;const b=$("swI");b.classList.toggle("on",I===1);b.setAttribute("aria-pressed",I===1);b.textContent=I?"I = 1 (ciclo de instrucción)":"I = 0 (no es ciclo de instrucción)";draw(false)};
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")$("tic").click()});
+draw(false);
+</script>
+
+</body></html>

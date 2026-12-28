@@ -122,6 +122,7 @@ Aula Cursado Especial/
 Recursos Extras/
   Teoria/                   apuntes completos y resúmenes
   Finales/                  parciales y finales resueltos
+  Material Propio/<N Tema>/ simuladores y apuntes propios, por tema
   *.pdf                     compilados y práctica suelta
 _Entrada/                   buzón: tirá acá lo nuevo y después se clasifica
 _NoPublicar/                fuera del repo: libros con copyright y originales
@@ -349,6 +350,37 @@ Planificación de 16 semanas.
 - [Ejercicios LogicaCombinacional](Recursos%20Extras/Ejercicios_LogicaCombinacional.pdf)
 - [GuiaPracticaResueltaArquitectura](Recursos%20Extras/GuiaPracticaResueltaArquitectura.pdf)
 - [ranking temas 2019 a 2022](Recursos%20Extras/ranking%20temas%20%202019%20a%202022.pdf)
+
+</details>
+
+<details>
+<summary><b>Simuladores y Apuntes por Tema</b> — _Material interactivo y resúmenes propios_</summary>
+
+- [Cambios de base - guía](Recursos%20Extras/Material%20Propio/01%20Sistemas%20de%20Numeraci%C3%B3n/1%20Cambios%20de%20base%20-%20gu%C3%ADa.pdf)
+- [Poner a 0 y a 1 con biestables D y T](Recursos%20Extras/Material%20Propio/03%20Circuitos%20Secuenciales/1%20Poner%20a%200%20y%20a%201%20con%20biestables%20D%20y%20T.html)
+- [Operador de suma flotante](Recursos%20Extras/Material%20Propio/04%20ALU/1%20Operador%20de%20suma%20flotante.html)
+- [Multiplicador y divisor - introducción](Recursos%20Extras/Material%20Propio/04%20ALU/2%20Multiplicador%20y%20divisor%20-%20introducci%C3%B3n.html)
+- [Multiplicador por suma y desplazamiento](Recursos%20Extras/Material%20Propio/04%20ALU/3%20Multiplicador%20por%20suma%20y%20desplazamiento.html)
+- [Multiplicador celular](Recursos%20Extras/Material%20Propio/04%20ALU/4%20Multiplicador%20celular.html)
+- [Divisor por resta y desplazamiento](Recursos%20Extras/Material%20Propio/04%20ALU/5%20Divisor%20por%20resta%20y%20desplazamiento.html)
+- [Tabla de memoria 2D, 2½D y 3D](Recursos%20Extras/Material%20Propio/05%20Memoria%20Central/1%20Tabla%20de%20memoria%202D%2C%202%C2%BDD%20y%203D.html)
+- [Distribuidor y secuenciador](Recursos%20Extras/Material%20Propio/06%20Unidad%20de%20Control/1%20Distribuidor%20y%20secuenciador.html)
+- [Ecuaciones LEC y SRM](Recursos%20Extras/Material%20Propio/06%20Unidad%20de%20Control/2%20Ecuaciones%20LEC%20y%20SRM.html)
+- [Formato de instrucción - procedimiento](Recursos%20Extras/Material%20Propio/06%20Unidad%20de%20Control/3%20Formato%20de%20instrucci%C3%B3n%20-%20procedimiento.pdf)
+- [Teoría redactada para el parcial](Recursos%20Extras/Material%20Propio/07%20Repaso%202do%20Parcial%20(ALU%2C%20memoria%20y%20UC)/1%20Teor%C3%ADa%20redactada%20para%20el%20parcial.pdf)
+- [Teoría en versión simple](Recursos%20Extras/Material%20Propio/07%20Repaso%202do%20Parcial%20(ALU%2C%20memoria%20y%20UC)/2%20Teor%C3%ADa%20en%20versi%C3%B3n%20simple.pdf)
+- [Respuestas cortas](Recursos%20Extras/Material%20Propio/07%20Repaso%202do%20Parcial%20(ALU%2C%20memoria%20y%20UC)/3%20Respuestas%20cortas.pdf)
+- [Esquema de repaso con palabras clave](Recursos%20Extras/Material%20Propio/07%20Repaso%202do%20Parcial%20(ALU%2C%20memoria%20y%20UC)/4%20Esquema%20de%20repaso%20con%20palabras%20clave.html)
+- [Mapa de lenguaje de máquina](Recursos%20Extras/Material%20Propio/08%20Lenguaje%20de%20M%C3%A1quina/1%20Mapa%20de%20lenguaje%20de%20m%C3%A1quina.html)
+- [Teoría explicada - lenguaje de máquina y 8086](Recursos%20Extras/Material%20Propio/08%20Lenguaje%20de%20M%C3%A1quina/2%20Teor%C3%ADa%20explicada%20-%20lenguaje%20de%20m%C3%A1quina%20y%208086.html)
+- [Cómo resolver el ejercicio](Recursos%20Extras/Material%20Propio/08%20Lenguaje%20de%20M%C3%A1quina/3%20C%C3%B3mo%20resolver%20el%20ejercicio.html)
+- [Ejercicio resuelto - mayor valor](Recursos%20Extras/Material%20Propio/08%20Lenguaje%20de%20M%C3%A1quina/4%20Ejercicio%20resuelto%20-%20mayor%20valor.pdf)
+- [Diagrama interactivo del 8086](Recursos%20Extras/Material%20Propio/09%208086%20y%20Assembler/1%20Diagrama%20interactivo%20del%208086.html)
+- [Simulador de instrucciones](Recursos%20Extras/Material%20Propio/09%208086%20y%20Assembler/2%20Simulador%20de%20instrucciones.html)
+- [Respuestas de examen del 8086](Recursos%20Extras/Material%20Propio/09%208086%20y%20Assembler/3%20Respuestas%20de%20examen%20del%208086.html)
+- [Resumen de instrucciones y saltos](Recursos%20Extras/Material%20Propio/09%208086%20y%20Assembler/4%20Resumen%20de%20instrucciones%20y%20saltos.pdf)
+- [Assembler - chuleta](Recursos%20Extras/Material%20Propio/09%208086%20y%20Assembler/5%20Assembler%20-%20chuleta.pdf)
+- [Assembler - parciales y finales](Recursos%20Extras/Material%20Propio/09%208086%20y%20Assembler/6%20Assembler%20-%20parciales%20y%20finales.html)
 
 </details>
 

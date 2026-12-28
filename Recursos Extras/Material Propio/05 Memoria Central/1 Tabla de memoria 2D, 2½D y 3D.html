@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Tabla de memoria</title></head><body><p style="margin:0;padding:10px 16px;font:14px system-ui,sans-serif"><a style="color:inherit" href="../../../site/secciones/94-material-propio.html">← Volver al aula</a></p>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: hoja de práctica — datos arriba, tabla del parcial en el centro, controles al pie */
+:root{
+  --bg:#eef2f5; --paper:#ffffff; --ink:#1b2836; --muted:#5a6a7b; --line:#9aabbd;
+  --accent:#d0701a; --accent-soft:#fbe4cc; --ok:#2b8a55; --ok-soft:#dcf1e5; --bad:#c0392b; --bad-soft:#f8dcd8;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e141b; --paper:#16202b; --ink:#e2eaf2; --muted:#93a3b5; --line:#3a4d61;
+  --accent:#f09a45; --accent-soft:#3b2814; --ok:#5ac48a; --ok-soft:#173326; --bad:#ef7a6c; --bad-soft:#3a1a17; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e141b; --paper:#16202b; --ink:#e2eaf2; --muted:#93a3b5; --line:#3a4d61;
+  --accent:#f09a45; --accent-soft:#3b2814; --ok:#5ac48a; --ok-soft:#173326; --bad:#ef7a6c; --bad-soft:#3a1a17; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+h1{font-size:1.45rem;margin:0;font-weight:700}
+.sub{color:var(--muted);margin:2px 0 0;font-size:.93rem}
+.tabs{display:flex;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:4px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;color:var(--muted);font:600 .9rem var(--sans);padding:8px 14px;border-radius:7px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card h2{margin:0;font-size:1.05rem}
+.card p{margin:0}
+.muted{color:var(--muted);font-size:.9rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center;vertical-align:middle}
+thead th{background:var(--bg);font-size:.82rem;font-weight:600}
+tbody th{background:var(--bg);font-size:.88rem;white-space:nowrap}
+td.f{font:400 .82rem var(--mono);white-space:nowrap}
+td.f b{color:var(--accent)}
+td.zero{color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 .85rem var(--mono);background:var(--bg);border-radius:999px;padding:4px 10px}
+.tips{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:600 .9rem var(--sans);padding:9px 14px;border-radius:8px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.prompt{font-size:1.05rem;font-weight:600}
+.prompt .num{font-family:var(--mono);color:var(--accent)}
+.data{display:flex;flex-wrap:wrap;gap:12px}
+.field{display:flex;flex-direction:column;gap:3px}
+.field label{font-size:.8rem;color:var(--muted);font-weight:600}
+input.cell{width:118px;font:500 .9rem var(--mono);padding:6px 6px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);text-align:center}
+input.cell:focus{outline:none;border-color:var(--accent)}
+input.cell.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.cell.bad{border-color:var(--bad);background:var(--bad-soft)}
+input.cell.given{border-style:dashed;background:var(--accent-soft);font-weight:600}
+.hintf{display:block;font:400 .72rem var(--mono);color:var(--muted);margin-top:3px;white-space:nowrap}
+.score{font-weight:600}
+.score.ok{color:var(--ok)} .score.bad{color:var(--bad)}
+.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:.92rem}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Tabla de memoria</h1>
+      <p class="sub">Organizaciones 2D, 2½D y 3D con las fórmulas de la cátedra.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button id="tabF" role="tab" aria-selected="true">Fórmulas</button>
+      <button id="tabM" role="tab" aria-selected="false">Practicar fórmulas</button>
+      <button id="tabD" role="tab" aria-selected="false">Practicar: directo</button>
+      <button id="tabR" role="tab" aria-selected="false">Practicar: tipo parcial</button>
+    </div>
+  </header>
+  <main id="view"></main>
+</div>
+
+<script>
+const fmt=n=>Number(n).toLocaleString("es-AR");
+const parse=s=>{const t=String(s).replace(/[.\s]/g,"").replace(",",".");return t===""?NaN:Number(t)};
+const COLS=[["deco","Decodificadores"],["pm","Puntos de memoria"],["lec","Lectura"],["esc","Escritura"],["tot","Totales"]];
+const ROWS=[["d2","Mem. 2D"],["d25","Mem. 2½D"],["d3","Mem. 3D"]];
+const F={
+ d2:{decoA:"T",decoE:"T × RS",pmA:"PM × 3",pmE:"PM × 8",lecA:"m",lecE:"2 × m",escA:"0",escE:"0",totA:"suma AND",totE:"suma Entradas"},
+ d25:{decoA:"2^RS₁ + 2^RS₂",decoE:"2^RS₁×RS₁ + 2^RS₂×RS₂",pmA:"PM × 3",pmE:"PM × 8",lecA:"(2^c + 1) × m",lecE:"2 × Lect. AND",escA:"2^c",escE:"2 × 2^c",totA:"suma AND",totE:"suma Entradas"},
+ d3:{decoA:"2^RS₁ + 2^RS₂",decoE:"2^RS₁×RS₁ + 2^RS₂×RS₂",pmA:"PM × 3",pmE:"PM × 11",lecA:"m",lecE:"2 × m",escA:"0",escE:"0",totA:"suma AND",totE:"suma Entradas"}
+};
+const KEYS=["decoA","decoE","pmA","pmE","lecA","lecE","escA","escE","totA","totE"];
+
+function solve(T,m){
+  const RS=Math.round(Math.log2(T)), r1=Math.floor(RS/2), r2=RS-r1, c=r1, PM=m*T;
+  const dA=2**r1+2**r2, dE=2**r1*r1+2**r2*r2;
+  const v={
+    d2:{decoA:T,decoE:T*RS,pmA:PM*3,pmE:PM*8,lecA:m,lecE:2*m,escA:0,escE:0},
+    d25:{decoA:dA,decoE:dE,pmA:PM*3,pmE:PM*8,lecA:(2**c+1)*m,lecE:2*(2**c+1)*m,escA:2**c,escE:2*2**c},
+    d3:{decoA:dA,decoE:dE,pmA:PM*3,pmE:PM*11,lecA:m,lecE:2*m,escA:0,escE:0}
+  };
+  for(const r in v){const x=v[r];x.totA=x.decoA+x.pmA+x.lecA+x.escA;x.totE=x.decoE+x.pmE+x.lecE+x.escE;}
+  return {T,m,RS,r1,r2,c,PM,v};
+}
+function head(){
+  return `<thead><tr><th rowspan="2"></th>${COLS.map(c=>`<th colspan="2">${c[1]}</th>`).join("")}</tr>
+  <tr>${COLS.map(()=>`<th>AND</th><th>Entradas</th>`).join("")}</tr></thead>`;
+}
+
+// ---------- Fórmulas ----------
+let showEx=false;
+function viewF(){
+  const S=solve(8192,16);
+  const body=ROWS.map(([r,name])=>`<tr><th>${name}</th>${KEYS.map(k=>{
+    const f=F[r][k]; const z=f==="0";
+    const fh=f.replace("× 11","× <b>11</b>");
+    return `<td class="f ${z?"zero":""}">${fh}${showEx?`<span class="hintf">= ${fmt(S.v[r][k])}</span>`:""}</td>`}).join("")}</tr>`).join("");
+  $("view").innerHTML=`
+  <div class="card">
+    <h2>Primero, los datos</h2>
+    <div class="legend">
+      <span class="chip">T = cantidad de palabras</span><span class="chip">m = bits de la palabra</span>
+      <span class="chip">RS = log₂(T)</span><span class="chip">PM = m × T</span>
+      <span class="chip">RS₁, RS₂ = RS partido en 2</span><span class="chip">c = el más chico de RS₁ y RS₂</span>
+    </div>
+    <ul class="tips">
+      <li><b>T (tamaño de memoria):</b> cuántas palabras tiene la memoria.</li>
+      <li><b>m:</b> cuántos bits tiene cada palabra.</li>
+      <li><b>RS (registro de selección):</b> cuántos bits hacen falta para escribir la dirección de una palabra. Con RS bits se cuentan 2^RS direcciones, por eso RS = log₂(T).</li>
+      <li><b>PM (puntos de memoria):</b> cuántas celdas (biestables) hay en total, una por cada bit guardado: m × T.</li>
+      <li><b>RS₁ y RS₂:</b> en 3D y 2½D el decodificador se parte en dos, uno para filas y otro para columnas, y los bits de RS se reparten entre los dos.</li>
+      <li><b>c:</b> los bits del decodificador de columnas, que es el más chico de los dos.</li>
+    </ul>
+    ${showEx?`<p class="muted">Ejemplo: T = 8192, m = 16 → RS = 13, PM = 131.072, RS₁ = 6, RS₂ = 7, c = 6.</p>`:""}
+  </div>
+  <div class="card">
+    <h2>La tabla con su fórmula en cada casillero</h2>
+    <div class="scroll"><table>${head()}<tbody>${body}</tbody></table></div>
+    <div class="btns"><button class="btn ghost" id="ex">${showEx?"Ocultar el ejemplo":"Ver con un ejemplo (8192 palabras de 16 bits)"}</button></div>
+  </div>
+  <div class="card">
+    <h2>Para acordarte</h2>
+    <ul class="tips">
+      <li><b>2½D</b> copia el <b>decodificador</b> del 3D y los <b>puntos de memoria</b> del 2D. Solo cambian lectura y escritura.</li>
+      <li><b>Puntos de memoria:</b> AND siempre PM × 3. Entradas PM × 8, salvo <b>3D, que es × 11</b> (el punto 3D tiene una selección más).</li>
+      <li><b>Escritura</b> solo existe en 2½D. En 2D y 3D va 0.</li>
+      <li><b>Lectura</b> en 2D y 3D es m AND (una por bit de la palabra) con 2 entradas cada una.</li>
+      <li>Si RS es impar, el decodificador de <b>columna</b> se queda con la parte más chica: esa es c.</li>
+    </ul>
+  </div>`;
+  $("ex").onclick=()=>{showEx=!showEx;viewF()};
+}
+
+// ---------- Práctica ----------
+let P=null, mode="D", showHints=false, checked=false;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function newDirect(){const RS=pick([8,9,10,11,12,13,14,15,16]);P={S:solve(2**RS,pick([4,8,12,16,24,32])),given:{}};checked=false}
+function newReverse(){
+  const RS=pick([16,17,18,19,20,21,22,24]); const S=solve(2**RS,pick([8,12,16,17,24,32]));
+  const given={};
+  given["d2."+pick(["pmA","pmE"])]=1;
+  given["d25."+pick(["escA","escE"])]=1;
+  given["d3.decoA"]=1;
+  P={S,given};checked=false;
+}
+function viewP(){
+  const S=P.S, rev=mode==="R";
+  const dataFields=[["T","Tamaño de memoria T (palabras)",S.T,rev],["m","Tamaño de palabra m (bits)",S.m,rev],["RS","RS",S.RS,true],["PM","PM",S.PM,true],["r1","RS₁",S.r1,true],["r2","RS₂",S.r2,true],["c","c",S.c,true]].filter(f=>f[3]);
+  const prompt=rev
+    ? `<p class="prompt">Con los casilleros que ya están cargados (naranja), deducí el tamaño de la memoria y de la palabra, y completá el resto.</p>
+       <ol class="steps"><li>Escritura de 2½D → despejá c.</li><li>Deco AND de 3D → RS₁ y RS₂ → RS → T = 2^RS.</li><li>Puntos de memoria de 2D → PM → m = PM ÷ T.</li><li>Con todo eso, completá la tabla.</li></ol>`
+    : `<p class="prompt">Memoria de <span class="num">${fmt(S.T)}</span> palabras de <span class="num">${S.m}</span> bits</p>`;
+  const body=ROWS.map(([r,name])=>`<tr><th>${name}</th>${KEYS.map(k=>{
+    const id=r+"."+k, g=P.given[id];
+    return `<td><input class="cell ${g?"given":""}" id="i-${id}" inputmode="numeric" ${g?`value="${fmt(S.v[r][k])}" readonly`:""} aria-label="${name} ${k}">${showHints?`<span class="hintf">${F[r][k]}</span>`:""}</td>`}).join("")}</tr>`).join("");
+  $("view").innerHTML=`
+  <div class="card">${prompt}
+    <div class="data">${dataFields.map(([k,l])=>`<div class="field"><label for="i-dat.${k}">${l}</label><input class="cell" id="i-dat.${k}" inputmode="numeric"></div>`).join("")}</div>
+  </div>
+  <div class="card">
+    <div class="scroll"><table>${head()}<tbody>${body}</tbody></table></div>
+    <p class="muted">Podés escribir los números con o sin puntos (131072 o 131.072).</p>
+    <div class="btns">
+      <button class="btn" id="chk">Corregir</button>
+      <button class="btn ghost" id="hint">${showHints?"Ocultar fórmulas":"Mostrar fórmulas"}</button>
+      <button class="btn ghost" id="sol">Ver solución</button>
+      <button class="btn ghost" id="new">Nuevo ejercicio</button>
+    </div>
+    <p class="score" id="score"></p>
+  </div>`;
+  $("chk").onclick=check; $("new").onclick=()=>{mode==="R"?newReverse():newDirect();viewP()};
+  $("hint").onclick=()=>{const vals=snapshot();showHints=!showHints;viewP();restore(vals)};
+  $("sol").onclick=()=>{fillSolution();check()};
+}
+function allTargets(){
+  const S=P.S, t=[];
+  [["T",S.T],["m",S.m],["RS",S.RS],["PM",S.PM],["r1",S.r1],["r2",S.r2],["c",S.c]].forEach(([k,v])=>t.push(["dat."+k,v]));
+  ROWS.forEach(([r])=>KEYS.forEach(k=>t.push([r+"."+k,S.v[r][k]])));
+  return t.filter(([id])=>document.getElementById("i-"+id));
+}
+function snapshot(){const o={};document.querySelectorAll("input.cell").forEach(i=>o[i.id]=i.value);return o}
+function restore(o){for(const id in o){const el=document.getElementById(id);if(el&&!el.readOnly)el.value=o[id]}}
+function check(){
+  let ok=0,tot=0;
+  allTargets().forEach(([id,v])=>{
+    const el=document.getElementById("i-"+id); if(el.readOnly) return;
+    tot++; el.classList.remove("ok","bad");
+    if(el.value.trim()==="") return;
+    const good=parse(el.value)===v; el.classList.add(good?"ok":"bad"); if(good) ok++;
+  });
+  const s=$("score"); s.textContent=`${ok} de ${tot} casilleros bien`+(ok===tot?" ✓ ¡Perfecto!":"");
+  s.className="score "+(ok===tot?"ok":"bad");
+}
+function fillSolution(){allTargets().forEach(([id,v])=>{const el=document.getElementById("i-"+id);if(!el.readOnly)el.value=id.startsWith("dat.")&&v<100000?v:fmt(v)})}
+
+// ---------- Practicar fórmulas ----------
+function norm(s){return String(s).toLowerCase().replace(/\s+/g,"").replace(/[×x·]/g,"*").replace(/₁/g,"1").replace(/₂/g,"2").replace(/\*\*/g,"^").replace(/[–−]/g,"-").replace(/\./g,"")}
+function splitTop(s,ch){const out=[];let d=0,cur="";for(const k of s){if(k==="(")d++;if(k===")")d--;if(k===ch&&d===0){out.push(cur);cur=""}else cur+=k}out.push(cur);return out}
+function wrapped(s){if(s[0]!=="("||s[s.length-1]!==")")return false;let d=0;for(let i=0;i<s.length;i++){if(s[i]==="(")d++;if(s[i]===")")d--;if(d===0&&i<s.length-1)return false}return true}
+function canon(s){s=norm(s);while(s&&wrapped(s))s=s.slice(1,-1);
+  return splitTop(s,"+").map(t=>splitTop(t,"*").map(f=>wrapped(f)?"("+canon(f)+")":f).sort().join("*")).sort().join("+")}
+const L2=["2*m","2*lecand","2*lectand","2*lectura","2*lec"];
+const ZERO=["0","-"];
+const ACC={
+ d2:{decoA:["t"],decoE:["t*rs"],pmA:["pm*3"],pmE:["pm*8"],lecA:["m"],lecE:L2,escA:ZERO,escE:ZERO},
+ d25:{decoA:["2^rs1+2^rs2"],decoE:["2^rs1*rs1+2^rs2*rs2"],pmA:["pm*3"],pmE:["pm*8"],lecA:["(2^c+1)*m"],lecE:["2*lecand","2*lectand","2*lectura","2*lec","2*(2^c+1)*m"],escA:["2^c"],escE:["2*2^c","2*escand","2*esc","2*escritura","2^(c+1)"]},
+ d3:{decoA:["2^rs1+2^rs2"],decoE:["2^rs1*rs1+2^rs2*rs2"],pmA:["pm*3"],pmE:["pm*11"],lecA:["m"],lecE:L2,escA:ZERO,escE:ZERO}
+};
+function okFormula(r,k,v){
+  const n0=norm(v);
+  if(k==="totA"||k==="totE"){return n0.includes("sum")||n0.includes("+")}
+  const two=/(2|dos)/.test(n0);
+  if(k==="lecE"&&two&&n0.includes("lec"))return true;
+  if(k==="escE"&&r==="d25"&&two&&n0.includes("esc"))return true;
+  const c=canon(v);return ACC[r][k].some(a=>canon(a)===c);
+}
+const DAT=[["RS","RS","log₂(T)"],["PM","PM","T × m"],["RS1","RS₁","RS / 2 (el más chico)"],["RS2","RS₂","RS − RS₁"],["c","c","el menor de RS₁ y RS₂"]];
+function okDato(k,v){const n=norm(v).replace(/[()]/g,"");
+  if(k==="RS")return ["log2t","log_2t","logt","log2det"].includes(n)||n==="t=2^rs"||n==="2^rs=t";
+  if(k==="PM")return canon(v)===canon("t*m");
+  if(k==="RS1")return n.includes("rs/2")||n==="rs-rs2";
+  if(k==="RS2")return n.includes("rs/2")||n==="rs-rs1";
+  if(k==="c")return n.includes("min")||n.includes("menor")||n.includes("chico")||n==="rs1";
+}
+let showAns=false;
+function viewM(){
+  const vals=document.querySelectorAll("input.fx").length?snapshot():{};
+  const body=ROWS.map(([r,name])=>`<tr><th>${name}</th>${KEYS.map(k=>`<td><input class="cell fx" style="width:150px;font-size:.82rem" id="i-fx.${r}.${k}" autocomplete="off" spellcheck="false" aria-label="${name} ${k}">${showAns?`<span class="hintf">${F[r][k]}</span>`:""}</td>`).join("")}</tr>`).join("");
+  $("view").innerHTML=`
+  <div class="card">
+    <p class="prompt">Escribí la fórmula de cada casillero, de memoria.</p>
+    <div class="legend">
+      <span class="chip">T</span><span class="chip">m</span><span class="chip">RS</span><span class="chip">PM</span><span class="chip">RS1</span><span class="chip">RS2</span><span class="chip">c</span>
+    </div>
+    <p class="muted">Escribilas como te salga: <b>PM*3</b> o <b>PM x 3</b> o <b>3*PM</b>, <b>2^RS1 + 2^RS2</b>, <b>(2^c+1)*m</b>, <b>2*LecAND</b>. Donde va cero, poné <b>0</b>. En los totales alcanza con <b>suma</b>.</p>
+  </div>
+  <div class="card">
+    <p class="prompt">1. Los datos: ¿cómo se calcula cada uno? (T y m te los dan)</p>
+    <div class="scroll"><table><thead><tr>${DAT.map(d=>`<th>${d[1]}</th>`).join("")}</tr></thead><tbody><tr>${DAT.map(d=>`<td><input class="cell fx" style="width:150px;font-size:.82rem" id="i-fx.dat.${d[0]}" autocomplete="off" spellcheck="false" aria-label="${d[1]}">${showAns?`<span class="hintf">${d[2]}</span>`:""}</td>`).join("")}</tr></tbody></table></div>
+    <p class="prompt" style="margin-top:18px">2. La tabla</p>
+    <div class="scroll"><table>${head()}<tbody>${body}</tbody></table></div>
+    <div class="btns">
+      <button class="btn" id="chkM">Corregir</button>
+      <button class="btn ghost" id="ansM">${showAns?"Ocultar respuestas":"Ver respuestas"}</button>
+      <button class="btn ghost" id="clrM">Borrar todo</button>
+    </div>
+    <p class="score" id="score"></p>
+  </div>`;
+  restore(vals);
+  $("chkM").onclick=()=>{let ok=0,tot=0;DAT.forEach(([k])=>{const el=$("i-fx.dat."+k);tot++;el.classList.remove("ok","bad");if(el.value.trim()==="")return;const g=okDato(k,el.value);el.classList.add(g?"ok":"bad");if(g)ok++});ROWS.forEach(([r])=>KEYS.forEach(k=>{const el=$("i-fx."+r+"."+k);tot++;el.classList.remove("ok","bad");if(el.value.trim()==="")return;const g=okFormula(r,k,el.value);el.classList.add(g?"ok":"bad");if(g)ok++}));
+    const s=$("score");s.textContent=`${ok} de ${tot} fórmulas bien`+(ok===tot?" ✓ ¡Perfecto!":"");s.className="score "+(ok===tot?"ok":"bad")};
+  $("ansM").onclick=()=>{showAns=!showAns;viewM()};
+  $("clrM").onclick=()=>{document.querySelectorAll("input.fx").forEach(i=>{i.value="";i.classList.remove("ok","bad")});$("score").textContent=""};
+}
+
+const $=id=>document.getElementById(id);
+function setTab(t){
+  ["F","M","D","R"].forEach(x=>$("tab"+x).setAttribute("aria-selected",x===t));
+  if(t==="F"){viewF();return}
+  if(t==="M"){viewM();return}
+  if(mode!==t||!P){mode=t;t==="R"?newReverse():newDirect()}
+  viewP();
+}
+$("tabF").onclick=()=>setTab("F"); $("tabM").onclick=()=>setTab("M"); $("tabD").onclick=()=>setTab("D"); $("tabR").onclick=()=>setTab("R");
+viewF();
+</script>
+
+</body></html>

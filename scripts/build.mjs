@@ -95,6 +95,11 @@ const ICONOS = {
 <path d="M7.9 16.8l1.3 1.3 2.4-2.6" ${TRAZO}/>
 <path d="M14.2 11.2h2.9M14.2 16.6h2.9" ${TRAZO}/>
 </svg>`,
+  /* Página para usar en el navegador (diagramas, simuladores, apuntes). */
+  pagina: `<svg viewBox="0 0 24 24" aria-hidden="true">
+<rect x="3" y="4.5" width="18" height="15" rx="2" ${TRAZO}/>
+<path d="M3 9h18M6 6.8h.01M8.6 6.8h.01M9.8 12l-2 2.2 2 2.2M14.2 12l2 2.2-2 2.2" ${TRAZO}/>
+</svg>`,
   otro: hoja(''),
 };
 
@@ -119,6 +124,7 @@ function matizDeItem(item) {
   if (item.tipo === 'docx') return 214;
   if (item.tipo === 'xlsx') return 152;
   if (item.tipo === 'imagen') return 276;
+  if (item.tipo === 'pagina') return 186;
   return 220;
 }
 
@@ -1101,7 +1107,9 @@ function fila(item, subida, indice) {
     : esCuestionario
       ? `<span>${esc(String(item.preguntas))} preguntas</span><span class="accion">→</span>`
       : [
-          item.ext ? `<span>${esc(item.ext.toUpperCase())}</span>` : '',
+          item.ext
+            ? `<span>${item.tipo === 'pagina' ? 'Web' : esc(item.ext.toUpperCase())}</span>`
+            : '',
           item.bytes ? `<span class="tam">${esc(tamanoLegible(item.bytes))}</span>` : '',
           `<span class="accion">${descarga ? '↓' : '→'}</span>`,
         ]

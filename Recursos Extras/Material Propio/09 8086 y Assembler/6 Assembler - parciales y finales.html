@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assembler 8086: parciales y finales</title><style>
+:root{--bg:#eef1f6;--sup:#fff;--elev:#f7f9fc;--ink:#141a24;--mut:#5a6779;--line:#d9e0ea;--acc:#0b7f93;--code:#101722;--codeink:#e4ebf5;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#070a11;--sup:#0e131d;--elev:#141b28;--ink:#e8edf5;--mut:#8a97ad;--line:#1f2937;--acc:#45cfe4;--code:#0a0f18;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI Variable Text","Segoe UI",-apple-system,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 18px 80px}
+.volver{color:var(--acc);text-decoration:none;font-size:14px}
+h1,h2,h3{font-family:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;line-height:1.2}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);margin:14px 0 8px}h2{font-size:1.45rem;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:1.15rem;margin:30px 0 8px}h4{margin:26px 0 6px;color:var(--acc)}
+.intro{color:var(--mut);max-width:65ch}
+nav.ind{background:var(--sup);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:22px 0}
+nav.ind a{display:block;color:var(--ink);text-decoration:none;padding:3px 0}nav.ind a:hover{color:var(--acc)}nav.ind .s{padding-left:18px;font-size:15px;color:var(--mut)}
+blockquote{margin:14px 0;padding:10px 18px;background:var(--sup);border-left:3px solid var(--acc);border-radius:0 10px 10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--sup)}.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+th,td{padding:7px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--elev);font-size:13px;color:var(--mut)}tr:last-child td{border-bottom:0}
+code{font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;font-size:.88em;background:var(--elev);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre{position:relative;background:var(--code);color:var(--codeink);border-radius:10px;padding:16px;overflow-x:auto;font-size:14px;line-height:1.5}
+pre code{background:none;border:0;padding:0;color:inherit;font-size:1em}
+li>p{margin:3px 0}
+details{background:var(--sup);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:12px 0}
+summary{cursor:pointer;padding:13px 0;font-weight:600}details[open]{padding-bottom:12px}
+.copiar{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--elev);color:var(--ink);border-radius:8px;padding:5px 12px;cursor:pointer}
+figure{margin:16px 0}figure img{max-width:100%;border-radius:10px;border:1px solid var(--line);background:#fff}
+a{color:var(--acc)}
+@media print{details>*{display:block}.volver,.copiar{display:none}}
+</style></head><body><main>
+<a class="volver" href="../../../site/secciones/94-material-propio.html">← Volver al aula</a>
+<h1>Assembler 8086: parciales y finales</h1><p class="intro">Consignas de parciales y finales. Tocá una para ver una solución para emu8086, sin librerías. Son soluciones de un estudiante, no de la cátedra: intentá resolverla antes de mirar.</p>
+<nav class="ind" aria-label="Índice"><a class="" href="#parcial-4-de-la-guía">Parcial 4 (de la guía)</a><a class="" href="#parciales-y-finales-fotos">Parciales y finales</a><a class="" href="#finales-extra-de-la-guía">Finales extra (de la guía)</a><a class="" href="#mesas-2026-finales-de-este-año">Finales 2026</a><a class="" href="#desafío-final-extra">Desafío extra</a><a class="" href="#mi-parcial-09-12-2026">Tercer parcial, 09-12-2026</a></nav>
+<h2 id="parcial-4-de-la-guía">Parcial 4 (de la guía)</h2>
+<details><summary>Contar los elementos con ceros en los bits 0, 1, 4 y 5 (máscara)</summary><pre><code class="language-asm">org 100h
+
+mov cx, 8
+mov si, 0
+mov bl, 0
+mov dl, 0
+
+repetir:
+    mov bl, vec[si]
+    test bl, 00110011b
+    jz contar:
+    volver:
+        inc si
+        loop repetir
+
+mov bl, dl
+
+mov dx, offset mensaje
+mov ah, 09h
+int 21h
+
+mov dl, bl
+add dl, 30h
+mov ah, 02h
+int 21h
+
+mov ah, 4ch
+int 21h
+
+contar:
+    inc dl
+    jmp volver
+
+mensaje db &#39;Cumplen: $&#39;
+vec db 0Ch, 4Dh, 44h, 40h, 0C4h, 55h, 32h, 80h</code></pre><button class="copiar" type="button">Copiar código</button></details>
+<details><summary>Leer dos números: mostrar el mayor y si es múltiplo del menor</summary><pre><code class="language-asm">org 100h
+
+mov cx, 1
+mov bx, 10   
+
+mov ah, 09h
+mov dx, offset ingreso1
+int 21h
+mov dx, 0
+
+leer:
+    mov ah, 01h
+    int 21h
+    cmp al, 13
+    je salir
+    sub al, 30h
+    mov ah, 0
+    push ax
+    
+    mov ax, dx
+    mul bl
+    pop dx
+    add dx, ax
+    
+    jmp leer
+
+salir:
+    push dx
+    cmp cx, 0
+    je comparar
+    dec cx
+    mov ah, 09h
+    mov dx, offset ingreso2
+    int 21h
+    mov dx, 0
+    jmp leer
+    
+comparar:
+    pop si
+    pop di
+    cmp si, di
+    je iguales
+    ja mostrarsi
+    jb mostrardi
+    
+iguales:
+    mov ah, 09h
+    mov dx, offset msgiguales
+    int 21h
+    jmp fin
+
+mostrarsi:
+    mov dx, 0
+    mov ax, si
+    mov bx, di
+    div bx
+    mov bp, dx
+    
+    mov ah, 09h
+    mov dx, offset mayor
+    int 21h
+    mov ax, 0
+    mov ax, si
+    mov bx, 10
+    cifras1:
+        mov dx, 0
+        div bx
+        push dx
+        inc cx
+        cmp ax, 0
+        je imprimir
+        jmp cifras1
+        
+mostrardi:
+    mov dx, 0
+    mov ax, di
+    mov bx, si
+    div bx
+    mov bp, dx
+    
+    mov ah, 09h
+    mov dx, offset mayor
+    int 21h
+    mov ax, 0
+    mov ax, di
+    mov bx, 10
+    cifras2:
+        mov dx, 0
+        div bx
+        push dx
+        inc cx
+        cmp ax, 0
+        je imprimir
+        jmp cifras2
+        
+imprimir:
+    mov dx, 0
+    mov ah, 02h
+    pop dx
+    add dx, 30h
+    int 21h
+    loop imprimir
+
+multiplo:
+    cmp bp, 0
+    je imprimirmultiplo
+    jne imprimirnomultiplo
+
+imprimirmultiplo:
+    mov dx, offset esmultiplo
+    mov ah, 09h
+    int 21h
+    jmp fin
+
+imprimirnomultiplo:
+    mov dx, offset noesmultiplo
+    mov ah, 09h
+    int 21h
+    jmp fin     
+    
+fin:
+    mov ah, 4ch
+    int 21h
+
+ingreso1 db &#39;Ingrese el primer numero: $&#39;
+ingreso2 db 13, 10, &#39;Ingrese el segundo numero: $&#39;
+msgiguales db 13, 10, &#39;Ambos numeros son iguales por lo tanto son multiplos$&#39;
+mayor db 13, 10, &#39;El mayor es: $&#39;
+esmultiplo db 13, 10, &#39;Es multiplo del menor$&#39;
+noesmultiplo db 13, 10, &#39;No es multiplo del menor$&#39;</code></pre><button class="copiar" type="button">Copiar código</button></details>
+<p><strong>Para practicar (sin resolver):</strong></p><ul><li>Sumar los elementos mayores a 2 y mostrar los mayores a 3</li></ul>
+<h2 id="parciales-y-finales-fotos">Parciales y finales</h2>
+<details><summary>Coincidencias: un carácter y una cadena; al presionar Enter, cuántas veces aparece</summary><pre><code class="language-asm">org 100h
+
+mov ah, 09h
+mov dx, offset msgcaracter
+int 21h
+mov ah, 01h
+int 21h
+mov bl, al
+mov si, 0
+mov di, 0
+mov cx, 0
+
+mov ah, 09h
+mov dx, offset msgcadena
+int 21h
+
+cadena1:
+    mov ah, 01h
+    int 21h
+    cmp al, 13
+    je comparar
+    mov cadena[si], al
+    inc si
+    jmp cadena1
+    
+comparar:
+    cmp si, 0
+    je imprimir
+    dec si
+    mov al, cadena[si]
+    cmp al, bl
+    je contar
+    jmp comparar
+
+imprimir:
+    mov dx, offset msgaparece
+    mov ah, 09h
+    int 21h 
+    cmp di, 9
+    ja cifras
+    mov dx, di
+    add dx, 30h
+    mov ah, 02h
+    int 21h         
+
+fin: 
+    mov ah, 4ch
+    int 21h
+
+contar: 
+    inc di
+    jmp comparar
+
+cifras:
+    mov ax, di
+    separar:
+        mov bx, 10
+        mov dx, 0
+        div bx
+        push dx
+        inc cx    
+        cmp ax, 0
+        je imprimir2
+        jmp separar    
+    
+imprimir2:
+    mov ax, 0
+    mov dx, 0
+    mov ah, 02h
+    repetir:
+        pop dx
+        add dx,30h
+        int 21h
+        loop repetir
+jmp fin             
+      
+cadena db 30 dup(&#39;$&#39;)
+msgcaracter db 13, 10, &#39;ingrese un caracter: $&#39;
+msgcadena db 13, 10, &#39;ingrese una cadena de caracteres y luego enter: $&#39;
+msgaparece db 13, 10, &#39;veces que aparece el caracter: $&#39;</code></pre><button class="copiar" type="button">Copiar código</button></details>
+<details><summary>Cadena binaria: guardarla y armar otro vector con F por cada 0 y V por cada 1; mostrar el resultado</summary><pre><code class="language-asm">org 100h
+
+mov dx, offset msgcadena  
+mov ah, 09h
+int 21h
+mov si, 0
+
+mov dx, 0
+mov ah, 01h
+ingresar:
+    int 21h
+    cmp al, 13
+    je convertir
+    sub al, 30h
+    mov veccadena[si], al
+    inc si
+    jmp ingresar
+        
+convertir:
+    mov cx, si
+    mov si, 0
+    mov ax, 0
+    repetir:
+        mov al, veccadena[si]
+        cmp ax, 0
+        je caso0
+        jne caso1
+        volver:
+            loop repetir
+
+mov dx, offset msgresultado
+mov ah, 09h
+int 21h
+mov dx, 0
+mov ax, 0
+mov cx, si
+mov si, 0
+mov ah, 02h        
+imprimir:
+    mov dl, vecresultado[si]
+    int 21h
+    inc si
+    loop imprimir
+            
+mov ah, 4ch
+int 21h
+
+caso0:
+    mov vecresultado[si], &#39;F&#39;
+    inc si
+    jmp volver
+
+caso1:
+    mov vecresultado[si], &#39;V&#39;
+    inc si
+    jmp volver
+
+msgcadena db &#39;Ingrese una cadena binaria: $&#39;
+msgresultado db 13, 10, &#39;Resultado: $&#39;
+veccadena db 30 dup(&#39;$&#39;)
+vecresultado db 30 dup(&#39;$&#39;)</code></pre><button class="copiar" type="button">Copiar código</button></details>
+<details><summary>Invertir una cadena terminada en <code>$</code> en otro vector y mostrarla (final 27-02-2025)</summary><pre><code class="language-asm">org 100h
+
+mov si, 0
+mov cx, 0
+
+contar:
+    mov al, veccadena[si]
+    cmp al, &#39;$&#39;
+    je invertir
+    inc si
+    jmp contar
+
+invertir:
+    mov cx, si
+    mov di, si
+    dec di
+    mov si, 0
+    repetir:
+        mov al, veccadena[di]
+        mov vecresultado[si], al
+        inc si
+        dec di
+        loop repetir
+ 
+mov ah, 09h
+mov dx, offset msgresultado
+int 21h
+mov cx, si
+mov si, 0
+mov dx, 0
+mov ah, 02h
+imprimir:
+    mov dl, vecresultado[si]
+    int 21h
+    inc si
+    loop imprimir
+
+mov ah, 4ch
+int 21h    
+        
+veccadena db &#39;hola mundo$&#39;
+vecresultado db 30 dup(&#39;$&#39;)
+msgresultado db &#39;resultado: $&#39;</code></pre><button class="copiar" type="button">Copiar código</button></details>
+<details><summary>10 dígitos por teclado: mostrar el máximo, la cantidad de pares y la suma</summary><pre><code class="language-asm">org 100h
+
+mov dx, offset msgingreso
+mov ah, 09h
+int 21h
+
+mov bl, 0 ;mayor
+mov bh, 0 ;pares
+mov di, 0 ;suma
+mov cx, 10
+mov dl, 2
+ingresar:
+    mov ah, 01h
+    int 21h
+    sub al, 30h
+    mov ah, 0
+    add di, ax
+    cmp bl, al
+    jb mayor
+    volver1:
+        div dl
+        cmp ah, 0
+        je contar
+        volver2:
+            loop ingresar
+mov ah, 09h
+mov dx, offset msgmaximo
+int 21h
+mov dl, bl
+add dl, 30h
+mov ah, 02h
+int 21h            
+        
+mov ah, 09h
+mov dx, offset msgpares
+int 21h
+mov dl, bh
+add dl, 30h
+mov ah, 02h
+int 21h      
+
+mov ah, 09h
+mov dx, offset msgsuma
+int 21h
+mov ax, 0
+mov ax, di
+mov bx, 10
+mov cx, 0  
+cifras:
+    mov dx, 0
+    div bx
+    push dx
+    inc cx
+    cmp ax, 0
+    je mostrar
+    jmp cifras
+
+mostrar:
+    mov dx, 0
+    pop dx
+    add dl, 30h
+    mov ah, 02h
+    int 21h
+    loop mostrar
+
+fin:
+    mov ah, 4ch
+    int 21h
+
+msgingreso db &#39;Ingrese una cadena de 10 numeros: $&#39;
+msgmaximo db 13, 10, &#39;Maximo: $&#39;
+msgpares db 13, 10, &#39;Pares: $&#39;
+msgsuma db 13, 10, &#39;Suma: $&#39;
+    
+mayor:
+    mov bl, al
+    jmp volver1 
+    
+contar:
+    inc bh
+    jmp volver2</code></pre><button class="copiar" type="button">Copiar código</button></details>
+<p><strong>Para practicar (sin resolver):</strong></p><ul><li>Separar 10 caracteres: los dígitos en un vector, el resto en otro; mostrar el de dígitos</li><li>Tabla de multiplicar del número ingresado, del 1 al 10</li><li>5 números de dos dígitos y un objetivo: sumar los que no son iguales al objetivo</li><li>Multiplicación en Abacus por el método de Meinadier (vectores AC-MC y B en binario)</li></ul>
+<h2 id="finales-extra-de-la-guía">Finales extra (de la guía)</h2>
+<p><strong>Para practicar (sin resolver):</strong></p><ul><li>Pasar las vocales de una cadena a mayúscula</li><li>Recorrer un vector de caracteres y mostrar los que son dígitos, como número</li><li>Comparar dos vectores y decir si son iguales</li></ul>
+<h2 id="mesas-2026-finales-de-este-año">Finales 2026</h2>
+<details><summary>Palíndromo: cadena sin espacios por teclado, de largo variable; decir si se lee igual al derecho y al revés (ej.: radar)</summary><pre><code class="language-asm">org 100h
+
+mov ah, 09h
+mov dx, offset msgingreso
+int 21h
+mov bx, 2
+mov si, 0 
+mov ah, 01h
+ingresar:
+    int 21h
+    cmp al, 13
+    je comparar
+    mov cadena[si], al
+    inc si
+    jmp ingresar
+
+comparar:
+    mov ax, 0
+    mov dx, 0
+    mov ax, si
+    dec si
+    mov di, 0
+    div bx
+    mov cx, ax
+    repetir:
+        mov dl, cadena[di]
+        cmp dl, cadena[si]
+        jne nopalindromo
+        inc di
+        dec si
+        loop repetir
+
+espalindromo:
+    mov ah, 09h
+    mov dx, offset msges
+    int 21h
+    jmp fin
+
+nopalindromo:
+    mov ah, 09h
+    mov dx, offset msgnoes
+    int 21h    
+
+fin:
+    mov ah, 4ch
+    int 21h
+
+msgingreso db &#39;Ingrese una cadena: $&#39;
+msges db 13, 10, &#39;Es palindromo$&#39;
+msgnoes db 13, 10, &#39;No es palindromo$&#39;
+
+cadena db 30 dup(&#39;$&#39;)</code></pre><button class="copiar" type="button">Copiar código</button></details>
+<details><summary>Múltiplos pares: ingresar un dígito y mostrar, de mayor a menor, <code>nro x multiplicador = resultado</code> solo cuando el resultado es par (ej.: 7 → 7 x 8 = 56, 7 x 6 = 42, 7 x 4 = 28, 7 x 2 = 14)</summary><pre><code class="language-asm">org 100h
+mov ah, 09h
+mov dx, offset msgentrada
+int 21h
+
+mov ax, 0
+mov dx, 0
+mov bx, 10
+
+mov ah, 01h
+int 21h
+sub al, 30h
+mov ah, 0
+mov di, ax
+mov cx, 9
+mov si, 0
+repetir:
+    mul cx
+    mov si, ax
+    test al, 1
+    jz esPar        
+    jmp volver
+
+fin: 
+    mov ah, 4ch
+    int 21h
+
+esPar:
+    mov dx, offset msgsalto
+    mov ah, 09h
+    int 21h
+    mov dx, di
+    add dl, 30h
+    mov ah, 02h              
+    int 21h
+    mov dx, offset msgx
+    mov ah, 09h
+    int 21h
+    mov dl, cl
+    add dl, 30h
+    mov ah, 02h
+    int 21h
+    mov dx, offset msgigual
+    mov ah, 09h
+    int 21h
+    push cx
+    mov cx, 0
+    mov ax, si
+    cifras:
+        mov dx, 0
+        div bx
+        push dx
+        inc cx
+        cmp al, 0
+        je imprimir
+        jmp cifras
+        imprimir:
+            pop dx
+            add dl, 30h
+            mov ah, 02h
+            int 21h
+            loop imprimir
+        pop cx
+        volver:
+        mov ax, di
+        loop repetir
+jmp fin        
+         
+msgsalto db 13, 10, &#39;$&#39;                             
+msgentrada db &#39;Entrada: $&#39;
+msgx db &#39; X $&#39;
+msgigual db &#39; = $&#39;</code></pre><button class="copiar" type="button">Copiar código</button></details>
+<p><strong>Para practicar (sin resolver):</strong></p><ul><li>Calculadora +/−: ingresar dígitos seguidos; si el último es <code>+</code> sumarlos, si es <code>-</code> restarlos en orden (5 3 2 + → 10; 9 4 2 - → 3) (final 20-10-2026)</li></ul>
+<h2 id="desafío-final-extra">Desafío extra</h2>
+<details><summary>El de las trampas: leer dígitos hasta Enter (máx. 9), mostrar el invertido, el primero menos todos los demás (puede dar negativo) y cuántos son mayores al último</summary><pre><code class="language-asm">org 100h
+
+mov ah, 09h
+mov dx, offset msgingreso
+int 21h
+
+mov si, 0
+mov dx, 0
+mov di, 0
+
+mov ah, 01h
+ingreso: 
+    int 21h
+    cmp al, 13
+    je invertir
+    sub al, 30h
+    mov vec[si], al
+    inc si
+    jmp ingreso
+
+
+invertir:
+    mov cx, si
+    push cx ;guardo el numero a repetir para despues
+    dec si
+    mov dx, 0
+    mov dl, vec[si]
+    mov di, dx ; guardo la ultima cifra para despues
+    mov dx, offset msginv
+    mov ah, 09h
+    int 21h
+    mov dx, 0
+    mov ax, 0
+    mov ah, 02h
+    repetir1:
+        mov dl, vec[si]
+        add dl, 30h
+        int 21h
+        dec si
+        loop repetir1
+
+pop cx
+push cx ; para despues
+dec cx
+mov ax, 0
+mov dx, 0
+mov si, 0 
+mov dl, vec[si]
+inc si
+cmp cx, 0          
+je finresta
+repetir2:
+    mov al, vec[si]
+    sub dx, ax
+    inc si
+    loop repetir2
+    finresta: 
+        cmp dx, 0
+        js mostrarneg
+        jmp imprimir
+
+mostrarneg:
+    neg dx    
+    push dx
+    mov ah, 09h
+    mov dx, offset msgresta
+    int 21h
+    mov dx, offset msgneg
+    int 21h
+    mov ax, 0
+    pop dx
+    mov ax, dx
+    jmp preparar
+    imprimir:
+        push dx
+        mov ah, 09h
+        mov dx, offset msgresta
+        int 21h
+        pop dx
+        mov ax, dx
+        preparar:
+            mov bx, 10
+            mov cx, 0
+            cifras:
+                mov dx, 0
+                div bx
+                push dx
+                inc cx
+                cmp al, 0
+                je mostrar
+                jmp cifras
+                mostrar:
+                    mov ah, 02h
+                    pop dx
+                    add dx, 30h
+                    int 21h
+                    loop mostrar
+
+mayorultimo:                                                                  
+    pop cx
+    dec cx
+    mov si, 0
+    mov dx, offset msgmayores
+    mov ah, 09h
+    int 21h
+    mov dx, 0
+    mov ax, 0
+    cmp cx, 0        
+    je finmayores
+    repetir3:
+        mov al, vec[si]
+        cmp di, ax
+        jb cuento
+        volver:
+            inc si
+            loop repetir3
+finmayores:
+    mov ax, 0
+    mov ax, dx
+    mov bx, 10
+    mov cx, 0
+            cifras2:
+                mov dx, 0
+                div bx
+                push dx
+                inc cx
+                cmp al, 0
+                je mostrar2
+                jmp cifras2
+                mostrar2:
+                    mov ah, 02h
+                    pop dx
+                    add dx, 30h
+                    int 21h
+                    loop mostrar2                        
+fin:
+    mov ah, 4ch
+    int 21h
+    
+cuento:
+    inc dx
+    jmp volver
+               
+vec db 30 dup(&#39;$&#39;)
+msgingreso db &#39;Ingrese numeros y presione enter: $&#39;
+msginv db 13, 10, &#39;Invertido: $&#39;
+msgresta db 13, 10, &#39;Resta: $&#39;
+msgmayores db 13, 10, &#39;Mayores al ultimo: $&#39;
+msgneg db &#39;-$&#39;</code></pre><button class="copiar" type="button">Copiar código</button></details>
+<h2 id="mi-parcial-09-12-2026">Tercer parcial, 09-12-2026</h2>
+<details><summary>Leer un vector de 10 elementos numéricos por teclado, copiar solo los pares a un segundo vector (el cero es par) e imprimir el vector resultante</summary><pre><code class="language-asm">org 100h
+
+mov ah, 09h
+mov dx, offset msgingreso
+int 21h
+
+mov di, 0
+mov si, 0
+mov ax, 0
+mov cx, 10
+mov bx, 2
+ingreso:
+    mov ah, 01h
+    int 21h
+    sub al, 30h
+    mov vector1[si], al
+    mov ah, 0
+    div bl
+    cmp ah, 0
+    je guardar
+    volver:
+        inc si
+        loop ingreso
+
+mostrar:
+    mov dx, offset msgresultado
+    mov ah, 09h
+    int 21h
+    mov si, 0
+    mov ax, 0
+    mov dx, 0
+    mov al, vector2[si]
+    cmp al, &#39;$&#39;
+    jne repetir
+    mov ah, 09h
+    mov dx, offset msgnopares
+    int 21h
+    jmp fin
+    repetir:
+        mov al, vector2[si]
+        cmp al, &#39;$&#39;
+        je fin
+        mov dl, vector2[si]
+        add dl, 30h
+        mov ah, 02h
+        int 21h
+        inc si
+        jmp repetir      
+fin:
+    mov ah,4ch
+    int 21h
+
+guardar:
+    mov al, vector1[si]
+    mov vector2[di], al
+    inc di
+    jmp volver:
+   
+
+msgnopares db &#39;no hay pares$&#39;
+msgingreso db &#39;Ingrese 10 numeros: $&#39;
+msgresultado db 13, 10, &#39;Resultado: $&#39;
+vector1 db 11 dup(&#39;$&#39;)
+vector2 db 11 dup(&#39;$&#39;)</code></pre><button class="copiar" type="button">Copiar código</button></details>
+
+</main><script>document.querySelectorAll('.copiar').forEach(b=>b.addEventListener('click',async()=>{const t=b.parentElement.querySelector('code').textContent;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar código',1500)}))</script></body></html>

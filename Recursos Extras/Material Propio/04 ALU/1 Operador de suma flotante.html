@@ -1,0 +1,501 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Operador de suma flotante</title></head><body><p style="margin:0;padding:10px 16px;font:14px system-ui,sans-serif"><a style="color:inherit" href="../../../site/secciones/94-material-propio.html">← Volver al aula</a></p>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: banco de trabajo — esquema a la izquierda, panel de explicación a la derecha; en celular se apilan */
+:root{
+  --bg:#eef2f5; --paper:#ffffff; --ink:#1b2836; --muted:#5a6a7b; --line:#9aabbd; --wire:#58738f;
+  --accent:#d0701a; --accent-soft:#fbe4cc; --ok:#2b8a55; --ok-soft:#dcf1e5;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e141b; --paper:#16202b; --ink:#e2eaf2; --muted:#93a3b5; --line:#3a4d61; --wire:#7d99b6;
+  --accent:#f09a45; --accent-soft:#3b2814; --ok:#5ac48a; --ok-soft:#173326; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e141b; --paper:#16202b; --ink:#e2eaf2; --muted:#93a3b5; --line:#3a4d61; --wire:#7d99b6;
+  --accent:#f09a45; --accent-soft:#3b2814; --ok:#5ac48a; --ok-soft:#173326; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+h1{font-size:1.45rem;margin:0;font-weight:700;text-wrap:balance}
+.sub{color:var(--muted);margin:2px 0 0;font-size:.93rem}
+.tabs{display:flex;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:4px}
+.tabs button{border:0;background:transparent;color:var(--muted);font:600 .9rem var(--sans);padding:8px 14px;border-radius:7px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.diagram{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px;overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:540px;height:auto}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.eyebrow{font:600 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.panel h2{margin:0;font-size:1.15rem;text-wrap:balance}
+.panel p{margin:0}
+.calc{font-family:var(--mono);font-size:.9rem;background:var(--bg);border-radius:8px;padding:10px 12px;white-space:pre-wrap;overflow-x:auto;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 .85rem var(--sans);padding:6px 10px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.phases{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.ph{font:600 .68rem var(--sans);text-align:center;padding:6px 2px;border-radius:6px;background:var(--bg);color:var(--muted);line-height:1.2}
+.ph.cur{background:var(--accent);color:var(--paper)}
+.ph.done{background:var(--ok-soft);color:var(--ok)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:600 .92rem var(--sans);padding:10px 16px;border-radius:8px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+.count{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.hint{color:var(--muted);font-size:.82rem}
+.result{border:1px solid var(--ok);background:var(--ok-soft);color:var(--ink);border-radius:8px;padding:10px 12px;font-weight:600}
+.fmt{font-size:.9rem;color:var(--muted)}
+.fmt b{color:var(--ink)}
+button:focus-visible,.part:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* SVG */
+svg text{font-family:var(--sans);fill:var(--ink)}
+.cell{fill:var(--paper);stroke:var(--ink);stroke-width:1.4}
+.cname{font-size:10px;fill:var(--muted)}
+.cval{font-family:var(--mono);font-size:14px;font-weight:600}
+.blk{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
+.wire{fill:none;stroke:var(--wire);stroke-width:1.8}
+.lbl{font-size:12px;font-weight:600}
+.small{font-size:11px;fill:var(--muted)}
+.on .cell,.on.cell,.on .blk,.on.blk{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.6}
+.wire.on{stroke:var(--accent);stroke-width:3.2}
+.part{cursor:pointer}
+.arrowhead{fill:var(--wire)}
+@media (prefers-reduced-motion:no-preference){.cell,.blk,.wire,.fn{transition:fill .25s,stroke .25s,stroke-width .25s}}
+.leftcol{display:flex;flex-direction:column;gap:16px;min-width:0}
+.flowcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto}
+.flowcard h3{margin:0 0 2px;font-size:1rem}
+.flowcard .hint{margin:0 0 8px}
+.flowcard svg{display:block;width:100%;min-width:540px;height:auto}
+.fn{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.fn.on{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.6}
+.ft{font-family:var(--mono);font-size:12px}
+.fl{font-size:12px;font-weight:600;fill:var(--muted)}
+@media (min-width:861px){.panel{position:sticky;top:max(12px,env(safe-area-inset-top,0px))}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Operador de suma flotante</h1>
+      <p class="sub">El esquema del apunte (pág. 69), pieza por pieza y fase por fase.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button id="tab-piezas" role="tab" aria-selected="true">1 · Las piezas</button>
+      <button id="tab-pasos" role="tab" aria-selected="false">2 · Paso a paso</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="leftcol">
+    <div class="diagram">
+      <svg viewBox="0 0 760 530" role="img" aria-label="Esquema del operador de suma flotante">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+        </defs>
+
+        <!-- cables -->
+        <path id="w-a" class="wire" d="M240 430 V314" marker-end="url(#ah)"/>
+        <path id="w-b" class="wire" d="M540 430 V384" marker-end="url(#ah)"/>
+        <path id="w-c" class="wire" d="M540 350 V314" marker-end="url(#ah)"/>
+        <path id="w-sum" class="wire" d="M380 240 V205"/>
+        <path id="w-rd" class="wire" d="M380 205 V164" marker-end="url(#ah)"/>
+        <path id="w-cd" class="wire" d="M380 205 H655 V164" marker-end="url(#ah)"/>
+        <path id="w-ret" class="wire" d="M290 140 H215 V192 H40 V505 H600" />
+        <path id="w-ret-a" class="wire" d="M270 505 V474" marker-end="url(#ah)"/>
+        <path id="w-ret-b" class="wire" d="M600 505 V474" marker-end="url(#ah)"/>
+        <!-- salidas hacia arriba (decorativas, como en el apunte) -->
+        <path class="wire" d="M120 120 V96" marker-end="url(#ah)"/>
+        <path class="wire" d="M310 120 V96" marker-end="url(#ah)"/>
+        <path class="wire" d="M400 120 V96" marker-end="url(#ah)"/>
+        <path class="wire" d="M545 120 V96" marker-end="url(#ah)"/>
+        <path class="wire" d="M575 120 V96" marker-end="url(#ah)"/>
+
+        <!-- DE -->
+        <g class="part" data-part="de" id="g-de" tabindex="0">
+          <rect class="blk" x="70" y="120" width="100" height="40" rx="3"/>
+          <text class="cname" x="120" y="132" text-anchor="middle">DE (desborde de RD)</text>
+          <text class="cval" id="t-dv" x="120" y="152" text-anchor="middle">–</text>
+          <text class="small" x="130" y="92">Desp.</text>
+          <path class="wire" d="M34 140 H68" marker-end="url(#ah)"/>
+          <text class="small" x="34" y="132">Suc</text>
+        </g>
+
+        <!-- RD -->
+        <g class="part" data-part="rd" id="g-rd" tabindex="0">
+          <rect class="cell" id="c-rs" x="290" y="120" width="40" height="40"/>
+          <text class="cname" x="310" y="132" text-anchor="middle">S</text>
+          <text class="cval" id="t-rs" x="310" y="152" text-anchor="middle">–</text>
+          <rect class="cell" id="c-rm" x="330" y="120" width="140" height="40"/>
+          <text class="cname" x="400" y="132" text-anchor="middle">RD (mantisa)</text>
+          <text class="cval" id="t-rm" x="400" y="152" text-anchor="middle">–</text>
+        </g>
+
+        <!-- CD -->
+        <g class="part" data-part="cd" id="g-cd" tabindex="0">
+          <rect class="cell" x="530" y="120" width="30" height="40"/>
+          <text class="cname" x="545" y="132" text-anchor="middle">Z</text>
+          <text class="cval" id="t-z" x="545" y="152" text-anchor="middle">–</text>
+          <rect class="cell" x="560" y="120" width="30" height="40"/>
+          <text class="cname" x="575" y="132" text-anchor="middle">D</text>
+          <text class="cval" id="t-d" x="575" y="152" text-anchor="middle">–</text>
+          <rect class="cell" x="590" y="120" width="130" height="40"/>
+          <text class="cname" x="655" y="132" text-anchor="middle">CD (exponente)</text>
+          <text class="cval" id="t-cd" x="655" y="152" text-anchor="middle">–</text>
+        </g>
+        <g id="g-pm">
+          <path id="w-p1" class="wire" d="M752 132 H724" marker-end="url(#ah)"/>
+          <path id="w-m1" class="wire" d="M752 150 H724" marker-end="url(#ah)"/>
+          <text class="small" x="736" y="126">+1</text>
+          <text class="small" x="736" y="168">−1</text>
+        </g>
+
+        <!-- SUMA -->
+        <g class="part" data-part="suma" id="g-suma" tabindex="0">
+          <path class="blk" d="M260 240 H500 L600 312 H170 Z"/>
+          <path class="blk" d="M360 312 L385 290 L410 312" />
+          <text class="lbl" x="385" y="268" text-anchor="middle">SUMA</text>
+        </g>
+
+        <!-- COMPLEMENTO -->
+        <g class="part" data-part="comp" id="g-comp" tabindex="0">
+          <rect class="blk" x="455" y="350" width="170" height="32" rx="3"/>
+          <text class="lbl" x="540" y="371" text-anchor="middle">COMPLEMENTO</text>
+          <text class="small" id="t-comp" x="632" y="371">—</text>
+        </g>
+
+        <!-- A -->
+        <g class="part" data-part="A" id="g-A" tabindex="0">
+          <text class="lbl" x="50" y="455" text-anchor="middle">A</text>
+          <rect class="cell" id="c-AS" x="70" y="430" width="40" height="40"/>
+          <text class="cname" x="90" y="442" text-anchor="middle">SA</text>
+          <text class="cval" id="t-AS" x="90" y="462" text-anchor="middle">–</text>
+          <rect class="cell" id="c-AE" x="110" y="430" width="70" height="40"/>
+          <text class="cname" x="145" y="442" text-anchor="middle">EA</text>
+          <text class="cval" id="t-AE" x="145" y="462" text-anchor="middle">–</text>
+          <rect class="cell" id="c-AM" x="180" y="430" width="150" height="40"/>
+          <text class="cname" x="255" y="442" text-anchor="middle">MA</text>
+          <text class="cval" id="t-AM" x="255" y="462" text-anchor="middle">–</text>
+        </g>
+
+        <!-- B -->
+        <g class="part" data-part="B" id="g-B" tabindex="0">
+          <rect class="cell" id="c-BS" x="430" y="430" width="40" height="40"/>
+          <text class="cname" x="450" y="442" text-anchor="middle">SB</text>
+          <text class="cval" id="t-BS" x="450" y="462" text-anchor="middle">–</text>
+          <rect class="cell" id="c-BE" x="470" y="430" width="70" height="40"/>
+          <text class="cname" x="505" y="442" text-anchor="middle">EB</text>
+          <text class="cval" id="t-BE" x="505" y="462" text-anchor="middle">–</text>
+          <rect class="cell" id="c-BM" x="540" y="430" width="150" height="40"/>
+          <text class="cname" x="615" y="442" text-anchor="middle">MB</text>
+          <text class="cval" id="t-BM" x="615" y="462" text-anchor="middle">–</text>
+          <text class="lbl" x="712" y="455" text-anchor="middle">B</text>
+        </g>
+
+        <g class="part" data-part="ret" id="g-ret" tabindex="0">
+          <rect x="40" y="498" width="560" height="14" fill="transparent"/>
+          <text class="small" x="320" y="524" text-anchor="middle">retorno: RD → A o B</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="flowcard">
+      <h3>Diagrama de flujo</h3>
+      <p class="hint">DESD = desplazar a la derecha · DESI = desplazar a la izquierda · SUM/SUS = suma o resta. En el paso a paso se pinta el bloque donde estás.</p>
+      <svg viewBox="0 0 760 600" role="img" aria-label="Diagrama de flujo del operador de suma flotante">
+        <defs>
+          <marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrowhead"/></marker>
+        </defs>
+        <!-- aristas -->
+        <path class="wire" d="M380 44 V63" marker-end="url(#fa)"/>
+        <path id="f-lt" class="wire" d="M310 90 H135 V138" marker-end="url(#fa)"/>
+        <path id="f-gt" class="wire" d="M450 90 H625 V138" marker-end="url(#fa)"/>
+        <path id="f-eq" class="wire" d="M380 115 V315"/>
+        <path class="wire" d="M135 290 V315 H625 V290"/>
+        <path id="f-m" class="wire" d="M380 315 V328" marker-end="url(#fa)"/>
+        <path class="wire" d="M380 364 V383" marker-end="url(#fa)"/>
+        <path id="f-si" class="wire" d="M440 410 H558" marker-end="url(#fa)"/>
+        <path class="wire" d="M640 440 V484" marker-end="url(#fa)"/>
+        <path id="f-no" class="wire" d="M320 410 H220 V450" marker-end="url(#fa)"/>
+        <path id="f-ne" class="wire" d="M305 480 H400 V518" marker-end="url(#fa)"/>
+        <path id="f-equal" class="wire" d="M135 480 H100 V538" marker-end="url(#fa)"/>
+        <path id="f-loop" class="wire" d="M20 562 H8 V432 H220"/>
+        <text class="fl" x="215" y="82">&lt; 0</text>
+        <text class="fl" x="530" y="82">&gt; 0</text>
+        <text class="fl" x="388" y="210">= 0</text>
+        <text class="fl" x="480" y="402">SÍ</text>
+        <text class="fl" x="262" y="402">NO</text>
+        <text class="fl" x="312" y="472">≠ (normalizado)</text>
+        <text class="fl" x="78" y="472">=</text>
+        <!-- nodos -->
+        <rect id="f-n1" class="fn" x="290" y="10" width="180" height="34" rx="4"/>
+        <text class="ft" x="380" y="32" text-anchor="middle">EA − EB → CD</text>
+        <polygon id="f-n2" class="fn" points="310,90 380,65 450,90 380,115"/>
+        <text class="ft" x="380" y="94" text-anchor="middle">EA − EB</text>
+        <rect id="f-nL" class="fn" x="20" y="140" width="230" height="150" rx="4"/>
+        <text class="ft" x="32" y="162">(SA MA) → RD</text>
+        <text class="ft" x="32" y="182">Mientras EB − EA ≠ 0</text>
+        <text class="ft" x="52" y="202">DESD RD</text>
+        <text class="ft" x="52" y="222">(CD) + 1 → CD</text>
+        <text class="ft" x="32" y="242">FinMientras</text>
+        <text class="ft" x="32" y="262">(RD) → SA MA</text>
+        <text class="ft" x="32" y="282">(EB) → CD</text>
+        <rect id="f-nR" class="fn" x="510" y="140" width="230" height="150" rx="4"/>
+        <text class="ft" x="522" y="162">(SB MB) → RD</text>
+        <text class="ft" x="522" y="182">Mientras EB − EA ≠ 0</text>
+        <text class="ft" x="542" y="202">DESD RD</text>
+        <text class="ft" x="542" y="222">(CD) − 1 → CD</text>
+        <text class="ft" x="522" y="242">FinMientras</text>
+        <text class="ft" x="522" y="262">(RD) → SB MB</text>
+        <text class="ft" x="522" y="282">(EA) → CD</text>
+        <rect id="f-n3" class="fn" x="215" y="330" width="330" height="34" rx="4"/>
+        <text class="ft" x="380" y="352" text-anchor="middle">(SA MA) SUM/SUS (SB MB) → RD</text>
+        <polygon id="f-n4" class="fn" points="320,410 380,385 440,410 380,435"/>
+        <text class="ft" x="380" y="414" text-anchor="middle">Desborde</text>
+        <rect id="f-n5" class="fn" x="560" y="390" width="160" height="50" rx="4"/>
+        <text class="ft" x="640" y="410" text-anchor="middle">DESD RD</text>
+        <text class="ft" x="640" y="430" text-anchor="middle">(CD) + 1 → CD</text>
+        <rect id="f-fin1" class="fn" x="600" y="486" width="80" height="28" rx="14"/>
+        <text class="ft" x="640" y="505" text-anchor="middle">FIN</text>
+        <polygon id="f-n6" class="fn" points="135,480 220,452 305,480 220,508"/>
+        <text class="ft" x="220" y="477" text-anchor="middle" style="font-size:10.5px">Signo vs. dígito</text>
+        <text class="ft" x="220" y="491" text-anchor="middle" style="font-size:10.5px">de mayor peso</text>
+        <rect id="f-fin2" class="fn" x="360" y="520" width="80" height="28" rx="14"/>
+        <text class="ft" x="400" y="539" text-anchor="middle">FIN</text>
+        <rect id="f-n7" class="fn" x="20" y="540" width="160" height="50" rx="4"/>
+        <text class="ft" x="100" y="560" text-anchor="middle">DESI RD</text>
+        <text class="ft" x="100" y="580" text-anchor="middle">(CD) − 1 → CD</text>
+      </svg>
+    </div>
+    </div>
+
+    <section class="panel" id="panel" aria-live="polite"></section>
+  </div>
+</div>
+
+<script>
+const PARTS = {
+  A:{name:"Registro A", text:"Guarda el primer número. Tiene 3 partes: SA (signo), EA (exponente) y MA (mantisa).", hi:["A.S","A.E","A.M"]},
+  B:{name:"Registro B", text:"Guarda el segundo número, con las mismas 3 partes: SB, EB y MB.", hi:["B.S","B.E","B.M"]},
+  comp:{name:"COMPLEMENTO", text:"Complementa a 2 lo que viene de B cuando hay que restar. Así el sumador resta sumando. Cuando es una suma, lo deja pasar igual.", hi:["comp","w-b","w-c"]},
+  suma:{name:"SUMA (sumador de m+1 bits)", text:"Es el único que hace cuentas. Se usa dos veces: primero para restar los exponentes (EA − EB) y después para sumar o restar signo + mantisa.", hi:["suma","w-a","w-c","w-sum"]},
+  cd:{name:"CD, Z y D", text:"CD es un contador del exponente que puede sumar 1 o restar 1. Guarda EA − EB, cuenta cuántos lugares hay que correr la mantisa y al final guarda el exponente del resultado. Z se prende (1) cuando CD vale 0. D es el bit de desborde de la resta de exponentes: vale 1 cuando EA − EB es negativo, o sea, cuando EA < EB.", hi:["cd","w-cd","pm"]},
+  rd:{name:"RD (registro de desplazamiento)", text:"Recibe signo + mantisa. Se puede correr a la derecha (para alinear, o cuando la suma se pasa) o a la izquierda (para normalizar). Su bit de desborde es DE.", hi:["rd","w-rd"]},
+  de:{name:"DE (bit de desborde de RD)", text:"Es el bit de desborde de RD. Cuando la suma de mantisas no entra, el bit que se pasa queda en DE = 1, y en la fase 4 ese bit entra como primer bit de la mantisa. La flecha que llega a DE son los desplazamientos de RD.", hi:["de"]},
+  ret:{name:"Camino de retorno", text:"Lleva la mantisa ya corrida en RD de vuelta al registro A o B que corresponda.", hi:["w-ret","w-ret-a","w-ret-b"]}
+};
+
+const PH = ["Comparar","Alinear","Operar","Desborde","Normalizar"];
+function S(A,B,RD,dv,CD,Z,D,comp){return {A,B,RD,dv,CD,Z,D,comp:comp||"—"}}
+const SUMA_PATH=["w-a","w-b","w-c","suma","w-sum","w-rd","rd","comp"];
+
+const EX = [
+ {name:"Suma: 3 + 1,5", steps:[
+  {ph:-1,t:"Inicio: se cargan A y B",hi:["A.S","A.E","A.M","B.S","B.E","B.M"],st:S(["0","110","1100"],["0","101","1100"],null,null,"–","–","–"),
+   p:"A = 3 y B = 1,5. El exponente está guardado en exceso 4: para leerlo se le resta 4.",
+   c:"A: EA = 110 = 6 → 6 − 4 = 2 → A = 0,1100 × 2² = 3\nB: EB = 101 = 5 → 5 − 4 = 1 → B = 0,1100 × 2¹ = 1,5"},
+  {ph:0,t:"Restar los exponentes",hi:["A.E","B.E","w-a","w-b","comp","w-c","suma","w-sum","w-cd","cd"],st:S(["0","110","1100"],["0","101","1100"],null,null,"001","0","0","Ca2"),
+   p:"El sumador hace EA − EB. Como es una resta, EB pasa por COMPLEMENTO. El resultado va a CD.",
+   c:"EA − EB = 110 + Ca2(101)\n        = 110 + 011 = 1|001 → se tira el 1\nCD = 001 = 1 → B está 1 lugar atrás\nD = 0 (EA no es menor) · Z = 0 (hay que alinear)"},
+  {ph:1,t:"La mantisa del menor va a RD",hi:["B.S","B.M","rd"],st:S(["0","110","1100"],["0","101","1100"],["0","1100"],null,"001","0","0"),
+   p:"B tiene el exponente menor, así que su signo + mantisa se copian en RD para correrlos.",
+   c:"RD ← SB MB = 0 | 1100"},
+  {ph:1,t:"Correr a la derecha y contar",hi:["rd","de","cd","pm"],st:S(["0","110","1100"],["0","101","1100"],["0","0110"],null,"000","1","0"),
+   p:"RD se corre 1 lugar a la derecha. Por la izquierda entra un bit igual al signo (0). CD baja 1. Cuando llega a 0, Z se prende y se frena.",
+   c:"0 | 1100 → 0 | 0110\nCD: 001 − 1 = 000 → Z = 1 → listo"},
+  {ph:1,t:"Vuelve a B y CD guarda el exponente mayor",hi:["w-ret","w-ret-b","B.M","cd"],st:S(["0","110","1100"],["0","101","0110"],["0","0110"],null,"110","–","–"),
+   p:"La mantisa corrida vuelve a B por el camino de retorno. CD guarda el exponente mayor (110), que va a ser el del resultado.",
+   c:"MB ← 0110\nCD ← 110 (el de A)"},
+  {ph:2,t:"Sumar signo + mantisa",hi:["A.S","A.M","B.S","B.M"].concat(SUMA_PATH),st:S(["0","110","1100"],["0","101","0110"],["0","0010"],"1","110","–","–","pasa igual"),
+   p:"Ahora se suman las mantisas. Como es suma, COMPLEMENTO deja pasar B igual. El resultado se pasa de 1: no entra en la mantisa y queda un bit de desbordamiento.",
+   c:"  0,1100   (0,75)\n+ 0,0110   (0,375)\n= 1,0010   (1,125) → DE = 1, mantisa = 0010"},
+  {ph:3,t:"Normalizar por desbordamiento",hi:["rd","de","cd","pm"],st:S(["0","110","1100"],["0","101","0110"],["0","1001"],"0","111","–","–"),
+   p:"RD se corre 1 lugar a la derecha y el bit de desbordamiento entra como primer bit de la mantisa. El signo no cambia. CD sube 1.",
+   c:"DE 1 | 0010 → 1001\nCD: 110 + 1 = 111"},
+  {ph:3,t:"Fin",hi:["rd","cd"],st:S(["0","110","1100"],["0","101","0110"],["0","1001"],"0","111","–","–"),
+   p:"Después de corregir el desbordamiento ya queda normalizado: el bit que entró es un 1, distinto del signo 0. Por eso, en el diagrama de flujo, la rama SÍ va directo a FIN.",
+   c:"Resultado: 0 | 111 | 1001\n= 0,1001 × 2^(7 − 4) = 0,5625 × 8 = 4,5",
+   r:"3 + 1,5 = 4,5 ✓"}
+ ]},
+ {name:"EA < EB: 0,75 + 3", steps:[
+  {ph:-1,t:"Inicio: se cargan A y B",hi:["A.S","A.E","A.M","B.S","B.E","B.M"],st:S(["0","100","1100"],["0","110","1100"],null,null,"–","–","–"),
+   p:"A = 0,75 y B = 3. Acá el exponente de A es MENOR que el de B: vas a ver cómo CD cuenta hacia arriba.",
+   c:"A: EA = 100 = 4 → 4 − 4 = 0 → A = 0,1100 × 2⁰ = 0,75\nB: EB = 110 = 6 → 6 − 4 = 2 → B = 0,1100 × 2² = 3"},
+  {ph:0,t:"Restar los exponentes: da negativo",hi:["A.E","B.E","w-a","w-b","comp","w-c","suma","w-sum","w-cd","cd"],st:S(["0","100","1100"],["0","110","1100"],null,null,"110","0","1","Ca2"),
+   p:"EA − EB = 4 − 6 = −2. En CD queda guardado −2 en complemento a 2, que con 3 bits es 110. D = 1 porque dio negativo: hay que correr A. CD va a contar +1 en cada corrimiento hasta llegar a 0.",
+   c:"EA − EB = 100 + Ca2(110) = 100 + 010 = 110\nCD = 110 = −2 → faltan 2 corrimientos\nD = 1 (negativo) · Z = 0"},
+  {ph:1,t:"La mantisa de A va a RD",hi:["A.S","A.M","rd"],st:S(["0","100","1100"],["0","110","1100"],["0","1100"],null,"110","0","1"),
+   p:"A tiene el exponente menor, así que su signo + mantisa se copian en RD para correrlos.",
+   c:"RD ← SA MA = 0 | 1100\nCD = 110 (−2)"},
+  {ph:1,t:"Corrimiento 1: CD sube a −1",hi:["rd","de","cd","pm"],st:S(["0","100","1100"],["0","110","1100"],["0","0110"],null,"111","0","1"),
+   p:"RD se corre 1 lugar a la derecha (entra un 0, porque el signo es 0). CD suma 1: pasa de −2 a −1. Todavía no llegó a 0, así que sigue.",
+   c:"0 | 1100 → 0 | 0110\nCD: 110 (−2) + 1 = 111 (−1)"},
+  {ph:1,t:"Corrimiento 2: CD desborda y llega a 0",hi:["rd","de","cd","pm"],st:S(["0","100","1100"],["0","110","1100"],["0","0011"],null,"000","1","0"),
+   p:"Otro corrimiento. CD suma 1 otra vez: 111 + 1 = 1000, Mirá D y CD juntos, como un solo número de 4 bits: 1|111 + 1 = 0|000. El acarreo sale de CD y entra en D, que pasa de 1 a 0. Ese cambio de D es el «nuevo desbordamiento» y la señal para frenar. Como CD quedó en 000, Z también se prende. Se hicieron los 2 corrimientos.",
+   c:"0 | 0110 → 0 | 0011\nD|CD: 1|111 (−1) + 1 = 0|000 (0)\nD pasa de 1 a 0 y Z = 1 → frena"},
+  {ph:1,t:"Vuelve a A y CD guarda el exponente mayor",hi:["w-ret","w-ret-a","A.M","cd"],st:S(["0","100","0011"],["0","110","1100"],["0","0011"],null,"110","–","–"),
+   p:"La mantisa corrida vuelve a A. CD guarda el exponente mayor (110, el de B), que va a ser el del resultado.",
+   c:"MA ← 0011\nCD ← 110"},
+  {ph:2,t:"Sumar signo + mantisa",hi:["A.S","A.M","B.S","B.M"].concat(SUMA_PATH),st:S(["0","100","0011"],["0","110","1100"],["0","1111"],"0","110","–","–","pasa igual"),
+   p:"Ahora los exponentes coinciden y se suman las mantisas. Es suma, así que COMPLEMENTO deja pasar B igual.",
+   c:"  0 0011   (0,1875)\n+ 0 1100   (0,75)\n= 0 1111   (0,9375) → RD = 0 | 1111"},
+  {ph:3,t:"¿Hubo desbordamiento?",hi:["rd","de"],st:S(["0","100","0011"],["0","110","1100"],["0","1111"],"0","110","–","–"),
+   p:"No: el resultado entró en la mantisa. DE = 0, se saltea la fase 4.",
+   c:"DE = 0 → nada que hacer"},
+  {ph:4,t:"¿Está normalizado?",hi:["rd","cd"],st:S(["0","100","0011"],["0","110","1100"],["0","1111"],"0","110","–","–"),
+   p:"El signo (0) y el primer bit de la mantisa (1) son distintos: ya está normalizado.",
+   c:"Resultado: 0 | 110 | 1111\n= 0,1111 × 2^(6 − 4) = 0,9375 × 4 = 3,75",
+   r:"0,75 + 3 = 3,75 ✓"}
+ ]},
+ {name:"Resta: 3 − 2,5", steps:[
+  {ph:-1,t:"Inicio: se cargan A y B",hi:["A.S","A.E","A.M","B.S","B.E","B.M"],st:S(["0","110","1100"],["0","110","1010"],null,null,"–","–","–"),
+   p:"A = 3 y B = 2,5. Los dos tienen el mismo exponente.",
+   c:"A: 0,1100 × 2² = 3\nB: 0,1010 × 2² = 2,5"},
+  {ph:0,t:"Restar los exponentes",hi:["A.E","B.E","w-a","w-b","comp","w-c","suma","w-sum","w-cd","cd"],st:S(["0","110","1100"],["0","110","1010"],null,null,"000","1","0","Ca2"),
+   p:"EA − EB da 0. Z se prende: las mantisas ya están alineadas.",
+   c:"EA − EB = 110 + Ca2(110)\n        = 110 + 010 = 1|000 → CD = 000 → Z = 1"},
+  {ph:1,t:"Alinear: no hace falta",hi:["cd"],st:S(["0","110","1100"],["0","110","1010"],null,null,"110","–","–"),
+   p:"Como Z = 1, se saltea la fase 2. CD guarda el exponente (110).",
+   c:"No se corre nada.\nCD ← 110"},
+  {ph:2,t:"Restar signo + mantisa",hi:["A.S","A.M","B.S","B.M"].concat(SUMA_PATH),st:S(["0","110","1100"],["0","110","1010"],["0","0010"],"0","110","–","–","Ca2"),
+   p:"Es una resta: SB MB pasa por COMPLEMENTO y se suma. El acarreo que sobra se tira. El signo sale solo: 0, positivo.",
+   c:"Ca2(0 1010) = 1 0110\n  0 1100\n+ 1 0110\n= 1|0 0010 → se tira el 1 → RD = 0 | 0010"},
+  {ph:3,t:"¿Hubo desbordamiento?",hi:["rd"],st:S(["0","110","1100"],["0","110","1010"],["0","0010"],"0","110","–","–"),
+   p:"No. En una resta de dos positivos el resultado siempre entra. Se saltea la fase 4.",
+   c:"DE = 0 → nada que hacer"},
+  {ph:4,t:"Normalizar: correr a la izquierda",hi:["rd","de","cd","pm"],st:S(["0","110","1100"],["0","110","1010"],["0","0100"],"0","101","–","–"),
+   p:"El signo es 0 y el primer bit de la mantisa también es 0: son iguales, así que no está normalizado. Se corre a la izquierda (entra un 0 por la derecha) y CD baja 1.",
+   c:"0 | 0010 → 0 | 0100\nCD: 110 − 1 = 101"},
+  {ph:4,t:"Correr otra vez",hi:["rd","de","cd","pm"],st:S(["0","110","1100"],["0","110","1010"],["0","1000"],"0","100","–","–"),
+   p:"Siguen iguales (0 y 0). Otro corrimiento a la izquierda y CD baja 1 otra vez.",
+   c:"0 | 0100 → 0 | 1000\nCD: 101 − 1 = 100"},
+  {ph:4,t:"Listo: normalizado",hi:["rd","cd"],st:S(["0","110","1100"],["0","110","1010"],["0","1000"],"0","100","–","–"),
+   p:"Ahora son distintos (0 y 1). Está normalizado.",
+   c:"Resultado: 0 | 100 | 1000\n= 0,1000 × 2^(4 − 4) = 0,5 × 1 = 0,5",
+   r:"3 − 2,5 = 0,5 ✓"}
+ ]},
+ {name:"Con negativo: −0,75 + 3", steps:[
+  {ph:-1,t:"Inicio: se cargan A y B",hi:["A.S","A.E","A.M","B.S","B.E","B.M"],st:S(["1","100","0100"],["0","110","1100"],null,null,"–","–","–"),
+   p:"A es negativo, así que signo + mantisa están en complemento a 2. B = 3.",
+   c:"+0,75 = 0 | 1100 → Ca2 → 1 | 0100 = −0,75\nA: exponente 100 − 4 = 0 → A = −0,75\nB: 0,1100 × 2² = 3"},
+  {ph:0,t:"Restar los exponentes",hi:["A.E","B.E","w-a","w-b","comp","w-c","suma","w-sum","w-cd","cd"],st:S(["1","100","0100"],["0","110","1100"],null,null,"110","0","1","Ca2"),
+   p:"EA − EB da negativo, así que D = 1: el exponente menor es el de A y hay que correr A. ¿Cuántos lugares? El complemento de CD.",
+   c:"EA − EB = 100 + Ca2(110) = 100 + 010 = 110 (sin acarreo → negativo)\nD = 1 → hay que correr A\nCa2(110) = 010 = 2 lugares"},
+  {ph:1,t:"La mantisa del menor va a RD",hi:["A.S","A.M","rd"],st:S(["1","100","0100"],["0","110","1100"],["1","0100"],null,"110","0","1"),
+   p:"A tiene el exponente menor: su signo + mantisa se copian en RD.",
+   c:"RD ← SA MA = 1 | 0100"},
+  {ph:1,t:"Correr a la derecha (entra un 1)",hi:["rd","de","cd","pm"],st:S(["1","100","0100"],["0","110","1100"],["1","1010"],null,"111","0","1"),
+   p:"Desplazamiento aritmético a la derecha: como el signo es 1, entra un 1 por la izquierda. CD sube 1 (cuenta hasta desbordar).",
+   c:"1 | 0100 → 1 | 1010\nCD: 110 + 1 = 111"},
+  {ph:1,t:"Correr otra vez",hi:["rd","de","cd","pm"],st:S(["1","100","0100"],["0","110","1100"],["1","1101"],null,"000","1","0"),
+   p:"Otro corrimiento, entra otro 1. CD desborda y vuelve a 000: se hicieron los 2 corrimientos, así que se frena.",
+   c:"1 | 1010 → 1 | 1101\nCD: 111 + 1 = 1|000 → desborda → frena\nControl: 1,1101 = −0,1875 × 2² = −0,75 ✓ (no se perdió nada)"},
+  {ph:1,t:"Vuelve a A y CD guarda el exponente mayor",hi:["w-ret","w-ret-a","A.M","cd"],st:S(["1","100","1101"],["0","110","1100"],["1","1101"],null,"110","–","–"),
+   p:"La mantisa corrida vuelve a A. CD guarda el exponente mayor (110, el de B).",
+   c:"MA ← 1101\nCD ← 110"},
+  {ph:2,t:"Sumar signo + mantisa",hi:["A.S","A.M","B.S","B.M"].concat(SUMA_PATH),st:S(["1","100","1101"],["0","110","1100"],["0","1001"],"0","110","–","–","pasa igual"),
+   p:"Se suman directo, sin comparar nada: el negativo ya está en complemento a 2. El acarreo que sobra se tira y el signo sale solo: 0, positivo.",
+   c:"  1 1101   (−0,1875)\n+ 0 1100   (+0,75)\n= 1|0 1001 → se tira el 1 → RD = 0 | 1001"},
+  {ph:3,t:"¿Hubo desbordamiento?",hi:["rd"],st:S(["1","100","1101"],["0","110","1100"],["0","1001"],"0","110","–","–"),
+   p:"No. Con signos distintos el resultado siempre entra. Se saltea la fase 4.",
+   c:"DE = 0 → nada que hacer"},
+  {ph:4,t:"¿Está normalizado?",hi:["rd","cd"],st:S(["1","100","1101"],["0","110","1100"],["0","1001"],"0","110","–","–"),
+   p:"El signo (0) y el primer bit de la mantisa (1) son distintos: ya está normalizado.",
+   c:"Resultado: 0 | 110 | 1001\n= 0,1001 × 2^(6 − 4) = 0,5625 × 4 = 2,25",
+   r:"−0,75 + 3 = 2,25 ✓"}
+ ]}
+];
+
+const FLOW = [
+ [[],["f-n1","f-n2","f-gt"],["f-gt","f-nR"],["f-nR"],["f-nR"],["f-m","f-n3"],["f-n4","f-si","f-n5"],["f-n5","f-fin1"]],
+ [[],["f-n1","f-n2","f-lt"],["f-lt","f-nL"],["f-nL"],["f-nL"],["f-nL"],["f-m","f-n3"],["f-n4","f-no"],["f-n6","f-ne","f-fin2"]],
+ [[],["f-n1","f-n2"],["f-n2","f-eq"],["f-eq","f-m","f-n3"],["f-n4","f-no"],["f-n6","f-equal","f-n7"],["f-loop","f-n6","f-equal","f-n7"],["f-n6","f-ne","f-fin2"]],
+ [[],["f-n1","f-n2","f-lt"],["f-lt","f-nL"],["f-nL"],["f-nL"],["f-nL"],["f-m","f-n3"],["f-n4","f-no"],["f-n6","f-ne","f-fin2"]]
+];
+function hiFlow(list){
+  document.querySelectorAll(".flowcard .on").forEach(e=>e.classList.remove("on"));
+  list.forEach(id=>{const el=document.getElementById(id); if(el) el.classList.add("on")});
+}
+let mode="piezas", part="A", ex=0, step=0;
+const $=id=>document.getElementById(id);
+const panel=$("panel");
+
+function clearHi(){document.querySelectorAll(".on").forEach(e=>e.classList.remove("on"))}
+function hi(list){
+  clearHi();
+  list.forEach(k=>{
+    const map={"A.S":"c-AS","A.E":"c-AE","A.M":"c-AM","B.S":"c-BS","B.E":"c-BE","B.M":"c-BM","rd":"g-rd","cd":"g-cd","suma":"g-suma","comp":"g-comp","de":"g-de"};
+    if(k==="pm"){$("w-p1").classList.add("on");$("w-m1").classList.add("on");return}
+    const el=$(map[k]||k); if(el) el.classList.add("on");
+  });
+}
+function setState(s){
+  const t=(id,v)=>{$(id).textContent=v};
+  t("t-AS",s?s.A[0]:"S");t("t-AE",s?s.A[1]:"E");t("t-AM",s?s.A[2]:"M");
+  t("t-BS",s?s.B[0]:"S");t("t-BE",s?s.B[1]:"E");t("t-BM",s?s.B[2]:"M");
+  t("t-rs",s&&s.RD?s.RD[0]:"–");t("t-rm",s&&s.RD?s.RD[1]:"–");t("t-dv",s&&s.dv!=null?s.dv:"–");
+  t("t-cd",s?s.CD:"–");t("t-z",s?s.Z:"–");t("t-d",s?s.D:"–");t("t-comp",s?s.comp:"—");
+}
+
+function renderPiezas(){
+  setState(null);
+  const P=PARTS[part];
+  hi(P.hi); hiFlow([]);
+  panel.innerHTML=`
+    <div class="eyebrow">Las piezas</div>
+    <div class="chips">${Object.keys(PARTS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===part}">${PARTS[k].name.split(" (")[0]}</button>`).join("")}</div>
+    <h2>${P.name}</h2>
+    <p>${P.text}</p>
+    <p class="hint">Tocá cualquier pieza del esquema o un botón de arriba.</p>
+    <div class="fmt"><b>Formato que usan los ejemplos:</b> S = 1 bit · E = 3 bits en exceso 4 (se le resta 4 para leerlo) · M = 4 bits. Valor = 0,M × 2^(E − 4). Si el número es negativo, S y M juntos están en complemento a 2.</div>
+    <button class="btn" id="go">Empezar el paso a paso →</button>`;
+  panel.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{part=b.dataset.k;renderPiezas()});
+  $("go").onclick=()=>setMode("pasos");
+}
+
+function renderPasos(){
+  const E=EX[ex], s=E.steps[step];
+  setState(s.st); hi(s.hi); hiFlow(FLOW[ex][step]||[]);
+  const phases=PH.map((n,i)=>{let c="ph";if(i===s.ph)c+=" cur";else if(i<s.ph)c+=" done";return `<div class="${c}">${i+1} ${n}</div>`}).join("");
+  panel.innerHTML=`
+    <div class="chips">${EX.map((e,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===ex}">${e.name}</button>`).join("")}</div>
+    <div class="phases">${phases}</div>
+    <div>
+      <div class="eyebrow">${s.ph<0?"Antes de empezar":"Fase "+(s.ph+1)+" · "+PH[s.ph]}</div>
+      <h2>${s.t}</h2>
+    </div>
+    <p>${s.p}</p>
+    <div class="calc">${s.c}</div>
+    ${s.r?`<div class="result">${s.r}</div>`:""}
+    <div class="nav">
+      <button class="btn ghost" id="prev" ${step===0?"disabled":""}>← Anterior</button>
+      <span class="count">Paso ${step+1} de ${E.steps.length}</span>
+      <button class="btn" id="next" ${step===E.steps.length-1?"disabled":""}>Siguiente →</button>
+    </div>
+    <p class="hint">También podés usar las flechas ← → del teclado.</p>`;
+  panel.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{ex=+b.dataset.i;step=0;renderPasos()});
+  $("prev").onclick=()=>go(-1); $("next").onclick=()=>go(1);
+}
+function go(d){const n=EX[ex].steps.length;step=Math.max(0,Math.min(n-1,step+d));renderPasos()}
+
+function setMode(m){
+  mode=m;
+  $("tab-piezas").setAttribute("aria-selected",m==="piezas");
+  $("tab-pasos").setAttribute("aria-selected",m==="pasos");
+  m==="piezas"?renderPiezas():renderPasos();
+}
+$("tab-piezas").onclick=()=>setMode("piezas");
+$("tab-pasos").onclick=()=>setMode("pasos");
+document.querySelectorAll(".part").forEach(g=>{
+  const pick=()=>{if(mode==="pasos")return;part=g.dataset.part;renderPiezas()};
+  g.addEventListener("click",pick);
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
+});
+document.addEventListener("keydown",e=>{
+  if(mode!=="pasos")return;
+  if(e.key==="ArrowRight"){go(1)} else if(e.key==="ArrowLeft"){go(-1)}
+});
+setMode("piezas");
+</script>
+
+</body></html>

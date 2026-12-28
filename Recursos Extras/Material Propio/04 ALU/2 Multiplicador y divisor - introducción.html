@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Multiplicador y divisor</title></head><body><p style="margin:0;padding:10px 16px;font:14px system-ui,sans-serif"><a style="color:inherit" href="../../../site/secciones/94-material-propio.html">← Volver al aula</a></p>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: banco de trabajo — registros arriba, algoritmo abajo, explicación fija a la derecha; en celular se apilan */
+:root{
+  --bg:#eef2f5; --paper:#ffffff; --ink:#1b2836; --muted:#5a6a7b; --line:#9aabbd; --wire:#58738f;
+  --accent:#d0701a; --accent-soft:#fbe4cc; --ok:#2b8a55; --ok-soft:#dcf1e5;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e141b; --paper:#16202b; --ink:#e2eaf2; --muted:#93a3b5; --line:#3a4d61; --wire:#7d99b6;
+  --accent:#f09a45; --accent-soft:#3b2814; --ok:#5ac48a; --ok-soft:#173326; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e141b; --paper:#16202b; --ink:#e2eaf2; --muted:#93a3b5; --line:#3a4d61; --wire:#7d99b6;
+  --accent:#f09a45; --accent-soft:#3b2814; --ok:#5ac48a; --ok-soft:#173326; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+h1{font-size:1.45rem;margin:0;font-weight:700;text-wrap:balance}
+.sub{color:var(--muted);margin:2px 0 0;font-size:.93rem}
+.tabs{display:flex;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:4px}
+.tabs button{border:0;background:transparent;color:var(--muted);font:600 .9rem var(--sans);padding:8px 14px;border-radius:7px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+@media (min-width:861px){.panel{position:sticky;top:max(12px,env(safe-area-inset-top,0px))}}
+.left{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.card h3{margin:0 0 10px;font-size:1rem}
+.regs{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rname{width:118px;flex:none;font-size:.85rem;color:var(--muted);line-height:1.25}
+.rname b{display:block;color:var(--ink);font-size:.95rem}
+.bits{display:flex;gap:3px}
+.bit{width:34px;height:40px;display:grid;place-items:center;font:600 1.1rem var(--mono);border:1.5px solid var(--ink);border-radius:5px;background:var(--paper);transition:background .25s,border-color .25s}
+.bit.c{border-style:dashed}
+.bit.on{background:var(--accent-soft);border-color:var(--accent)}
+.bit.lsb{box-shadow:inset 0 -4px 0 var(--accent)}
+.sep{width:10px}
+.dec{font:500 .85rem var(--mono);color:var(--muted)}
+.algo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;counter-reset:a}
+.algo li{font:400 .9rem var(--mono);padding:7px 10px;border-radius:6px;border:1px solid transparent}
+.algo li.in{padding-left:30px}
+.algo li.on{background:var(--accent-soft);border-color:var(--accent);font-weight:600}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.eyebrow{font:600 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.panel h2{margin:0;font-size:1.15rem;text-wrap:balance}
+.panel p{margin:0}
+.calc{font-family:var(--mono);font-size:.9rem;background:var(--bg);border-radius:8px;padding:10px 12px;white-space:pre-wrap;overflow-x:auto}
+.result{border:1px solid var(--ok);background:var(--ok-soft);border-radius:8px;padding:10px 12px;font-weight:600}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:600 .92rem var(--sans);padding:10px 16px;border-radius:8px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+.count{color:var(--muted);font-size:.85rem}
+.hint{color:var(--muted);font-size:.82rem;margin:0}
+.paper{font:500 1rem var(--mono);line-height:1.6;white-space:pre;background:var(--bg);border-radius:8px;padding:10px 14px;overflow-x:auto}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Multiplicador y divisor</h1>
+      <p class="sub">Suma y desplazamiento, y resta y desplazamiento, con los registros del apunte (págs. 71–76).</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button id="t0" role="tab" aria-selected="true">Multiplicación 11 × 13</button>
+      <button id="t1" role="tab" aria-selected="false">División 13 ÷ 3</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="left">
+      <div class="card">
+        <h3>Registros</h3>
+        <div class="regs" id="regs"></div>
+        <p class="hint" style="margin-top:12px">La raya naranja marca el bit de MC que se mira en cada paso.</p>
+      </div>
+      <div class="card">
+        <h3 id="algoTitle">Algoritmo</h3>
+        <ol class="algo" id="algo"></ol>
+      </div>
+      <div class="card" id="paperCard">
+        <h3>La misma cuenta en papel (como en el apunte)</h3>
+        <div class="paper" id="paper"></div>
+      </div>
+    </div>
+    <section class="panel" id="panel" aria-live="polite"></section>
+  </div>
+</div>
+
+<script>
+const dec=b=>parseInt(b,2);
+const MULT={
+  title:"Multiplicación por suma y desplazamiento",
+  regs:[["B","Multiplicando","B"],["C","Acarreo","C"],["AC","Acumulador","AC"],["MC","Multiplicador-cociente","MC"]],
+  algo:[["Cargar: AC = 0, MC = multiplicador, B = multiplicando",0],["Repetir n veces:",0],["Si el último bit de MC es 1 → AC = AC + B",1],["Si es 0 → no se suma",1],["Desplazar C | AC | MC un lugar a la derecha",1],["Resultado (2n bits) en AC | MC",0]],
+  paper:"      1011    multiplicando (11)\n    × 1101    multiplicador (13)\n    ------\n      1011    bit 1 → copio\n     0000     bit 0 → ceros\n    1011      bit 1 → copio\n   1011       bit 1 → copio\n  --------\n  10001111    = 143",
+  steps:[
+   {t:"Inicio",a:[0],r:{B:"1011",C:"0",AC:"0000",MC:"1101"},hi:["B","AC","MC"],
+    p:"Se carga el multiplicador (13 = 1101) en MC, el multiplicando (11 = 1011) en B y el acumulador empieza en 0. Como son números de 4 bits, el resultado puede tener hasta 8: por eso hacen falta AC y MC juntos.",
+    c:"B  = 1011 (11)\nMC = 1101 (13)\nAC = 0000"},
+   {t:"Vuelta 1: el bit es 1 → sumo",a:[2],r:{B:"1011",C:"0",AC:"1011",MC:"1101"},hi:["AC","B"],lsb:true,
+    p:"El último bit de MC es 1, así que se suma el multiplicando al acumulador. Es el primer producto parcial de la cuenta en papel.",
+    c:"AC = 0000 + 1011 = 1011"},
+   {t:"Vuelta 1: desplazar a la derecha",a:[4],r:{B:"1011",C:"0",AC:"0101",MC:"1110"},hi:["C","AC","MC"],
+    p:"Se corre todo (C | AC | MC) un lugar a la derecha. El bit de MC que ya se usó se cae por la derecha, y el último bit de AC pasa a ser el primero de MC: ese bit ya es parte del resultado final.",
+    c:"0 | 1011 | 1101\n→ 0 | 0101 | 1110"},
+   {t:"Vuelta 2: el bit es 0 → no sumo",a:[3],r:{B:"1011",C:"0",AC:"0101",MC:"1110"},hi:["MC"],lsb:true,
+    p:"El último bit de MC ahora es 0. El producto parcial es 0000, así que no se suma nada.",
+    c:"AC queda igual: 0101"},
+   {t:"Vuelta 2: desplazar a la derecha",a:[4],r:{B:"1011",C:"0",AC:"0010",MC:"1111"},hi:["C","AC","MC"],
+    p:"Otra vez se corre todo un lugar a la derecha.",
+    c:"0 | 0101 | 1110\n→ 0 | 0010 | 1111"},
+   {t:"Vuelta 3: el bit es 1 → sumo",a:[2],r:{B:"1011",C:"0",AC:"1101",MC:"1111"},hi:["AC","B"],lsb:true,
+    p:"El bit es 1: se suma B al acumulador.",
+    c:"AC = 0010 + 1011 = 1101"},
+   {t:"Vuelta 3: desplazar a la derecha",a:[4],r:{B:"1011",C:"0",AC:"0110",MC:"1111"},hi:["C","AC","MC"],
+    p:"Se corre todo un lugar a la derecha.",
+    c:"0 | 1101 | 1111\n→ 0 | 0110 | 1111"},
+   {t:"Vuelta 4: el bit es 1 → sumo (y hay acarreo)",a:[2],r:{B:"1011",C:"1",AC:"0001",MC:"1111"},hi:["C","AC","B"],lsb:true,
+    p:"El bit es 1: se suma B. Esta vez la suma no entra en 4 bits y el bit que sobra queda en C (acarreo). No se pierde: en el desplazamiento entra a AC.",
+    c:"AC = 0110 + 1011 = 1 0001\n→ C = 1, AC = 0001"},
+   {t:"Vuelta 4: desplazar a la derecha",a:[4],r:{B:"1011",C:"0",AC:"1000",MC:"1111"},hi:["C","AC","MC"],
+    p:"Se corre todo un lugar a la derecha. El acarreo C entra como primer bit de AC.",
+    c:"1 | 0001 | 1111\n→ 0 | 1000 | 1111"},
+   {t:"Resultado en AC | MC",a:[5],r:{B:"1011",C:"0",AC:"1000",MC:"1111"},hi:["AC","MC"],
+    p:"Después de 4 vueltas (una por bit del multiplicador), el resultado ocupa los 8 bits de AC y MC juntos. Es el mismo 10001111 de la cuenta en papel.",
+    c:"AC | MC = 1000 1111 = 143",res:"11 × 13 = 143 ✓"}
+  ]};
+const DIV={
+  title:"División por resta y desplazamiento",
+  regs:[["B","Divisor","B"],["AC","Acumulador (resto)","AC"],["MC","Multiplicador-cociente","MC"]],
+  algo:[["Cargar: AC = 0, MC = dividendo, B = divisor",0],["Repetir n veces:",0],["Desplazar AC | MC un lugar a la izquierda",1],["Si AC ≥ B → AC = AC − B y último bit de MC = 1",1],["Si AC < B → último bit de MC = 0",1],["Cociente en MC, resto en AC",0]],
+  paper:"  1101 ÷ 11 (13 ÷ 3)\n\n  Se va bajando un bit del dividendo por vez:\n  1     < 11 → cociente 0\n  11   ≥ 11 → cociente 1, resto 0\n  0     < 11 → cociente 0\n  1     < 11 → cociente 0\n\n  Cociente 0100 = 4, resto 1",
+  steps:[
+   {t:"Inicio",a:[0],r:{B:"0011",AC:"0000",MC:"1101"},hi:["B","AC","MC"],
+    p:"Se carga el dividendo (13 = 1101) en MC, el divisor (3 = 0011) en B y el acumulador empieza en 0. Es la multiplicación al revés: en vez de sumar se resta, y en vez de correr a la derecha se corre a la izquierda.",
+    c:"B  = 0011 (3)\nMC = 1101 (13)\nAC = 0000"},
+   {t:"Vuelta 1: desplazar a la izquierda",a:[2],r:{B:"0011",AC:"0001",MC:"1010"},hi:["AC","MC"],
+    p:"Se corre AC | MC un lugar a la izquierda. El primer bit del dividendo pasa a AC: es como bajar la primera cifra en la división en papel. El último lugar de MC queda libre para el bit del cociente.",
+    c:"0000 | 1101\n→ 0001 | 101_"},
+   {t:"Vuelta 1: ¿AC ≥ B? No → bit 0",a:[4],r:{B:"0011",AC:"0001",MC:"1010"},hi:["AC","B","MC"],lsb:true,
+    p:"AC = 1 es menor que B = 3: no se puede restar. El bit del cociente es 0.",
+    c:"0001 < 0011 → MC = 1010"},
+   {t:"Vuelta 2: desplazar a la izquierda",a:[2],r:{B:"0011",AC:"0011",MC:"0100"},hi:["AC","MC"],
+    p:"Se corre otro lugar a la izquierda: baja el siguiente bit del dividendo.",
+    c:"0001 | 1010\n→ 0011 | 010_"},
+   {t:"Vuelta 2: ¿AC ≥ B? Sí → resto y bit 1",a:[3],r:{B:"0011",AC:"0000",MC:"0101"},hi:["AC","B","MC"],lsb:true,
+    p:"AC = 3 es igual a B = 3: se puede restar. Se resta B de AC y el bit del cociente es 1.",
+    c:"AC = 0011 − 0011 = 0000\nMC = 0101"},
+   {t:"Vuelta 3: desplazar a la izquierda",a:[2],r:{B:"0011",AC:"0000",MC:"1010"},hi:["AC","MC"],
+    p:"Se corre otro lugar a la izquierda.",
+    c:"0000 | 0101\n→ 0000 | 101_"},
+   {t:"Vuelta 3: ¿AC ≥ B? No → bit 0",a:[4],r:{B:"0011",AC:"0000",MC:"1010"},hi:["AC","B","MC"],lsb:true,
+    p:"AC = 0 es menor que 3. El bit del cociente es 0.",
+    c:"0000 < 0011 → MC = 1010"},
+   {t:"Vuelta 4: desplazar a la izquierda",a:[2],r:{B:"0011",AC:"0001",MC:"0100"},hi:["AC","MC"],
+    p:"Se corre otro lugar a la izquierda: baja el último bit del dividendo.",
+    c:"0000 | 1010\n→ 0001 | 010_"},
+   {t:"Vuelta 4: ¿AC ≥ B? No → bit 0",a:[4],r:{B:"0011",AC:"0001",MC:"0100"},hi:["AC","B","MC"],lsb:true,
+    p:"AC = 1 es menor que 3. El bit del cociente es 0.",
+    c:"0001 < 0011 → MC = 0100"},
+   {t:"Resultado: cociente en MC, resto en AC",a:[5],r:{B:"0011",AC:"0001",MC:"0100"},hi:["AC","MC"],
+    p:"Después de 4 vueltas, en MC quedó el cociente y en AC el resto.\n\nCon restauración: si la máquina no tiene comparador, prueba restando; si da negativo, vuelve a sumar B (restaura). Sin restauración: no restaura; en la vuelta siguiente suma en vez de restar.",
+    c:"MC = 0100 = 4 (cociente)\nAC = 0001 = 1 (resto)",res:"13 ÷ 3 = 4, resto 1 ✓"}
+  ]};
+
+const OPS=[MULT,DIV]; let op=0, step=0;
+const $=id=>document.getElementById(id);
+function render(){
+  const O=OPS[op], s=O.steps[step];
+  $("t0").setAttribute("aria-selected",op===0); $("t1").setAttribute("aria-selected",op===1);
+  $("algoTitle").textContent=O.title;
+  $("regs").innerHTML=O.regs.map(([k,name])=>{
+    const v=s.r[k]; const on=s.hi.includes(k);
+    const cells=v.split("").map((b,i)=>`<div class="bit ${k==="C"?"c":""} ${on?"on":""} ${k==="MC"&&s.lsb&&i===v.length-1?"lsb":""}">${b}</div>`).join("");
+    return `<div class="row"><div class="rname"><b>${k}</b>${name}</div><div class="bits">${cells}</div>${k==="C"?"":`<span class="dec">= ${dec(v)}</span>`}</div>`;
+  }).join("");
+  $("algo").innerHTML=O.algo.map(([t,ind],i)=>`<li class="${ind?"in":""} ${s.a.includes(i)?"on":""}">${t}</li>`).join("");
+  $("paper").textContent=O.paper;
+  $("panel").innerHTML=`
+    <div class="eyebrow">${O.title}</div>
+    <h2>${s.t}</h2>
+    <p style="white-space:pre-line">${s.p}</p>
+    <div class="calc">${s.c}</div>
+    ${s.res?`<div class="result">${s.res}</div>`:""}
+    <div class="nav">
+      <button class="btn ghost" id="prev" ${step===0?"disabled":""}>← Anterior</button>
+      <span class="count">Paso ${step+1} de ${O.steps.length}</span>
+      <button class="btn" id="next" ${step===O.steps.length-1?"disabled":""}>Siguiente →</button>
+    </div>
+    <p class="hint">También podés usar las flechas ← → del teclado.</p>`;
+  $("prev").onclick=()=>go(-1); $("next").onclick=()=>go(1);
+}
+function go(d){const n=OPS[op].steps.length;step=Math.max(0,Math.min(n-1,step+d));render()}
+$("t0").onclick=()=>{op=0;step=0;render()};
+$("t1").onclick=()=>{op=1;step=0;render()};
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1)});
+render();
+</script>
+
+</body></html>

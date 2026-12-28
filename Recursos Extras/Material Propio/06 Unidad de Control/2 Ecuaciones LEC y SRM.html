@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Ecuaciones LEC y SRM</title></head><body><p style="margin:0;padding:10px 16px;font:14px system-ui,sans-serif"><a style="color:inherit" href="../../../site/secciones/94-material-propio.html">← Volver al aula</a></p>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: arriba el momento de la máquina; después cada circuito completo (como el dibujo de la cátedra) con su explicación numerada */
+:root{
+  --bg:#f2f4f7; --surface:#ffffff; --fg:#162030; --muted:#5d6878; --line:#c3ccd8; --wire:#4a5568; --off:#e8ecf2;
+  --t1:#2f5fd0; --t2:#b7791f; --t3:#c2410c; --acc:#1f7a4d; --acc-soft:#dff2e7;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f141b; --surface:#171e28; --fg:#e3e9f2; --muted:#98a4b6; --line:#3a4658; --wire:#aab4c3; --off:#222b38;
+  --t1:#7ea2ff; --t2:#f0b54a; --t3:#ff8a5c; --acc:#5fd09a; --acc-soft:#15291f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141b; --surface:#171e28; --fg:#e3e9f2; --muted:#98a4b6; --line:#3a4658; --wire:#aab4c3; --off:#222b38;
+  --t1:#7ea2ff; --t2:#f0b54a; --t3:#ff8a5c; --acc:#5fd09a; --acc-soft:#15291f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:18px}
+h1{font-size:1.45rem;margin:0}
+h2{font-size:1.2rem;margin:0}
+p{margin:0}
+.muted{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:14px;min-width:0}
+.lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.sits{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;cursor:pointer}
+.sit{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:7px 12px;font-size:.9rem;font-weight:500}
+.sit[aria-pressed="true"]{border-color:var(--acc);background:var(--acc-soft);color:var(--acc);font-weight:600}
+.sit:focus-visible,.btn:focus-visible{outline:2px solid var(--t1);outline-offset:2px}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 14px;border-radius:8px;font-weight:600}
+.vals{display:flex;flex-wrap:wrap;gap:6px}
+.v{font:600 .85rem var(--mono);border-radius:6px;padding:3px 8px;background:var(--off);color:var(--muted)}
+.v.on{background:var(--acc-soft);color:var(--acc)}
+.say{background:var(--off);border-radius:8px;padding:10px 12px}
+.eq{font:600 1.15rem var(--mono);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.term{border-radius:6px;padding:2px 8px;border:2px solid transparent}
+.term.t1{color:var(--t1)} .term.t2{color:var(--t2)} .term.t3{color:var(--t3)}
+.term.lit.t1{border-color:var(--t1)} .term.lit.t2{border-color:var(--t2)} .term.lit.t3{border-color:var(--t3)}
+.ov{text-decoration:overline}
+.gk{font-family:Georgia,"Times New Roman",serif;font-style:italic}
+.res{display:inline-block;border-radius:8px;padding:6px 12px;font-weight:600}
+.res.on{background:var(--acc);color:var(--surface)} .res.off{background:var(--off);color:var(--muted)}
+.scroll{overflow-x:auto}
+ol.steps{margin:0;padding-left:0;list-style:none;display:grid;gap:10px;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+ol.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--fg);color:var(--surface);font:600 .85rem var(--mono)}
+ol.steps li.t1::before{background:var(--t1)} ol.steps li.t2::before{background:var(--t2)} ol.steps li.t3::before{background:var(--t3)}
+.head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+svg text{font-family:var(--mono)}
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:8px">
+    <h1>Ecuaciones LEC y SRM</h1>
+    <p class="muted">Cada circuito está armado como el de la cátedra: registro I con su decodificador, los biestables O e I, el distribuidor de 2 fases y las compuertas. Abajo de cada uno, qué es cada pieza, de dónde sale cada cable y qué hace cada compuerta. Como en las figuras de la cátedra: <b><span class="gk">θ</span> = nivel</b> y <b>Φ = impulso</b>. LEC y SRM son de nivel, por eso usan <span class="gk">θ</span>.</p>
+  </header>
+
+  <div class="card">
+    <div class="lbl">Elegí en qué momento está la máquina y mirá qué cables y compuertas se prenden</div>
+    <div class="sits" id="sits"></div>
+    <div class="vals" id="vals"></div>
+    <div class="say" id="say"></div>
+  </div>
+
+  <section class="card" id="cLEC"></section>
+  <section class="card" id="cSRM"></section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const NS="http://www.w3.org/2000/svg";
+const GK=/([θΦ])/;
+function el(s,tag,a,txt){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);
+  if(txt!=null){txt.split(GK).forEach(p=>{if(!p)return;const t=document.createElementNS(NS,"tspan");if(p==="θ"||p==="Φ"){t.setAttribute("font-family","Georgia, serif");t.setAttribute("font-style","italic")}t.textContent=p;e.appendChild(t)})}
+  s.appendChild(e);return e}
+const gk=s=>s.replace(/θ/g,'<span class="gk">θ</span>');
+
+const SITS=[
+ {n:"Ciclo de instrucción · fase 0",v:{I:1,O:0,IND:0,alm:0,f:0},say:"Se está leyendo la instrucción. I = 1, así que el cable I prende <b>LEC</b>. Con I = 1 y θ0 = 1 se prende la AND azul de <b>SRM</b>: la instrucción sale de M al bus para ir al registro I."},
+ {n:"Ciclo de instrucción · fase 1",v:{I:1,O:0,IND:0,alm:0,f:1},say:"Sigue el ciclo de instrucción: <b>LEC</b> sigue prendida por el cable I. <b>SRM</b> se apaga porque θ0 se apagó."},
+ {n:"Ciclo de operando · SUM",v:{I:0,O:1,IND:0,alm:0,f:0},say:"O = 1 y la instrucción no es ALM (alm = 0, negado da 1). La AND amarilla se prende en los dos circuitos: se lee el operando (<b>LEC</b>) y sale de M hacia la ALU (<b>SRM</b>)."},
+ {n:"Ciclo de operando · ALM",v:{I:0,O:1,IND:0,alm:1,f:0},say:"ALM escribe en memoria, no lee. alm = 1, negado da 0, así que la AND amarilla no se prende y ni LEC ni SRM salen."},
+ {n:"Indirecto · fase 0",v:{I:0,O:0,IND:1,alm:0,f:0},say:"Ciclo extra del indirecto (I = 0 y O = 0). La AND roja necesita θ1, que todavía está apagado: no sale nada."},
+ {n:"Indirecto · fase 1",v:{I:0,O:0,IND:1,alm:0,f:1},say:"IND = 1, θ1 = 1, I negado = 1 y O negado = 1: la AND roja se prende en los dos. <b>LEC</b> lee la dirección real y <b>SRM</b> la saca de M al bus."},
+ {n:"Máquina detenida (M/D = 0)",v:{I:1,O:0,IND:0,alm:0,f:-1},say:"Con M/D = 0 el reloj no le llega al distribuidor y no hay ninguna fase activa: θ0 = θ1 = 0. Aunque I = 1 y la OR dé 1, la <b>AND final</b> la bloquea: LEC y SRM quedan en 0."}
+];
+const T={
+ I:{c:"t1",lits:[["I",0]],direct:true},
+ TI:{c:"t1",lits:[["θ0",0],["I",0]]},
+ OA:{c:"t2",lits:[["O",0],["alm",1]]},
+ IN:{c:"t3",lits:[["IND",0],["θ1",0],["I",1],["O",1]]}
+};
+const EQ={
+ LEC:{title:"LEC: lectura de memoria",terms:[T.I,T.OA,T.IN],
+  eq:'LEC = <span class="term t1" data-i="0">I</span> + <span class="term t2" data-i="1">O · <span class="ov">alm</span></span> + <span class="term t3" data-i="2">IND · θ1 · (<span class="ov">I</span> · <span class="ov">O</span>)</span>',
+  steps:[
+   ["","<b>Registro I y decodificador.</b> El registro de instrucción tiene tres partes: CO | IND | D. El código de operación (CO) entra al <b>decodificador</b>, que tiene una salida por instrucción; de todas usamos solo la salida <b>alm</b>, que vale 1 si la instrucción es almacenar. El bit <b>IND</b> sale directo del registro I y vale 1 si el direccionamiento es indirecto."],
+   ["","<b>Biestables O e I.</b> Dicen en qué ciclo está la máquina: I = 1 en el ciclo de instrucción, O = 1 en el de operando, y los dos en 0 en el ciclo extra del indirecto. Los prende y apaga el propio secuenciador."],
+   ["","<b>Distribuidor de 2 fases.</b> Le entran el <b>reloj</b>, el <b>Set inicial</b> (lo arranca en la fase 0) y <b>M/D</b> (si vale 0, la máquina se detiene). Saca cuatro cables: Φ0, θ0, Φ1, θ1. LEC usa solo <b>θ1</b>."],
+   ["t1","<b>Cable azul: I.</b> Va <b>directo a la OR</b>, sin AND: durante todo el ciclo de instrucción hay que leer la instrucción de memoria."],
+   ["t2","<b>AND amarilla: O · alm negado.</b> Entran el cable O y el cable alm con un circulito (negado). Se prende en el ciclo de operando cuando la instrucción no es ALM: hay que leer el operando. En ALM no, porque se escribe."],
+   ["t3","<b>AND roja: IND · θ1 · I negado · O negado.</b> Entran IND, θ1, I con circulito y O con circulito. Se prende en el ciclo extra del indirecto (I = 0 y O = 0), en la fase 1: hay que leer la dirección real del operando."],
+   ["","<b>OR.</b> Junta los tres términos. Si cualquiera vale 1, la OR da 1."],
+   ["","<b>AND final con θ0 + θ1.</b> Una OR chica junta los cables θ0 y θ1 del distribuidor: vale 1 siempre que haya alguna fase activa, o sea, mientras la máquina está en marcha. La AND final deja salir <b>LEC</b> solo en ese caso. Con la máquina detenida (M/D = 0) no hay fase activa y LEC queda en 0. En funcionamiento normal vale siempre 1, por eso no aparece en la fórmula."]
+  ]},
+ SRM:{title:"SRM: salida del registro M al bus M",terms:[T.TI,T.OA,T.IN],
+  eq:'SRM = <span class="term t1" data-i="0">θ0 · I</span> + <span class="term t2" data-i="1">O · <span class="ov">alm</span></span> + <span class="term t3" data-i="2">IND · θ1 · (<span class="ov">I</span> · <span class="ov">O</span>)</span>',
+  steps:[
+   ["","<b>Registro I, decodificador, biestables O e I y distribuidor:</b> son los mismos que en LEC y salen de los mismos lugares. SRM usa dos cables del distribuidor: <b>θ0</b> y <b>θ1</b>."],
+   ["t1","<b>AND azul: θ0 · I.</b> Entran θ0 y el cable I. Se prende en la fase 0 del ciclo de instrucción: la instrucción que se leyó sale de M al bus M para entrar al registro I."],
+   ["t2","<b>AND amarilla: O · alm negado.</b> Igual que en LEC. Se prende en el ciclo de operando (sum, sus, and, or): el operando sale de M al bus M hacia la ALU. En ALM no, porque a M le llega el dato a escribir."],
+   ["t3","<b>AND roja: IND · θ1 · I negado · O negado.</b> Igual que en LEC. En la fase 1 del ciclo extra del indirecto, la dirección real que se leyó sale de M al bus."],
+   ["","<b>OR.</b> Junta las tres AND. Si cualquiera vale 1, la OR da 1."],
+   ["","<b>AND final con θ0 + θ1.</b> Igual que en LEC: <b>SRM</b> solo sale mientras haya una fase activa, es decir, con la máquina en marcha. Con la máquina detenida queda en 0."]
+  ]}
+};
+let si=0;
+const val=(v,s)=>s==="θ0"?v.f===0:s==="θ1"?v.f===1:s==="Φ0"?v.f===0:s==="Φ1"?v.f===1:!!v[s];
+const tOn=(t,v)=>t.lits.every(l=>val(v,l[0])!==!!l[1]);
+
+function circuit(svg,key,v){
+  svg.innerHTML="";
+  const W=css("--wire"),L=css("--line"),M=css("--muted"),F=css("--fg"),S=css("--surface"),A=css("--acc");
+  const col={t1:css("--t1"),t2:css("--t2"),t3:css("--t3")};
+  const P=(d,c,w=1.8)=>el(svg,"path",{d,fill:"none",stroke:c,"stroke-width":w,"stroke-linejoin":"round"});
+  const dot=(x,y,c)=>el(svg,"circle",{cx:x,cy:y,r:3.2,fill:c});
+  const lc=on=>on?A:L, lw=on=>on?2.6:1.6;
+  // registro I
+  [["CO",200,90],["IND",290,60],["D",350,90]].forEach(([t,x,w])=>{el(svg,"rect",{x,y:14,width:w,height:30,fill:S,stroke:W,"stroke-width":1.8});el(svg,"text",{x:x+w/2,y:34,"text-anchor":"middle","font-size":13,fill:F},t)});
+  el(svg,"text",{x:445,y:34,"font-size":11,fill:M},"registro I");
+  // decodificador
+  el(svg,"path",{d:"M196 58 H294 L278 90 H212 Z",fill:S,stroke:W,"stroke-width":1.8});
+  el(svg,"text",{x:245,y:79,"text-anchor":"middle","font-size":11,fill:M},"Decod.");
+  P("M245 44 V58",W);
+  [220,232,244,256].forEach(x=>P(`M${x} 90 V100`,L,1.4));
+  // fuentes y rieles
+  const RX={alm:268,IND:320,O:372,I:402,"θ0":432,"θ1":458};
+  const yTop=112,yBot=316;
+  // alm
+  const almOn=val(v,"alm"); P(`M268 90 V${yBot}`,lc(almOn),lw(almOn)); el(svg,"text",{x:252,y:112,"font-size":12,fill:almOn?A:M,"text-anchor":"end"},"alm");
+  // IND
+  const indOn=val(v,"IND"); P(`M320 44 V${yBot}`,lc(indOn),lw(indOn));
+  // biestable O
+  const oOn=val(v,"O"); el(svg,"rect",{x:30,y:150,width:58,height:40,fill:S,stroke:W,"stroke-width":1.8}); el(svg,"text",{x:59,y:175,"text-anchor":"middle","font-size":15,fill:F},"O");
+  el(svg,"text",{x:59,y:144,"text-anchor":"middle","font-size":10,fill:M},"biestable"); P(`M88 170 H372`,lc(oOn),lw(oOn)); P(`M372 ${yTop} V${yBot}`,lc(oOn),lw(oOn)); dot(372,170,lc(oOn));
+  // biestable I
+  const iOn=val(v,"I"); el(svg,"rect",{x:30,y:226,width:58,height:40,fill:S,stroke:W,"stroke-width":1.8}); el(svg,"text",{x:59,y:251,"text-anchor":"middle","font-size":15,fill:F},"I");
+  el(svg,"text",{x:59,y:220,"text-anchor":"middle","font-size":10,fill:M},"biestable"); P(`M88 246 H402`,lc(iOn),lw(iOn)); P(`M402 ${yTop} V${yBot}`,lc(iOn),lw(iOn)); dot(402,246,lc(iOn));
+  // distribuidor
+  el(svg,"rect",{x:72,y:340,width:118,height:96,fill:S,stroke:W,"stroke-width":1.8});
+  el(svg,"text",{x:131,y:384,"text-anchor":"middle","font-size":12,fill:F},"Distribuidor");
+  el(svg,"text",{x:131,y:400,"text-anchor":"middle","font-size":12,fill:F},"de 2 fases");
+  [["Set inicial",356],["Clock",388],["M/D",420]].forEach(([t,y])=>{P(`M4 ${y} H72`,W,1.4);el(svg,"text",{x:4,y:y-5,"font-size":10,fill:M},t)});
+  const outs=[["Φ0",352],["θ0",372],["Φ1",392],["θ1",412]];
+  outs.forEach(([n,y])=>{const on=val(v,n);const used=(n==="θ1")||(n==="θ0"&&key==="SRM");const u2=used||n==="θ0"||n==="θ1";P(`M190 ${y} H700`,u2&&on?A:L,u2&&on?2.6:1.4);el(svg,"text",{x:196,y:y-3,"font-size":11,fill:u2?(on?A:F):M},n)});
+  // rieles theta
+  const t0On=val(v,"θ0"), t1On=val(v,"θ1");
+  if(key==="SRM"){P(`M432 372 V${yTop}`,lc(t0On),lw(t0On));dot(432,372,lc(t0On))}
+  P(`M458 412 V${yTop+130}`,lc(t1On),lw(t1On));dot(458,412,lc(t1On));
+  // compuertas
+  const GX=490, OX=600, slots=[136,206,276];
+  const outsY=[];
+  EQ[key].terms.forEach((t,i)=>{
+    const on=tOn(t,v), c=col[t.c], cy=slots[i];
+    if(t.direct){ // cable directo a la OR
+      P(`M402 ${cy} H${OX+6}`,on?col[t.c]:L,on?3:1.8); dot(402,cy,on?col[t.c]:L); outsY.push(cy); return;
+    }
+    const n=t.lits.length, h=Math.max(30,n*15+8), top=cy-h/2;
+    t.lits.forEach((l,k)=>{
+      const y=top+ (h-(n-1)*15)/2 + k*15, raw=val(v,l[0]), x=RX[l[0]];
+      P(`M${x} ${y} H${GX-(l[1]?8:0)}`,raw?A:L,raw?2.4:1.4); dot(x,y,raw?A:L);
+      if(l[1]) el(svg,"circle",{cx:GX-4,cy:y,r:4,fill:S,stroke:c,"stroke-width":1.8});
+    });
+    el(svg,"path",{d:`M${GX} ${top} H${GX+22} A${h/2} ${h/2} 0 0 1 ${GX+22} ${top+h} H${GX} Z`,fill:on?col[t.c]:S,"fill-opacity":on?.2:1,stroke:c,"stroke-width":2.2});
+    P(`M${GX+22+h/2} ${cy} H${OX+6}`,on?col[t.c]:L,on?3:1.8);
+    outsY.push(cy);
+  });
+  const any=EQ[key].terms.some(t=>tOn(t,v)), run=v.f===0||v.f===1, fin=any&&run;
+  el(svg,"path",{d:`M${OX} 116 Q${OX+30} 206 ${OX} 296 Q${OX+64} 296 ${OX+96} 206 Q${OX+64} 116 ${OX} 116 Z`,fill:S,stroke:any?A:W,"stroke-width":2.2});
+  el(svg,"text",{x:OX+42,y:210,"text-anchor":"middle","font-size":12,fill:any?A:M},"OR");
+  P(`M${OX+96} 206 H752`,any?A:L,any?3:1.8);
+  // OR chica: θ0 + θ1
+  const e0=val(v,"θ0"), e1=val(v,"θ1");
+  P("M672 372 V312 H704",e0?A:L,e0?2.4:1.4); dot(672,372,e0?A:L);
+  P("M690 412 V328 H704",e1?A:L,e1?2.4:1.4); dot(690,412,e1?A:L);
+  el(svg,"path",{d:"M700 302 Q712 320 700 338 Q726 338 742 320 Q726 302 700 302 Z",fill:S,stroke:run?A:W,"stroke-width":2});
+  el(svg,"text",{x:718,y:324,"text-anchor":"middle","font-size":9,fill:run?A:M},"OR");
+  P("M742 320 H746 V220 H752",run?A:L,run?2.6:1.6);
+  // AND final
+  el(svg,"path",{d:"M752 198 H770 A15 15 0 0 1 770 228 H752 Z",fill:fin?A:S,"fill-opacity":fin?.2:1,stroke:fin?A:W,"stroke-width":2.2});
+  P("M785 213 H818",fin?A:L,fin?3.4:1.8);
+  el(svg,"text",{x:822,y:218,"font-size":16,"font-weight":700,fill:fin?A:F},key);
+  // marcas numeradas
+  const marks=key==="LEC"?[[1,182,29],[2,18,198],[3,206,326],[4,540,128],[5,540,190],[6,560,250],[7,650,180],[8,770,184]]:[[1,182,29],[1,18,198],[1,206,326],[2,540,120],[3,540,190],[4,560,250],[5,650,180],[6,770,184]];
+  marks.forEach(([n,x,y])=>{el(svg,"circle",{cx:x,cy:y,r:9,fill:F});el(svg,"text",{x,y:y+4,"text-anchor":"middle","font-size":11,fill:S},String(n))});
+}
+function card(key){
+  const e=EQ[key], v=SITS[si].v, c=$("c"+key);
+  const on=e.terms.some(t=>tOn(t,v))&&(v.f===0||v.f===1);
+  c.innerHTML=`<div class="head"><h2>${e.title}</h2><span class="res ${on?"on":"off"}">${key} ${on?"= 1":"= 0"}</span></div>
+   <div class="eq">${gk(e.eq)}</div>
+   <div class="scroll"><svg viewBox="0 0 870 450" width="100%" style="min-width:680px" role="img" aria-label="Circuito de ${key}"></svg></div>
+   <ol class="steps">${e.steps.map(([cl,tx])=>`<li class="${cl}"><span>${gk(tx)}</span></li>`).join("")}</ol>`;
+  c.querySelectorAll(".term").forEach(sp=>{if(tOn(e.terms[+sp.dataset.i],v))sp.classList.add("lit")});
+  circuit(c.querySelector("svg"),key,v);
+}
+function draw(){
+  $("sits").innerHTML=SITS.map((s,i)=>`<button class="sit" type="button" data-i="${i}" aria-pressed="${i===si}">${s.n}</button>`).join("");
+  const v=SITS[si].v;
+  $("vals").innerHTML=[["I",v.I],["O",v.O],["IND",v.IND],["alm",v.alm],["θ0",v.f===0],["θ1",v.f===1]].map(([n,x])=>`<span class="v ${x?"on":""}">${gk(n)} = ${x?1:0}</span>`).join("");
+  $("say").innerHTML=gk(SITS[si].say);
+  card("LEC"); card("SRM");
+}
+$("sits").addEventListener("click",e=>{const b=e.target.closest(".sit");if(b){si=+b.dataset.i;draw()}});
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",draw);
+draw();
+</script>
+
+</body></html>

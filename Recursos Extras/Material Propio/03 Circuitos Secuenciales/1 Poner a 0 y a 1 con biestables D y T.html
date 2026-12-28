@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Poner a 0 y a 1</title></head><body><p style="margin:0;padding:10px 16px;font:14px system-ui,sans-serif"><a style="color:inherit" href="../../../site/secciones/94-material-propio.html">← Volver al aula</a></p>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: grilla 2x2 de circuitos, filas = biestable, columnas = poner a 0 / poner a 1 */
+:root{--bg:#f2f4f7;--surface:#fff;--fg:#162030;--muted:#5d6878;--line:#cbd3de;--wire:#3a4556;--h:#2f5fd0;--q:#c2410c;
+  --sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141b;--surface:#171e28;--fg:#e3e9f2;--muted:#98a4b6;--line:#334052;--wire:#c3ccd9;--h:#7ea2ff;--q:#ff8a5c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f141b;--surface:#171e28;--fg:#e3e9f2;--muted:#98a4b6;--line:#334052;--wire:#c3ccd9;--h:#7ea2ff;--q:#ff8a5c;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:16px}
+h1{font-size:1.4rem;margin:0}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:.92rem}
+.leg span b{font-family:var(--mono)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px;min-width:0}
+.card h2{margin:0;font-size:1.05rem}
+.f{font:600 1rem var(--mono)}
+.ov{text-decoration:overline}
+.card p{margin:0;color:var(--muted);font-size:.92rem}
+svg{width:100%;height:auto}
+svg text{font-family:var(--mono);font-weight:600}
+</style>
+<div class="wrap">
+  <h1>Poner a 0 y a 1: dónde va cada cable</h1>
+  <div class="leg"><span style="color:var(--h)">▬ <b>H</b> = la línea del deco de esa operación</span><span style="color:var(--q)">▬ cable que vuelve de la salida del biestable</span></div>
+  <div class="grid">
+    <div class="card"><h2>D · poner a 0</h2><div class="f">D = <span class="ov">H</span> · Q</div><svg id="d0" viewBox="0 0 370 170"></svg><p>H entra <b>negada</b> a la AND de mantener, junto con Q. Nada más.</p></div>
+    <div class="card"><h2>D · poner a 1</h2><div class="f">D = <span class="ov">H</span> · Q + H</div><svg id="d1" viewBox="0 0 370 170"></svg><p>Lo mismo que poner a 0, y además H va <b>directo a la OR</b>.</p></div>
+    <div class="card"><h2>T · poner a 0</h2><div class="f">T = H · Q</div><svg id="t0" viewBox="0 0 370 170"></svg><p>Una AND con H y <b>Q</b>.</p></div>
+    <div class="card"><h2>T · poner a 1</h2><div class="f">T = H · <span class="ov">Q</span></div><svg id="t1" viewBox="0 0 370 170"></svg><p>Una AND con H y <b>Q negada</b> (sale de la patita <span class="ov">Q</span>).</p></div>
+  </div>
+</div>
+<script>
+const NS="http://www.w3.org/2000/svg";
+const C=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function add(s,tag,a,t){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;s.appendChild(e);return e}
+function draw(id,type,val){
+  const s=document.getElementById(id); s.innerHTML="";
+  const w=C("--wire"),h=C("--h"),q=C("--q"),bg=C("--surface"),m=C("--muted");
+  const P=(d,c,sw=2)=>add(s,"path",{d,fill:"none",stroke:c,"stroke-width":sw,"stroke-linejoin":"round"});
+  const dot=(x,y,c)=>add(s,"circle",{cx:x,cy:y,r:3.5,fill:c});
+  // biestable
+  add(s,"rect",{x:268,y:55,width:66,height:80,fill:bg,stroke:w,"stroke-width":2});
+  add(s,"text",{x:276,y:84,"font-size":15,fill:w},type);
+  add(s,"text",{x:314,y:84,"font-size":14,fill:w},"Q");
+  const qb=add(s,"text",{x:314,y:124,"font-size":14,fill:w},"Q"); add(s,"line",{x1:314,y1:110,x2:324,y2:110,stroke:w,"stroke-width":1.5});
+  P("M268 112 L278 120 L268 128",w,1.5);
+  P("M268 120 H250 V160",w,1.5); add(s,"text",{x:212,y:166,"font-size":11,fill:m},"CLK");
+  // AND (centro y=100): entradas y=90 (vuelta) y=110 (H)
+  add(s,"path",{d:"M150 78 H172 A22 22 0 0 1 172 122 H150 Z",fill:bg,stroke:w,"stroke-width":2});
+  add(s,"text",{x:152,y:104,"font-size":10,fill:m},"AND");
+  // H de entrada
+  add(s,"text",{x:4,y:115,"font-size":15,fill:h},"H");
+  if(type==="D"){
+    P("M22 110 H62",h,2.5);
+    add(s,"path",{d:"M62 100 L84 110 L62 120 Z",fill:bg,stroke:h,"stroke-width":2});
+    add(s,"circle",{cx:88,cy:110,r:4,fill:bg,stroke:h,"stroke-width":2});
+    add(s,"text",{x:62,y:96,"font-size":10,fill:h},"NOT");
+    P("M92 110 H150",h,2.5);
+  } else {
+    P("M22 110 H150",h,2.5);
+  }
+  // vuelta desde Q o Q̅
+  const fromQb = type==="T" && val===1;
+  if(fromQb){ P("M334 120 H354 V22 H128 V90 H150",q,2.5); dot(334,120,q); add(s,"text",{x:132,y:72,"font-size":13,fill:q},"Q̅"); }
+  else { P("M334 80 H354 V22 H128 V90 H150",q,2.5); dot(334,80,q); add(s,"text",{x:132,y:72,"font-size":13,fill:q},"Q"); }
+  // salida AND -> biestable (con o sin OR)
+  if(type==="D" && val===1){
+    add(s,"path",{d:"M205 70 Q220 90 205 110 Q238 110 254 90 Q238 70 205 70 Z",fill:bg,stroke:w,"stroke-width":2});
+    add(s,"text",{x:216,y:94,"font-size":10,fill:m},"OR");
+    P("M194 100 H212",w,2);
+    P("M40 110 V58 H198 V80 H212",h,2.5); dot(40,110,h);
+    P("M254 90 H260 V80 H268",w,2);
+  } else {
+    P("M194 100 H230 V80 H268",w,2);
+  }
+}
+function all(){draw("d0","D",0);draw("d1","D",1);draw("t0","T",0);draw("t1","T",1)}
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",all);
+all();
+</script>
+
+</body></html>
