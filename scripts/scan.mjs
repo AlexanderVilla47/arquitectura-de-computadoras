@@ -29,7 +29,7 @@ import {
 // ---------------------------------------------------------------------------
 
 const CURSO = 'Arquitectura de Computadoras';
-const SUBTITULO = 'UTN FRRE · Dictado Especial · Segundo Cuatrimestre 2026';
+const SUBTITULO = 'UTN FRRE';
 
 const SALIDA = path.join(RAIZ, 'data', 'curso.json');
 const DIR_AULA = 'Aula Cursado Especial/Archivos';

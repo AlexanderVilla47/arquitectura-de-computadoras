@@ -1,8 +1,11 @@
 {
   "curso": "Arquitectura de Computadoras",
-  "subtitulo": "UTN FRRE · Dictado Especial · Segundo Cuatrimestre 2026",
-  "generado": "2026-12-28T20:57:58.590Z",
-  "pendientes": [],
+  "subtitulo": "UTN FRRE",
+  "generado": "2026-12-28T21:19:58.572Z",
+  "pendientes": [
+    "_Entrada/arqui-preguntas-c1.zip",
+    "_Entrada/introduccion.html"
+  ],
   "secciones": [
     {
       "id": "00-cronograma",
@@ -13,17 +16,9 @@
       "subtitulo": "Planificación semana por semana",
       "ruta": "Aula Cursado Especial/cronograma",
       "datos": {
-        "titulo": "PLANIFICACIÓN 2026",
-        "subtitulo": "Dictado Especial de Arquitectura de Computadoras",
+        "titulo": "PLANIFICACIÓN",
+        "subtitulo": "Arquitectura de Computadoras",
         "meta": [
-          {
-            "etiqueta": "CUATRIMESTRE",
-            "valor": "Segundo Cuatrimestre 2026"
-          },
-          {
-            "etiqueta": "MODALIDAD",
-            "valor": "Cursado especial"
-          },
           {
             "etiqueta": "DURACIÓN",
             "valor": "16 semanas"
@@ -1089,8 +1084,7 @@
           "archivo": "Recursos Extras/Material Propio/01 Sistemas de Numeración/1 Cambios de base - guía.pdf",
           "ext": "pdf",
           "bytes": 35754,
-          "grupo": "Sistemas de Numeración",
-          "descripcion": "Los 4 casos de cambio de base, con ejemplos, parte fraccionaria y errores típicos."
+          "grupo": "Sistemas de Numeración"
         },
         {
           "tipo": "pagina",
@@ -1098,8 +1092,7 @@
           "archivo": "Recursos Extras/Material Propio/03 Circuitos Secuenciales/1 Poner a 0 y a 1 con biestables D y T.html",
           "ext": "html",
           "bytes": 6318,
-          "grupo": "Circuitos Secuenciales",
-          "descripcion": "Dónde va cada cable para poner a 0 y a 1, con los cuatro circuitos dibujados."
+          "grupo": "Circuitos Secuenciales"
         },
         {
           "tipo": "pagina",
@@ -1107,8 +1100,7 @@
           "archivo": "Recursos Extras/Material Propio/04 ALU/1 Operador de suma flotante.html",
           "ext": "html",
           "bytes": 36811,
-          "grupo": "ALU",
-          "descripcion": "Las piezas del circuito y la suma en coma flotante paso a paso, con el diagrama de flujo."
+          "grupo": "ALU"
         },
         {
           "tipo": "pagina",
@@ -1116,8 +1108,7 @@
           "archivo": "Recursos Extras/Material Propio/04 ALU/2 Multiplicador y divisor - introducción.html",
           "ext": "html",
           "bytes": 15161,
-          "grupo": "ALU",
-          "descripcion": "11 × 13 y 13 ÷ 3 resueltos registro por registro, al lado de la cuenta en papel."
+          "grupo": "ALU"
         },
         {
           "tipo": "pagina",
@@ -1125,8 +1116,7 @@
           "archivo": "Recursos Extras/Material Propio/04 ALU/3 Multiplicador por suma y desplazamiento.html",
           "ext": "html",
           "bytes": 22781,
-          "grupo": "ALU",
-          "descripcion": "Simulador: cargás dos números y avanzás de a un paso sobre el organigrama."
+          "grupo": "ALU"
         },
         {
           "tipo": "pagina",
@@ -1134,8 +1124,7 @@
           "archivo": "Recursos Extras/Material Propio/04 ALU/4 Multiplicador celular.html",
           "ext": "html",
           "bytes": 24491,
-          "grupo": "ALU",
-          "descripcion": "El circuito con sus AND y sumadores; tocás una pieza y ves qué entra y qué sale."
+          "grupo": "ALU"
         },
         {
           "tipo": "pagina",
@@ -1143,8 +1132,7 @@
           "archivo": "Recursos Extras/Material Propio/04 ALU/5 Divisor por resta y desplazamiento.html",
           "ext": "html",
           "bytes": 30883,
-          "grupo": "ALU",
-          "descripcion": "Simulador con comparador, con restauración y sin restauración."
+          "grupo": "ALU"
         },
         {
           "tipo": "pagina",
@@ -1152,8 +1140,7 @@
           "archivo": "Recursos Extras/Material Propio/05 Memoria Central/1 Tabla de memoria 2D, 2½D y 3D.html",
           "ext": "html",
           "bytes": 19361,
-          "grupo": "Memoria Central",
-          "descripcion": "Las fórmulas de la tabla y ejercicios al azar con corrección, incluido el tipo parcial."
+          "grupo": "Memoria Central"
         },
         {
           "tipo": "pagina",
@@ -1161,8 +1148,7 @@
           "archivo": "Recursos Extras/Material Propio/06 Unidad de Control/1 Distribuidor y secuenciador.html",
           "ext": "html",
           "bytes": 8378,
-          "grupo": "Unidad de Control",
-          "descripcion": "Avanzás el reloj y ves qué señales salen en cada fase."
+          "grupo": "Unidad de Control"
         },
         {
           "tipo": "pagina",
@@ -1170,8 +1156,7 @@
           "archivo": "Recursos Extras/Material Propio/06 Unidad de Control/2 Ecuaciones LEC y SRM.html",
           "ext": "html",
           "bytes": 18607,
-          "grupo": "Unidad de Control",
-          "descripcion": "Los dos circuitos completos, con cada término de la ecuación explicado."
+          "grupo": "Unidad de Control"
         },
         {
           "tipo": "pdf",
@@ -1179,8 +1164,7 @@
           "archivo": "Recursos Extras/Material Propio/06 Unidad de Control/3 Formato de instrucción - procedimiento.pdf",
           "ext": "pdf",
           "bytes": 48550,
-          "grupo": "Unidad de Control",
-          "descripcion": "Bits de cada campo, registros, buses y memoria por modo, con tres casos resueltos."
+          "grupo": "Unidad de Control"
         },
         {
           "tipo": "pdf",
@@ -1188,8 +1172,7 @@
           "archivo": "Recursos Extras/Material Propio/07 Repaso 2do Parcial (ALU, memoria y UC)/1 Teoría redactada para el parcial.pdf",
           "ext": "pdf",
           "bytes": 4460720,
-          "grupo": "Repaso 2do Parcial (ALU, memoria y UC)",
-          "descripcion": "Cada tema escrito completo, como para el examen, con sus dibujos."
+          "grupo": "Repaso 2do Parcial (ALU, memoria y UC)"
         },
         {
           "tipo": "pdf",
@@ -1197,8 +1180,7 @@
           "archivo": "Recursos Extras/Material Propio/07 Repaso 2do Parcial (ALU, memoria y UC)/2 Teoría en versión simple.pdf",
           "ext": "pdf",
           "bytes": 2407493,
-          "grupo": "Repaso 2do Parcial (ALU, memoria y UC)",
-          "descripcion": "Los mismos temas, más cortos y en palabras simples."
+          "grupo": "Repaso 2do Parcial (ALU, memoria y UC)"
         },
         {
           "tipo": "pdf",
@@ -1206,8 +1188,7 @@
           "archivo": "Recursos Extras/Material Propio/07 Repaso 2do Parcial (ALU, memoria y UC)/3 Respuestas cortas.pdf",
           "ext": "pdf",
           "bytes": 122579,
-          "grupo": "Repaso 2do Parcial (ALU, memoria y UC)",
-          "descripcion": "Lo mínimo que hay que escribir de cada tema."
+          "grupo": "Repaso 2do Parcial (ALU, memoria y UC)"
         },
         {
           "tipo": "pagina",
@@ -1215,8 +1196,7 @@
           "archivo": "Recursos Extras/Material Propio/07 Repaso 2do Parcial (ALU, memoria y UC)/4 Esquema de repaso con palabras clave.html",
           "ext": "html",
           "bytes": 18039,
-          "grupo": "Repaso 2do Parcial (ALU, memoria y UC)",
-          "descripcion": "Los temas con las claves tapadas, para recitar y marcar los que ya sabés."
+          "grupo": "Repaso 2do Parcial (ALU, memoria y UC)"
         },
         {
           "tipo": "pagina",
@@ -1224,8 +1204,7 @@
           "archivo": "Recursos Extras/Material Propio/08 Lenguaje de Máquina/1 Mapa de lenguaje de máquina.html",
           "ext": "html",
           "bytes": 9535,
-          "grupo": "Lenguaje de Máquina",
-          "descripcion": "Los cuatro temas de la teoría en un esquema de una página."
+          "grupo": "Lenguaje de Máquina"
         },
         {
           "tipo": "pagina",
@@ -1233,8 +1212,7 @@
           "archivo": "Recursos Extras/Material Propio/08 Lenguaje de Máquina/2 Teoría explicada - lenguaje de máquina y 8086.html",
           "ext": "html",
           "bytes": 36974,
-          "grupo": "Lenguaje de Máquina",
-          "descripcion": "Siete temas con esquema, explicación y cómo escribirlos en el examen."
+          "grupo": "Lenguaje de Máquina"
         },
         {
           "tipo": "pagina",
@@ -1242,8 +1220,7 @@
           "archivo": "Recursos Extras/Material Propio/08 Lenguaje de Máquina/3 Cómo resolver el ejercicio.html",
           "ext": "html",
           "bytes": 52688,
-          "grupo": "Lenguaje de Máquina",
-          "descripcion": "Cuentas del intervalo, diagrama, trucos, un parcial resuelto y ejercicios para practicar."
+          "grupo": "Lenguaje de Máquina"
         },
         {
           "tipo": "pdf",
@@ -1251,8 +1228,7 @@
           "archivo": "Recursos Extras/Material Propio/08 Lenguaje de Máquina/4 Ejercicio resuelto - mayor valor.pdf",
           "ext": "pdf",
           "bytes": 123021,
-          "grupo": "Lenguaje de Máquina",
-          "descripcion": "Parcial resuelto con direccionamiento indirecto, diagrama y programa."
+          "grupo": "Lenguaje de Máquina"
         },
         {
           "tipo": "pagina",
@@ -1260,8 +1236,7 @@
           "archivo": "Recursos Extras/Material Propio/09 8086 y Assembler/1 Diagrama interactivo del 8086.html",
           "ext": "html",
           "bytes": 68137,
-          "grupo": "8086 y Assembler",
-          "descripcion": "Tocás cada componente o flecha y ves qué es; incluye recorridos paso a paso."
+          "grupo": "8086 y Assembler"
         },
         {
           "tipo": "pagina",
@@ -1269,8 +1244,7 @@
           "archivo": "Recursos Extras/Material Propio/09 8086 y Assembler/2 Simulador de instrucciones.html",
           "ext": "html",
           "bytes": 54849,
-          "grupo": "8086 y Assembler",
-          "descripcion": "11 grupos de instrucciones: respuesta de examen, animación y preguntas."
+          "grupo": "8086 y Assembler"
         },
         {
           "tipo": "pagina",
@@ -1278,8 +1252,7 @@
           "archivo": "Recursos Extras/Material Propio/09 8086 y Assembler/3 Respuestas de examen del 8086.html",
           "ext": "html",
           "bytes": 51073,
-          "grupo": "8086 y Assembler",
-          "descripcion": "Seis preguntas con el dibujo y el texto que hay que escribir."
+          "grupo": "8086 y Assembler"
         },
         {
           "tipo": "pdf",
@@ -1287,8 +1260,7 @@
           "archivo": "Recursos Extras/Material Propio/09 8086 y Assembler/4 Resumen de instrucciones y saltos.pdf",
           "ext": "pdf",
           "bytes": 92603,
-          "grupo": "8086 y Assembler",
-          "descripcion": "MOV, aritméticas, desplazamientos, pila y saltos, con ejemplos."
+          "grupo": "8086 y Assembler"
         },
         {
           "tipo": "pdf",
@@ -1296,8 +1268,7 @@
           "archivo": "Recursos Extras/Material Propio/09 8086 y Assembler/5 Assembler - chuleta.pdf",
           "ext": "pdf",
           "bytes": 68382,
-          "grupo": "8086 y Assembler",
-          "descripcion": "Reglas, bloques reutilizables y tabla de síntoma y causa."
+          "grupo": "8086 y Assembler"
         },
         {
           "tipo": "pagina",
@@ -1305,8 +1276,7 @@
           "archivo": "Recursos Extras/Material Propio/09 8086 y Assembler/6 Assembler - parciales y finales.html",
           "ext": "html",
           "bytes": 20308,
-          "grupo": "8086 y Assembler",
-          "descripcion": "10 consignas con solución y 9 para practicar."
+          "grupo": "8086 y Assembler"
         }
       ]
     },
@@ -1324,26 +1294,22 @@
           "titulo": "Final 17-12-2026 - enunciado",
           "archivo": "Recursos Extras/Preparar el Final/Final 17-12-2026 - enunciado.html",
           "ext": "html",
-          "bytes": 5457,
-          "descripcion": "Assembler, registro con biestables RS, T y D, y detector de secuencias. Sin resolver."
+          "bytes": 5457
         },
         {
           "tipo": "enlace",
           "titulo": "Final de Arquitectura - laboratorios, simulacros y flashcards",
-          "url": "https://claude.ai/artifact/FTC3EEscvF89Y3L5U2zQhd",
-          "descripcion": "Material de otro autor, enlazado a su página original. Práctica por etapas de 8 temas, banco de finales, simulacros con tiempo, flashcards y cronogramas."
+          "url": "https://claude.ai/artifact/FTC3EEscvF89Y3L5U2zQhd"
         },
         {
           "tipo": "enlace",
           "titulo": "Finales prácticos - 75 ejercicios por tema",
-          "url": "https://claude.ai/artifact/Tkhbp2MRymcW7zz9NkbLec",
-          "descripcion": "Material de otro autor, enlazado a su página original. 27 exámenes con enunciados, buscador, guías de resolución y propuestas de solución."
+          "url": "https://claude.ai/artifact/Tkhbp2MRymcW7zz9NkbLec"
         },
         {
           "tipo": "enlace",
           "titulo": "Final teórico - análisis de 21 exámenes y apunte",
-          "url": "https://claude.ai/artifact/VFch6YUXcjnCFj8DMXtvUR",
-          "descripcion": "Material de otro autor, enlazado a su página original. Qué temas se repiten más, prioridades, plan de 10 días, preguntas modelo y teoría."
+          "url": "https://claude.ai/artifact/VFch6YUXcjnCFj8DMXtvUR"
         }
       ]
     },

@@ -1047,7 +1047,7 @@ function pagina({ titulo, subida, miga, cuerpo, matiz = 186 }) {
       <span class="marca-ico">${LOGO}</span>
       <span class="marca-txt">
         <span class="marca-nom">Arquitectura de Computadoras</span>
-        <span class="marca-sub">UTN FRRE · 2026 C2</span>
+        <span class="marca-sub">UTN FRRE</span>
       </span>
     </a>
     ${miga ? `<nav class="miga">${miga}</nav>` : ''}
@@ -1058,7 +1058,6 @@ function pagina({ titulo, subida, miga, cuerpo, matiz = 186 }) {
 ${cuerpo.html}
   <footer class="pie-sitio">
     <span>Material de cursado · UTN FRRE</span>
-    <span>Dictado especial · 2do cuatrimestre 2026</span>
   </footer>
 </main>
 </body>
@@ -1373,7 +1372,7 @@ function paginaIndice(curso) {
     cuerpo: {
       angosta: false,
       html: `  <section class="hero">
-    <div class="kicker">UTN FRRE · Dictado especial</div>
+    <div class="kicker">UTN FRRE</div>
     <h1>Arquitectura<br><span class="brillo">de Computadoras</span></h1>
     <p>Todo el material del cursado en un solo lugar: la planificación semana a semana, las clases en video, las ocho unidades con sus guías y prácticos, y los cuestionarios para practicar el parcial.</p>
     <div class="lecturas">

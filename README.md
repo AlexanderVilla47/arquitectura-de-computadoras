@@ -1,6 +1,6 @@
 # Arquitectura de Computadoras — UTN FRRE
 
-Aula estática con todo el material del **Dictado Especial, 2º cuatrimestre 2026**:
+Aula estática con todo el material de **Arquitectura de Computadoras**:
 la planificación semana a semana, las 39 clases en video y las 8 unidades con sus
 guías, presentaciones y prácticos, más los apuntes y finales que fui juntando.
 
