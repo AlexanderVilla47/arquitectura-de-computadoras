@@ -1140,37 +1140,29 @@ function encabezadoSeccion(seccion) {
 function cuerpoRoadmap(seccion) {
   const { temas, seguro_en_teoria: seguro } = seccion.datos;
   const h = matizDe(seccion);
-  const porId = new Map(
-    temas.flatMap((t) => t.subtemas.map((s) => [s.id, { ...s, tema: t.titulo, pagina: s.pagina ?? t.id }])),
-  );
-  const filaTema = (s, detalle, n) => `      <li><a class="fila" style="--h:${h}" href="${encodeURIComponent(s.pagina)}.html">
-        ${n ? `<span class="fila-n">${n}</span>` : ''}
-        <span class="fila-cuerpo"><span class="fila-nom">${esc(s.titulo)}</span>${detalle ? `<span class="fila-desc">${esc(detalle)}</span>` : ''}</span>
+  const cuantos = (grupos, clave) => grupos.reduce((n, g) => n + g[clave].length, 0);
+  const filaTema = (titulo, pagina, nota) => `      <li><a class="fila" style="--h:${h}" href="${encodeURIComponent(pagina)}.html">
+        <span class="fila-cuerpo"><span class="fila-nom">${esc(titulo)}</span>${nota ? `<span class="fila-desc">${esc(nota)}</span>` : ''}</span>
         <span class="fila-meta"><span class="accion">→</span></span>
       </a></li>`;
+  const grupo = (titulo, filas) => `    <h3 class="grupo" style="--h:${h}">${esc(titulo)}</h3>
+    <ul class="lista">
+${filas.join('\n')}
+    </ul>`;
 
   const lista = seguro
-    .map(({ id, nota }, i) => {
-      const s = porId.get(id);
-      if (!s) throw new Error(`roadmap.json: "${id}" está en seguro_en_teoria pero no en temas`);
-      return filaTema(s, [s.tema, nota].filter(Boolean).join(' · '), i + 1);
-    })
+    .map((g) => grupo(g.titulo, g.temas.map((t) => filaTema(t.titulo, g.pagina, t.nota))))
     .join('\n');
   const completo = temas
-    .map(
-      (t, i) => `    <h3 class="grupo" style="--h:${h}">${i + 1}. ${esc(t.titulo)}</h3>
-    <ul class="lista">
-${t.subtemas.map((s) => filaTema(porId.get(s.id))).join('\n')}
-    </ul>`,
+    .map((t, i) =>
+      grupo(`${i + 1}. ${t.titulo}`, t.subtemas.map((s) => filaTema(s.titulo, s.pagina ?? t.id))),
     )
     .join('\n');
 
-  return `    <nav class="atajos" aria-label="En esta página"><a href="#critico">Seguro toman en teoría<b>${seguro.length}</b></a><a href="#completo">Roadmap completo<b>${porId.size}</b></a></nav>
+  return `    <nav class="atajos" aria-label="En esta página"><a href="#critico">Seguro toman en teoría<b>${cuantos(seguro, 'temas')}</b></a><a href="#completo">Roadmap completo<b>${cuantos(temas, 'subtemas')}</b></a></nav>
     <h2 class="rm-tit" id="critico">Temas que seguro toman en teoría</h2>
-    <p class="rm-nota">Si tenés poco tiempo, empezá por acá. Las veces salen del <a href="91-finales-parciales.html">ranking de temas 2019-2022</a>.</p>
-    <ul class="lista">
+    <p class="rm-nota">Si tenés poco tiempo, empezá por acá.</p>
 ${lista}
-    </ul>
     <h2 class="rm-tit" id="completo">Roadmap completo</h2>
     <p class="rm-nota">Todos los temas, en orden y sin plazos: avanzá a tu ritmo. <a href="00-videos-teoria.html">Ver todos los videos en orden.</a></p>
 ${completo}`;

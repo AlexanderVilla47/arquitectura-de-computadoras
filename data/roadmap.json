@@ -1,40 +1,82 @@
 {
   "seguro_en_teoria": [
     {
-      "id": "punto-flotante",
-      "nota": "5 veces"
+      "titulo": "Secuenciales",
+      "pagina": "03-circuitos-secuenciales",
+      "temas": [
+        {
+          "titulo": "Autómatas: definición y esquema"
+        },
+        {
+          "titulo": "Biestables"
+        },
+        {
+          "titulo": "Monoestables y báscula"
+        }
+      ]
     },
     {
-      "id": "jerarquia",
-      "nota": "5 veces"
+      "titulo": "ALU",
+      "pagina": "04-alu",
+      "temas": [
+        {
+          "titulo": "Sumador/sustractor y desbordamiento"
+        },
+        {
+          "titulo": "Suma en punto fijo"
+        },
+        {
+          "titulo": "Punto flotante"
+        },
+        {
+          "titulo": "Multiplicación",
+          "nota": "Con esquema y lenguaje de máquina"
+        },
+        {
+          "titulo": "División",
+          "nota": "Con esquema y lenguaje de máquina"
+        }
+      ]
     },
     {
-      "id": "arquitectura-8086",
-      "nota": "5 veces"
+      "titulo": "Memoria central",
+      "pagina": "05-memoria-central",
+      "temas": [
+        {
+          "titulo": "Jerarquía de memorias"
+        },
+        {
+          "titulo": "Histéresis y ferrita"
+        }
+      ]
     },
     {
-      "id": "automatas",
-      "nota": "4 veces"
+      "titulo": "Unidad de control",
+      "pagina": "06-unidad-control",
+      "temas": [
+        {
+          "titulo": "Diagrama completo de ABACUS"
+        },
+        {
+          "titulo": "Ecuaciones LEC, SRM y EAC"
+        },
+        {
+          "titulo": "Secuenciador microprogramado y Wilkes"
+        },
+        {
+          "titulo": "CISC y RISC: comparación"
+        }
+      ]
     },
     {
-      "id": "biestables",
-      "nota": "3 veces"
-    },
-    {
-      "id": "sumador-restador",
-      "nota": "3 veces"
-    },
-    {
-      "id": "ecuaciones-uc",
-      "nota": "LEC, 3 veces; SRM, 2 veces"
-    },
-    {
-      "id": "cronogramas",
-      "nota": "3 veces cada uno"
-    },
-    {
-      "id": "canales",
-      "nota": "3 veces cada uno"
+      "titulo": "Assembler",
+      "pagina": "08-assembler",
+      "temas": [
+        {
+          "titulo": "Arquitectura del 8086",
+          "nota": "Completa y de memoria, como el Padre Nuestro"
+        }
+      ]
     }
   ],
   "temas": [
@@ -43,19 +85,15 @@
       "titulo": "Sistemas de Numeración y Codificación",
       "subtemas": [
         {
-          "id": "generaciones",
           "titulo": "Generaciones de computadoras"
         },
         {
-          "id": "cambios-base",
           "titulo": "Sistemas de numeración y cambios de base"
         },
         {
-          "id": "codigos",
           "titulo": "Códigos BCD, Aiken, Gray y exceso 3"
         },
         {
-          "id": "hamming",
           "titulo": "Hamming: detectar y corregir errores"
         }
       ]
@@ -65,19 +103,15 @@
       "titulo": "Álgebra de Boole y Circuitos Combinacionales",
       "subtemas": [
         {
-          "id": "boole",
           "titulo": "Simplificar con reglas de Boole"
         },
         {
-          "id": "karnaugh",
           "titulo": "Mapas de Karnaugh"
         },
         {
-          "id": "formas-normales",
           "titulo": "Minitérminos y formas normales"
         },
         {
-          "id": "comparadores",
           "titulo": "Diseño combinacional: comparadores"
         }
       ]
@@ -87,27 +121,21 @@
       "titulo": "Circuitos Secuenciales",
       "subtemas": [
         {
-          "id": "automatas",
           "titulo": "Autómatas: definición, funciones y esquema"
         },
         {
-          "id": "biestables",
           "titulo": "Biestables: tablas de funcionamiento y excitación"
         },
         {
-          "id": "diseno-secuencial",
           "titulo": "Diseño secuencial: estados, tablas y circuito"
         },
         {
-          "id": "entrada-serie",
           "titulo": "Secuencias y operaciones con entrada en serie"
         },
         {
-          "id": "registros",
           "titulo": "Registros con biestables RS, T, D y JK"
         },
         {
-          "id": "monoestables",
           "titulo": "Monoestables y báscula"
         }
       ]
@@ -117,31 +145,24 @@
       "titulo": "ALU",
       "subtemas": [
         {
-          "id": "sumador-restador",
           "titulo": "Sumador/sustractor binario y desbordamiento"
         },
         {
-          "id": "sumadores-base",
           "titulo": "Sumadores en BCD y otras bases"
         },
         {
-          "id": "operaciones-alu",
           "titulo": "Operaciones elementales y mini ALU"
         },
         {
-          "id": "punto-fijo",
           "titulo": "Suma en punto fijo"
         },
         {
-          "id": "punto-flotante",
           "titulo": "Punto flotante: formato, fases y ejemplo"
         },
         {
-          "id": "multiplicacion",
           "titulo": "Multiplicación"
         },
         {
-          "id": "division",
           "titulo": "División en ABACUS"
         }
       ]
@@ -151,27 +172,21 @@
       "titulo": "Memoria Central",
       "subtemas": [
         {
-          "id": "jerarquia",
           "titulo": "Jerarquía de memorias, con cada nivel"
         },
         {
-          "id": "clasificacion-memorias",
           "titulo": "Clasificación de memorias"
         },
         {
-          "id": "organizacion-memoria",
           "titulo": "Organización 2D, 2½D y 3D: compuertas y entradas"
         },
         {
-          "id": "direccionamiento",
           "titulo": "Modos de direccionamiento"
         },
         {
-          "id": "histeresis",
           "titulo": "Ciclo de histéresis y núcleos de ferrita"
         },
         {
-          "id": "memorias-dinamicas",
           "titulo": "Memorias estáticas y dinámicas"
         }
       ]
@@ -181,27 +196,21 @@
       "titulo": "Unidad de Control",
       "subtemas": [
         {
-          "id": "abacus",
           "titulo": "Diagrama completo de ABACUS"
         },
         {
-          "id": "cronogramas",
           "titulo": "Cronogramas de las instrucciones SAI y ALM"
         },
         {
-          "id": "ecuaciones-uc",
           "titulo": "Ecuaciones y diagramas de LEC, SRM y EAC"
         },
         {
-          "id": "microprogramacion",
           "titulo": "Secuenciador microprogramado y modelo de Wilkes"
         },
         {
-          "id": "cisc-risc",
           "titulo": "CISC y RISC"
         },
         {
-          "id": "buses-registros",
           "titulo": "Bits de buses, registros y formato de instrucción"
         }
       ]
@@ -211,11 +220,9 @@
       "titulo": "Lenguaje de Máquina",
       "subtemas": [
         {
-          "id": "programa-maquina",
           "titulo": "Programa que recorre un intervalo de memoria"
         },
         {
-          "id": "indices",
           "titulo": "Uso de índices y direccionamiento indexado"
         }
       ]
@@ -225,19 +232,15 @@
       "titulo": "Assembler y Entrada/Salida",
       "subtemas": [
         {
-          "id": "arquitectura-8086",
           "titulo": "Arquitectura del 8086"
         },
         {
-          "id": "programar-assembler",
           "titulo": "Programar en Assembler: cadenas y vectores"
         },
         {
-          "id": "interrupciones",
           "titulo": "Leer teclado y mostrar en pantalla"
         },
         {
-          "id": "canales",
           "titulo": "Canales: enlace programado y programa de canal",
           "pagina": "90-apuntes-teoria"
         }

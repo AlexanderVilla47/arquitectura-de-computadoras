@@ -80,9 +80,9 @@ https://youtu.be/yyyyy
 
 ### Cambiar los temas del roadmap
 
-En `data/roadmap.json`, `seguro_en_teoria` es la lista de los temas que seguro toman, en
-el orden en que se muestran. Cada `id` tiene que existir en `temas`, que es el recorrido
-completo. Después corré `npm run build`.
+En `data/roadmap.json`, `seguro_en_teoria` es la lista de los temas que seguro toman,
+agrupados por unidad; `pagina` dice a qué tema lleva y `nota` es opcional. `temas` es el
+recorrido completo. Después corré `npm run build`.
 
 ### Agregar una unidad o una carpeta entera
 
