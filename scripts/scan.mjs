@@ -429,6 +429,29 @@ function conservarTitulo(viejo, nuevo) {
   return editado ? viejo.titulo : nuevo.titulo;
 }
 
+/**
+ * Las descripciones de los items se escriben a mano en el JSON: no hay nada en
+ * disco de donde volver a sacarlas. Por eso sobreviven también al scan de cero.
+ * Si el scan trae la suya (los cuestionarios), manda la fresca.
+ */
+function conservarDescripciones(previo, secciones) {
+  const guardadas = new Map();
+  for (const s of previo.secciones ?? []) {
+    for (const i of s.items) {
+      if (i.descripcion) guardadas.set(clave(i), i.descripcion);
+    }
+  }
+
+  return secciones.map((s) => ({
+    ...s,
+    items: s.items.map((i) =>
+      !i.descripcion && guardadas.has(clave(i))
+        ? { ...i, descripcion: guardadas.get(clave(i)) }
+        : i,
+    ),
+  }));
+}
+
 function fusionar(previo, fresco) {
   const reporte = { nuevos: [], faltantes: [], seccionesNuevas: [] };
   const porId = new Map((previo.secciones ?? []).map((s) => [s.id, s]));
@@ -514,6 +537,9 @@ function main() {
     }
     const previo = JSON.parse(fs.readFileSync(SALIDA, 'utf8'));
     ({ secciones, reporte } = fusionar(previo, fresco));
+  } else if (fs.existsSync(SALIDA)) {
+    const previo = JSON.parse(fs.readFileSync(SALIDA, 'utf8'));
+    secciones = conservarDescripciones(previo, fresco);
   }
 
   const pendientes = pendientesDeEntrada();
