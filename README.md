@@ -180,7 +180,7 @@ _Generado por `npm run build` — no lo edites a mano._
 <details>
 <summary><b>Roadmap</b></summary>
 
-Los temas que seguro toman en teoría y el recorrido completo.
+El recorrido completo y los temas de teoría que seguro toman.
 
 </details>
 

@@ -1136,7 +1136,7 @@ function encabezadoSeccion(seccion) {
   </header>`;
 }
 
-/** Primero lo que seguro toman en teoría; después, todos los temas en orden. */
+/** Primero todos los temas en orden; abajo, lo que seguro toman en teoría. */
 function cuerpoRoadmap(seccion) {
   const { temas, seguro_en_teoria: seguro } = seccion.datos;
   const h = matizDe(seccion);
@@ -1159,13 +1159,13 @@ ${filas.join('\n')}
     )
     .join('\n');
 
-  return `    <nav class="atajos" aria-label="En esta página"><a href="#critico">Seguro toman en teoría<b>${cuantos(seguro, 'temas')}</b></a><a href="#completo">Roadmap completo<b>${cuantos(temas, 'subtemas')}</b></a></nav>
-    <h2 class="rm-tit" id="critico">Temas que seguro toman en teoría</h2>
-    <p class="rm-nota">Si tenés poco tiempo, empezá por acá.</p>
-${lista}
+  return `    <nav class="atajos" aria-label="En esta página"><a href="#completo">Roadmap completo<b>${cuantos(temas, 'subtemas')}</b></a><a href="#critico">Lo que le encanta tomar a Mauro<b>${cuantos(seguro, 'temas')}</b></a></nav>
     <h2 class="rm-tit" id="completo">Roadmap completo</h2>
     <p class="rm-nota">Todos los temas, en orden y sin plazos: avanzá a tu ritmo. <a href="00-videos-teoria.html">Ver todos los videos en orden.</a></p>
-${completo}`;
+${completo}
+    <h2 class="rm-tit" id="critico">ESTO LE ENCANTA TOMAR A MAURO: ESTUDIAR SÍ O SÍ</h2>
+    <p class="rm-nota">Temas de teoría. Si tenés poco tiempo, empezá por acá.</p>
+${lista}`;
 }
 
 /** Bloques de una página, con atajos arriba para saltar a cada uno. */
@@ -1432,7 +1432,7 @@ function indiceMarkdown(paginas) {
   for (const p of paginas) {
     lineas.push('<details>', `<summary><b>${esc(p.titulo)}</b></summary>`, '');
     if (p.tipo === 'roadmap') {
-      lineas.push('Los temas que seguro toman en teoría y el recorrido completo.', '');
+      lineas.push('El recorrido completo y los temas de teoría que seguro toman.', '');
     }
     for (const b of p.bloques ?? []) {
       lineas.push(`**${b.titulo}**`, '');
