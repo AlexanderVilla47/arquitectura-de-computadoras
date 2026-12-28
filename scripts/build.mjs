@@ -22,6 +22,7 @@ import { RAIZ, esc, hrefDeRuta, tamanoLegible } from './lib/util.mjs';
 
 const ENTRADA = path.join(RAIZ, 'data', 'curso.json');
 const ORGANIZACION = path.join(RAIZ, 'data', 'organizacion.json');
+const ROADMAP = path.join(RAIZ, 'data', 'roadmap.json');
 const SITIO = path.join(RAIZ, 'site');
 const DIR_SECCIONES = path.join(SITIO, 'secciones');
 const README = path.join(RAIZ, 'README.md');
@@ -132,7 +133,7 @@ function matizDeItem(item) {
 }
 
 const ICONO_SECCION = {
-  cronograma: ICONOS.calendario,
+  roadmap: ICONOS.calendario,
   videos: ICONOS.video,
   archivos: ICONOS.chip,
   cuestionarios: ICONOS.cuestionario,
@@ -786,107 +787,62 @@ a { color: inherit; text-decoration: none; }
 
 .grupo:first-of-type { margin-top: 26px; }
 
-/* ========================= Tabla del cronograma ======================= */
-.crono-tit { margin: 2rem 0 .4rem; font-size: 1.25rem; scroll-margin-top: 5rem; }
-.crono-nota { margin: 0 0 1rem; opacity: .8; }
-.crono-nota a { text-decoration: underline; }
+/* ================================ Roadmap ============================== */
 
-.meta-crono {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin: 26px 0 30px;
-}
-
-.pastilla {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  border: 1px solid var(--borde);
-  background: var(--superficie);
-  border-radius: 999px;
-  padding: 6px 14px;
-  color: var(--apagado);
-}
-
-.pastilla b { color: var(--tinta); font-weight: 600; }
-
-.tabla-caja {
-  overflow-x: auto;
-  border: 1px solid var(--borde);
-  border-radius: var(--radio);
-  background: var(--superficie);
-}
-
-table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 600px; }
-
-thead th {
-  text-align: left;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--borde);
-  background: var(--elevada);
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .17em;
-  text-transform: uppercase;
-  color: var(--tenue);
-  white-space: nowrap;
-}
-
-tbody td { padding: 14px 16px; border-bottom: 1px solid var(--borde); vertical-align: top; }
-tbody tr:last-child td { border-bottom: 0; }
-tbody tr { transition: background .16s; }
-tbody tr:hover { background: var(--elevada); }
-
-.celda-sem { width: 58px; }
-
-.sem {
-  display: grid;
-  place-items: center;
-  width: 30px; height: 30px;
-  border-radius: 8px;
-  font-family: var(--mono);
-  font-size: 12.5px;
-  font-weight: 600;
-  /* El matiz avanza con la semana: la tabla dibuja el arco del cuatrimestre. */
-  color: hsl(var(--h) 85% 64%);
-  background: hsl(var(--h) 80% 50% / .12);
-  border: 1px solid hsl(var(--h) 60% 50% / .28);
-}
-
-.unidad {
-  font-family: var(--display);
-  font-weight: 600;
+.rm-barra { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 26px; }
+.rm-grupo { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--borde-vivo); border-radius: 10px; }
+.rm-barra button, .rm-propios button {
+  font: inherit;
   font-size: 14px;
-  letter-spacing: .03em;
-  color: var(--tinta);
-  white-space: nowrap;
+  color: var(--apagado);
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  padding: 8px 13px;
+  cursor: pointer;
+}
+.rm-barra button:hover, .rm-propios button:hover { color: var(--tinta); background: var(--elevada); }
+.rm-barra button[aria-pressed="true"] { color: var(--tinta); background: hsl(var(--senal) 60% 50% / .2); }
+.rm-barra .rm-editar { border: 1px solid var(--borde-vivo); margin-left: auto; padding: 11px 16px; }
+.rm-propios { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; font-size: 14px; }
+.rm-propios[hidden], .rm-grupo[hidden] { display: none; }
+.rm-propios span { margin-right: auto; }
+.rm-propios button { border: 1px solid var(--borde-vivo); }
+.rm-nota, .rm-ayuda { color: var(--apagado); margin: 18px 0 0; max-width: 68ch; }
+.rm-estado { color: var(--apagado); font-size: 14px; min-height: 1.5em; margin: 8px 0 0; }
+.rm-salida textarea {
+  width: 100%; height: 130px;
+  font-family: var(--mono); font-size: 12px;
+  color: var(--tinta); background: var(--superficie);
+  border: 1px solid var(--borde-vivo); border-radius: 9px; padding: 10px;
+}
+.rm-salida p { font-size: 14px; color: var(--apagado); margin: 0 0 8px; }
+.rm-enlace { text-decoration: underline; text-underline-offset: 3px; }
+
+.subtema { display: flex; align-items: center; gap: 24px; padding: 15px 0; }
+.subtema-txt { flex: 1; min-width: 0; }
+.subtema-txt a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.subtema-notas { flex: none; display: grid; gap: 5px; }
+.escala { display: grid; grid-template-columns: 62px auto 14px; align-items: center; gap: 10px; font-size: 13px; color: var(--apagado); }
+.escala.teoria { --p: 210; }
+.escala.practica { --p: 38; }
+.escala-puntos { display: flex; gap: 4px; }
+.escala-num { font-family: var(--mono); color: var(--tinta); }
+.punto { width: 18px; height: 8px; border-radius: 3px; background: var(--borde-vivo); }
+.punto.lleno { background: hsl(var(--p) 80% 56%); }
+.editando .escala-puntos { gap: 0; }
+.editando .punto { width: 34px; height: 34px; padding: 11px 3px; border: 0; background: none; cursor: pointer; }
+.editando .punto::before { content: ""; display: block; height: 12px; border-radius: 4px; background: var(--borde-vivo); }
+.editando .punto.lleno::before { background: hsl(var(--p) 80% 56%); }
+.editando .punto:hover::before { outline: 2px solid hsl(var(--p) 80% 56%); outline-offset: 1px; }
+.rm-barra button:focus-visible, .rm-propios button:focus-visible, .punto:focus-visible, .subtema a:focus-visible {
+  outline: 2px solid hsl(var(--senal) 85% 62%);
+  outline-offset: 2px;
 }
 
-.teoria { color: var(--apagado); }
-
-.practica {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--tenue);
-  letter-spacing: .04em;
-  white-space: nowrap;
-}
-
-.tag-video {
-  display: inline-block;
-  margin-left: 8px;
-  font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: .1em;
-  padding: 1px 7px;
-  border-radius: 999px;
-  color: hsl(344 80% 68%);
-  background: hsl(344 80% 55% / .13);
-  border: 1px solid hsl(344 70% 55% / .3);
-  vertical-align: middle;
+@media (max-width: 720px) {
+  .subtema { flex-direction: column; align-items: stretch; gap: 10px; }
+  .rm-barra .rm-editar { margin-left: 0; }
 }
 
 /* ============================ Pie de sección ========================== */
@@ -1015,7 +971,7 @@ tbody tr:hover { background: var(--elevada); }
   border-radius: 11px;
   padding: 14px 16px;
 }
-.buscador input:focus-visible, .nav a:focus-visible, .atajos a:focus-visible, .etapa-temas a:focus-visible {
+.buscador input:focus-visible, .nav a:focus-visible, .atajos a:focus-visible {
   outline: 2px solid hsl(var(--senal) 85% 62%);
   outline-offset: 2px;
 }
@@ -1032,10 +988,6 @@ tbody tr:hover { background: var(--elevada); }
 .atajos a:hover { color: var(--tinta); background: var(--elevada); }
 .atajos b { color: var(--tinta); font-weight: 600; margin-left: 4px; }
 h2.grupo, #temas { scroll-margin-top: 130px; }
-
-.etapa-temas { display: block; margin-top: 5px; font-size: 13px; font-weight: 400; }
-.etapa-temas a { text-decoration: underline; text-underline-offset: 3px; color: var(--apagado); }
-.etapa-temas a:hover { color: var(--tinta); }
 
 @media (max-width: 720px) {
   .top-int { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 8px; row-gap: 6px; }
@@ -1197,7 +1149,9 @@ function fila(item, subida, indice) {
 
 /** Qué tiene adentro una página, en una línea. */
 function conteoDe(seccion) {
-  if (seccion.tipo === 'cronograma') return `${seccion.datos.filas.length} etapas`;
+  if (seccion.tipo === 'roadmap') {
+    return `${seccion.datos.temas.reduce((n, t) => n + t.subtemas.length, 0)} temas para estudiar`;
+  }
 
   const vivos = seccion.items.filter((i) => !i.faltante);
   const videos = vivos.filter((i) => i.tipo === 'video').length;
@@ -1234,71 +1188,42 @@ function encabezadoSeccion(seccion) {
   </header>`;
 }
 
-function cuerpoCronograma(seccion, temas, etapas) {
-  const d = seccion.datos;
+/** El roadmap lo dibuja el cliente: el orden depende de los puntajes. */
+function cuerpoRoadmap(seccion) {
+  const datos = JSON.stringify(seccion.datos).replace(/</g, '\\u003c');
+  const cliente = fs.readFileSync(path.join(RAIZ, 'scripts', 'lib', 'roadmap-cliente.js'), 'utf8');
 
-  const pastillas = d.meta
-    .map((m) => `<span class="pastilla">${esc(m.etiqueta)} <b>${esc(m.valor)}</b></span>`)
-    .join('\n      ');
-
-  const nombres = new Map(temas.map((t) => [t.id, t.nombre]));
-  const enlacesATemas = (ids = []) => {
-    const enlaces = ids
-      .filter((id) => nombres.has(id))
-      .map((id) => `<a href="${encodeURIComponent(id)}.html">${esc(nombres.get(id))}</a>`);
-    return enlaces.length ? `<span class="etapa-temas">Ir a ${enlaces.join(' y ')}</span>` : '';
-  };
-
-  const total = d.filas.length;
-  const filas = d.filas
-    .map((f, i) => {
-      // El matiz recorre el mismo arco cian -> violeta que las unidades.
-      const h = Math.round(186 + (104 * i) / Math.max(1, total - 1));
-      const tag = f.videos > 1 ? `<span class="tag-video">${f.videos} videos</span>` : '';
-      return `        <tr style="--h:${h}">
-          <td class="celda-sem"><span class="sem">${f.semana}</span></td>
-          <td class="unidad">${esc(f.unidad)}${enlacesATemas(etapas[f.semana])}</td>
-          <td class="teoria">${esc(f.teoria)}${tag}</td>
-          <td class="practica">${esc(f.practica)}</td>
-        </tr>`;
-    })
-    .join('\n');
-
-  return `${pastillas ? `    <div class="meta-crono">\n      ${pastillas}\n    </div>` : ''}
-    <h2 class="crono-tit" id="completo">Roadmap completo</h2>
-    <p class="crono-nota">Sin plazos: avanzá etapa por etapa, a tu ritmo.${d.critico ? ' <a href="#critico">¿Poco tiempo? Mirá el roadmap crítico.</a>' : ''} <a href="00-videos-teoria.html">Ver todos los videos en orden.</a></p>
-    <div class="tabla-caja">
-      <table>
-        <thead><tr>${d.encabezados.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
-        <tbody>
-${filas}
-        </tbody>
-      </table>
-    </div>${cuerpoCritico(d.critico)}`;
-}
-
-function cuerpoCritico(critico) {
-  if (!critico) return '';
-  const bloques = critico.bloques
-    .map((bloque) => {
-      const temas = bloque.temas
-        .map(
-          (t) => `      <li><a class="fila" href="${encodeURIComponent(t.seccion)}.html">
-        <span class="fila-cuerpo"><span class="fila-nom">${esc(t.tema)}</span><span class="fila-desc">${esc(t.motivo)}</span></span>
-      </a></li>`,
-        )
-        .join('\n');
-      return `    <div class="grupo">${esc(bloque.titulo)}</div>
-    <ul class="lista">
-${temas}
-    </ul>`;
-    })
-    .join('\n');
-
-  return `
-    <h2 class="crono-tit" id="critico">Roadmap crítico: si tenés poco tiempo</h2>
-    <p class="crono-nota">${esc(critico.fuentes)}</p>
-${bloques}`;
+  return `    <div id="roadmap">
+      <div class="rm-barra">
+        <div class="rm-grupo" role="group" aria-label="Versión del roadmap">
+          <button type="button" data-vista="completo">Completo</button>
+          <button type="button" data-vista="critico">Crítico</button>
+        </div>
+        <div class="rm-grupo" role="group" aria-label="Ordenar por" id="roadmap-filtros">
+          <button type="button" data-filtro="ambas">Las dos</button>
+          <button type="button" data-filtro="teoria">Teoría</button>
+          <button type="button" data-filtro="practica">Práctica</button>
+        </div>
+        <button type="button" class="rm-editar" id="roadmap-editar">Puntuar temas</button>
+      </div>
+      <p class="rm-nota"><span id="roadmap-nota"></span> <a class="rm-enlace" href="00-videos-teoria.html">Ver todos los videos en orden.</a> El ranking y los 5 finales que se nombran están en <a class="rm-enlace" href="91-finales-parciales.html">Exámenes</a>.</p>
+      <p class="rm-ayuda" id="roadmap-ayuda" hidden>Tocá del 1 al 5 según cuánto creas que lo toman. Tocá de nuevo el mismo valor para quitarlo. El crítico se reordena al terminar.</p>
+      <div class="rm-propios" id="roadmap-propios" hidden>
+        <span>Estás viendo tus puntajes, guardados en este navegador.</span>
+        <button type="button" id="roadmap-copiar">Copiar para publicar</button>
+        <button type="button" id="roadmap-restaurar">Volver a los publicados</button>
+      </div>
+      <p class="rm-estado" id="roadmap-estado" role="status"></p>
+      <div class="rm-salida" id="roadmap-salida" hidden>
+        <p>Para que los vean todos, reemplazá el contenido de data/roadmap.json con este texto y corré npm run build.</p>
+        <textarea readonly aria-label="Puntajes para publicar"></textarea>
+      </div>
+      <div id="roadmap-lista"></div>
+      <noscript><p class="vacio">El roadmap necesita JavaScript activado.</p></noscript>
+    </div>
+    <script type="application/json" id="datos-roadmap">${datos}</script>
+    <script>
+${cliente}</script>`;
 }
 
 /** Bloques de una página, con atajos arriba para saltar a cada uno. */
@@ -1324,12 +1249,12 @@ ${b.items.map((it) => fila(it, subida, numerar ? it.n : null)).join('\n')}
   return `${seccion.bloques.length > 1 ? `    <nav class="atajos" aria-label="En esta página">${atajos}</nav>\n` : ''}${bloques}`;
 }
 
-function paginaSeccion(seccion, { anterior, siguiente } = {}, contexto) {
+function paginaSeccion(seccion, { anterior, siguiente } = {}) {
   const subida = '../../';
 
   const cuerpo =
-    seccion.tipo === 'cronograma'
-      ? cuerpoCronograma(seccion, contexto.temas, contexto.etapas)
+    seccion.tipo === 'roadmap'
+      ? cuerpoRoadmap(seccion)
       : cuerpoBloques(seccion, subida);
 
   const salto = (s, lado) =>
@@ -1564,8 +1489,8 @@ function indiceMarkdown(paginas) {
 
   for (const p of paginas) {
     lineas.push('<details>', `<summary><b>${esc(p.titulo)}</b></summary>`, '');
-    if (p.tipo === 'cronograma') {
-      lineas.push(`Roadmap completo de ${p.datos.filas.length} etapas y versión crítica.`, '');
+    if (p.tipo === 'roadmap') {
+      lineas.push('Completo y crítico, con puntajes de teoría y práctica por tema.', '');
     }
     for (const b of p.bloques ?? []) {
       lineas.push(`**${b.titulo}**`, '');
@@ -1609,7 +1534,8 @@ function main() {
   const curso = JSON.parse(fs.readFileSync(ENTRADA, 'utf8'));
 
   const organizacion = JSON.parse(fs.readFileSync(ORGANIZACION, 'utf8'));
-  const { paginas, avisos } = organizar(curso, organizacion);
+  const roadmap = JSON.parse(fs.readFileSync(ROADMAP, 'utf8'));
+  const { paginas, avisos } = organizar(curso, organizacion, roadmap);
   const temas = paginas.filter((p) => p.grupo === 'unidades');
 
   fs.mkdirSync(DIR_SECCIONES, { recursive: true });
@@ -1621,7 +1547,7 @@ function main() {
     const vecinos = i < 0 ? {} : { anterior: temas[i - 1], siguiente: temas[i + 1] };
     fs.writeFileSync(
       path.join(DIR_SECCIONES, `${p.id}.html`),
-      paginaSeccion(p, vecinos, { temas, etapas: organizacion.etapas ?? {} }),
+      paginaSeccion(p, vecinos),
       'utf8',
     );
   }

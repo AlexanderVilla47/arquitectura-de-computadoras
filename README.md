@@ -78,6 +78,14 @@ Video Explicación Ejercicio 5
 https://youtu.be/yyyyy
 ```
 
+### Cambiar los puntajes del roadmap
+
+En la página del Roadmap, tocá **Puntuar temas** y marcá del 1 al 5 la teoría y la
+práctica. Queda guardado solo en ese navegador. Para publicarlo, tocá **Copiar para
+publicar**, reemplazá el contenido de `data/roadmap.json` y corré `npm run build`.
+
+El roadmap crítico se arma solo con los temas que tienen 3 o más.
+
 ### Agregar una unidad o una carpeta entera
 
 - **Unidad nueva**: creá la carpeta `Aula Cursado Especial/Archivos/9. Lo que sea/`.
@@ -131,7 +139,7 @@ original sin tocar está en `_NoPublicar/Originales/`.
 Aula Cursado Especial/
   Archivos/<N>. <Tema>/     material de las 8 unidades (+ links.txt opcional)
   ImagenesOrden/            capturas del aula original, de referencia
-  cronograma                planificación pegada del campus
+  cronograma                planificación original del campus, de referencia
   Videos Teoria.docx        tabla de videos con sus links de YouTube
 Recursos Extras/
   Teoria/                   apuntes completos y resúmenes
@@ -142,16 +150,17 @@ Recursos Extras/
 _Entrada/                   buzón: tirá acá lo nuevo y después se clasifica
 _NoPublicar/                fuera del repo: libros con copyright y originales
 data/curso.json             inventario generado del material
+data/roadmap.json           temas del roadmap y sus puntajes (editable a mano)
 data/organizacion.json      dónde va cada cosa y cómo se llama (editable a mano)
 scripts/
   scan.mjs                  disco  -> curso.json
   build.mjs                 curso.json + organizacion.json -> site/
-  lib/                      lector de .docx, parser del cronograma, utilidades
+  lib/                      lector de .docx, roadmap interactivo, utilidades
 site/                       el sitio generado (no editar: se pisa en cada build)
 ```
 
-El `cronograma` y el `Videos Teoria.docx` **se leen automáticamente**. El `.docx`
-se abre con un lector de ZIP escrito en Node puro (`scripts/lib/docx.mjs`), así que
+El `Videos Teoria.docx` **se lee automáticamente**: se
+abre con un lector de ZIP escrito en Node puro (`scripts/lib/docx.mjs`), así que
 si actualizás el documento, `npm run actualizar` levanta la tabla nueva sola.
 
 ---
@@ -173,7 +182,7 @@ _Generado por `npm run build` — no lo edites a mano._
 <details>
 <summary><b>Roadmap</b></summary>
 
-Roadmap completo de 16 etapas y versión crítica.
+Completo y crítico, con puntajes de teoría y práctica por tema.
 
 </details>
 

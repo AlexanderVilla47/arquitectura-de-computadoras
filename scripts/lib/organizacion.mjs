@@ -14,7 +14,7 @@ const PROPIAS = {
 
 const sinNumero = (titulo) => titulo.replace(/^\s*\d+\s*[.\-–]\s*/, '');
 
-export function organizar(curso, organizacion) {
+export function organizar(curso, organizacion, roadmap) {
   const avisos = [];
   const material = new Map();
   const seccionDe = new Map();
@@ -29,8 +29,16 @@ export function organizar(curso, organizacion) {
   const paginas = [];
   const secciones = new Map(curso.secciones.map((s) => [s.id, s]));
 
-  const roadmap = curso.secciones.find((s) => s.tipo === 'cronograma');
-  if (roadmap) paginas.push({ ...roadmap, nombre: roadmap.titulo });
+  paginas.push({
+    id: '00-roadmap',
+    grupo: 'inicio',
+    tipo: 'roadmap',
+    titulo: 'Roadmap',
+    nombre: 'Roadmap',
+    subtitulo: 'Qué estudiar, a tu ritmo',
+    datos: roadmap,
+    items: [],
+  });
 
   for (const def of organizacion.paginas) {
     const base = { ...secciones.get(def.id), ...PROPIAS[def.id] };

@@ -11,7 +11,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { gruposDeVideos } from './lib/docx.mjs';
-import { parsearCronograma } from './lib/cronograma.mjs';
 import { leerCuestionario } from './lib/cuestionarios.mjs';
 import {
   RAIZ,
@@ -33,8 +32,6 @@ const SUBTITULO = 'UTN FRRE';
 
 const SALIDA = path.join(RAIZ, 'data', 'curso.json');
 const DIR_AULA = 'Aula Cursado Especial/Archivos';
-const ARCHIVO_CRONOGRAMA = 'Aula Cursado Especial/cronograma';
-const ARCHIVO_CRITICO = 'Aula Cursado Especial/roadmap-critico.json';
 const ARCHIVO_VIDEOS = 'Aula Cursado Especial/Videos Teoria.docx';
 const DIR_CUESTIONARIOS = 'Recursos Extras/Cuestionarios';
 const DIR_ENTRADA = '_Entrada';
@@ -227,26 +224,6 @@ function idDeSeccion(nombreCarpeta) {
 // Construcción de secciones
 // ---------------------------------------------------------------------------
 
-function seccionCronograma() {
-  if (!existe(ARCHIVO_CRONOGRAMA)) return null;
-  return {
-    id: '00-roadmap',
-    orden: 1,
-    grupo: 'inicio',
-    tipo: 'cronograma',
-    titulo: 'Roadmap',
-    subtitulo: 'Todo el recorrido, a tu ritmo',
-    ruta: ARCHIVO_CRONOGRAMA,
-    datos: {
-      ...parsearCronograma(abs(ARCHIVO_CRONOGRAMA)),
-      critico: existe(ARCHIVO_CRITICO)
-        ? JSON.parse(fs.readFileSync(abs(ARCHIVO_CRITICO), 'utf8'))
-        : null,
-    },
-    items: [],
-  };
-}
-
 function seccionVideos() {
   if (!existe(ARCHIVO_VIDEOS)) return null;
 
@@ -384,7 +361,6 @@ function seccionCuestionarios() {
 
 function escanear() {
   return [
-    seccionCronograma(),
     seccionVideos(),
     ...seccionesDeUnidades(),
     ...seccionesExtras(),
