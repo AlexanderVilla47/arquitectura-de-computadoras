@@ -423,7 +423,7 @@ El recorrido completo y los temas de teoría que seguro toman.
 <details>
 <summary><b>Exámenes</b></summary>
 
-[162 ejercicios de finales y parciales, por tema](data/ejercicios-examenes.md)
+[168 ejercicios de finales y parciales, por tema](data/ejercicios-examenes.md)
 
 **Qué toman**
 

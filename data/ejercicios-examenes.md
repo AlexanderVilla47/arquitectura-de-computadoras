@@ -27,6 +27,7 @@ Después de editar: npm run build
 [fuente] comp = Recursos Extras/Examenes/Parciales/09. Compilado 1er parcial.pdf
 [fuente] asm = Recursos Extras/Material Propio/09 8086 y Assembler/6 Assembler - parciales y finales.html
 [fuente] lab = https://claude.ai/artifact/FTC3EEscvF89Y3L5U2zQhd
+[fuente] pract = https://claude.ai/artifact/Tkhbp2MRymcW7zz9NkbLec
 [fuente] roadmap = site/secciones/00-roadmap.html
 
 # Códigos y Hamming
@@ -50,6 +51,7 @@ Determinar si el mensaje es correcto y, si no lo es, indicar la posición del er
 | `010011110111` | Exceso en 3 (número de dos dígitos) | Final sin fecha (10%) [ger:2] |
 | `000011100101` | Exceso en 3, Gray y ASCII | Parcial 02-06-2016, tema 2 (20%) [p1:44] |
 | `101010000101` | BCD, Gray y ASCII | Parcial 04-10-2024, tema 1 (20%) [comp:14] |
+| `101010000101` | ASCII, Gray y Aiken | Finales 12-12-2024, ej. 3 y 18-12-2025, ej. 2 (10%) [pract] |
 | `101010000101` | Gray y Aiken (número de dos dígitos) | Final sin fecha (10%) [ger:2] |
 | `101010000101` | Gray (número de dos dígitos) | Final sin fecha (15%) [ger:2] |
 | `011011100000` | Exceso en 3, Gray y EBCDIC | Parcial 17-05-2025, tema 1 (15%) [comp:15] |
@@ -68,26 +70,34 @@ Mismo procedimiento, con más bits de paridad.
 | `0011010000110101` | Exceso en 3, Gray y ASCII, a partir de la cadena original sin corregir | Parcial 16-05-2026, tema 1 (20%) [comp:17] |
 | `0011011000110101` | Exceso en 3, Gray y ASCII, a partir de la cadena original sin corregir | Parcial 16-05-2026, tema 2 (20%) [comp:18] |
 | `00010110011101100` | Explicar cada paso y decir qué número es si está en Gray | Final 27-02-2025 (10%) [f250227] |
+| `11101010001101100` | Explicar cada paso y decir qué número es si está en Aiken | Final sin fecha (10%) (por el resto del examen, sería el 08-07-2020) [pract] |
 
 ## Hamming y pasaje directo entre bases
 @F Final 03-08-2023, ej. 3 (10%) [f230803]
+@F 20-12-2018, ej. 1 (10%) [pract]
 @F Sin fecha (10%), recopilación de Geradem [ger:2]
 Verificar con el método de Hamming si la cadena `100011000011000` es correcta. Si no lo es, indicar la posición del error y extraer los bits de paridad.
 - Final 03-08-2023: los bits restantes están en base 9; convertirlos a base 3 por pasaje directo.
+- Final 20-12-2018: igual, de base 9 a base 3. En la transcripción la cadena tiene un cero menos: `10001100011000`.
 - Otra versión: los bits restantes están en octal; convertirlos a hexadecimal por pasaje directo.
 
 ## Codificar un número y aplicarle Hamming
+@F Finales de 2026 y sin fecha, 10 a 15%
 @P Primer parcial sin fecha, ej. 3 [p1:25] [p1:40] [p1:42]
 Representar el número en el código pedido y después codificar el resultado con Hamming.
 
 | Número | Código | Dónde se tomó |
 |---|---|---|
-| 81 | Gray | Serie A, tema 1 [p1:25] |
-| 81 | BCD (corregido a mano sobre EBCDIC) | Serie A, tema 2 [p1:25] |
-| 74 | 84-2-1 | Serie B, tema 1 [p1:40] |
-| 81 | Aiken | Serie B, tema 2 [p1:41] |
-| 79 | 84-2-1 | Serie C, tema 1 [p1:42] |
-| 79 | ASCII | Serie C, tema 2 [p1:43] |
+| 467 | Aiken | Final 10-06-2026, ej. 2 (10%) [pract] |
+| 743 | Gray (no aclara si es por dígito o del número binario) | Final 05-03-2026, ej. 1 (10%) [pract] |
+| 625 | Aiken | Final 19-02-2026, ej. 3 (15%) [pract] |
+| 386 | Aiken | Final sin fecha, ej. 2 (10%) (por el resto del examen, sería el 18-02-2021) [pract] |
+| 81 | Gray | Parcial, serie A, tema 1 [p1:25] |
+| 81 | BCD (corregido a mano sobre EBCDIC) | Parcial, serie A, tema 2 [p1:25] |
+| 74 | 84-2-1 | Parcial, serie B, tema 1 [p1:40] |
+| 81 | Aiken | Parcial, serie B, tema 2 [p1:41] |
+| 79 | 84-2-1 | Parcial, serie C, tema 1 [p1:42] |
+| 79 | ASCII | Parcial, serie C, tema 2 [p1:43] |
 
 ## Codificar −52
 @F Sin fecha (10%), recopilación de Geradem [ger:2]
@@ -382,14 +392,24 @@ Por una única entrada X llega un flujo continuo de bits. Cada vez que se detect
 @P 04-10-2024, tema 1, ej. 4 (15%, solo el diagrama) [comp:14]
 El circuito recibe una transmisión en serie, primero los bits de mayor peso. Al detectar 001 pone la salida en 1 y la mantiene hasta detectar 100; ahí pasa a 0 y se mantiene hasta un nuevo 001. Indicar cuántos biestables necesita la solución.
 
+## Detector del patrón 001011
+@F 20-12-2018, ej. 3 (45%; JK, T y D) [pract]
+La entrada E llega en serie, de izquierda a derecha. La salida S vale 1 en el instante en que se reconoce el patrón 001011 y 0 en los demás casos. Un bit fuera de secuencia no invalida necesariamente lo anterior: si llegan 3 ceros seguidos, los 2 últimos son parte de una secuencia correcta.
+- a) Diagrama de estados.
+- b) Tabla de verdad con biestables JK, T y D, de más a menos significativo.
+- c) Circuito simplificado.
+
 ## Tres o más unos seguidos
 @F 18-02-2016 (45%, JK) [lab]
+@F 20-02-2020, ej. 2: corregir un circuito dado [pract]
 @F Sin fecha (45%, JK), recopilación de Geradem [ger:3]
 Un sistema recibe datos de 1 bit por X. Diseñar un circuito que dé Z = 1 cuando se haya recibido X = 1 durante tres o más intervalos.
 - X: `011001011101111110`
 - Z: `000000000100011110`
 
 Se pide diagrama de estados, tabla, simplificaciones y circuito con JK.
+
+En el final del 20-02-2020 daban dibujado un circuito que intentaba detectar esto y tenía un fallo: había que indicar cuál era y corregirlo.
 
 ## NORTE-ESTE-ESTE o SUR-ESTE-ESTE
 @F Sin fecha (45%, T), recopilación de Geradem [ger:3]
@@ -452,6 +472,10 @@ R1 y R2 son registros de desplazamiento de 8 bits que guardan N1 y N2. Por las e
 @F 01-08-2012 (45%, JK) [lab]
 @F Sin fecha (45%, JK), recopilación de Geradem [ger:4]
 Las entradas X1 y X2 forman un número natural N de 2 bits. Si N es mayor que el valor inmediatamente anterior, Z1 = 1; si es menor, Z2 = 1; en otro caso, Z1 = Z2 = 0. Se pide diagrama, tabla, simplificaciones y circuito con JK.
+
+## Cuántos ceros faltan para un múltiplo de 4
+@F 01-03-2018, según lo recordado por un estudiante [pract]
+El circuito cuenta los ceros que entran por dos entradas. Las dos salidas avisan cuántos ceros faltan para que la cantidad total sea múltiplo de 4. Ejemplo: si llega 10, faltan 3 ceros y la salida es 11; si después entra 00, falta 1 y la salida es 01.
 
 ## Descontador módulo 3 con enable y reset
 @F 28-02-2013 (40%, JK) [lab]
@@ -522,6 +546,21 @@ Un teclado permite ingresar dígitos de 0 a 3 y la clave fija es 2103 (el 2 es e
 ## Control del nivel de emisión de un móvil
 @F 12-12-2024 (45%, JK) [lab]
 Las entradas E1 E0 informan la estimación: 00 no válida, 01 demasiado baja, 10 adecuada, 11 demasiado alta. Se sube el nivel (salida S) si las dos últimas estimaciones válidas fueron bajas y se baja (salida B) si fueron altas. No hay solapamiento después de un cambio, y S y B se activan un solo ciclo.
+
+## Montacargas de tres niveles
+@F 22-02-2024, ej. 2 (45%, T); en otra parte de la recopilación figura como 24-02-2022 [pract]
+Un montacargas se mueve entre planta baja, entrepiso y planta alta. El circuito analiza una cadena de 2 bits que ingresa en serie y determina qué acciones realizar y en qué lugar debe quedar.
+- a) Definir entradas, salidas y estados.
+- b) Diagrama y tabla de estados.
+- c) Circuito con biestables T.
+
+## Detector de vehículos en sentido contrario
+@F 19-12-2022, ej. 2 (45%, JK) [pract]
+Detectar los vehículos que circulan en dirección contraria por una carretera; ingresa uno solo por vez. Las entradas e1 y e2 vienen de dos células fotoeléctricas, separadas por una distancia menor que el largo del vehículo y que la separación entre vehículos. El orden en que se activan indica el sentido: el que circula bien pasa por los estados m1, m2, m3 y m4 (primero e1 y después e2); el que circula mal, por m1, m5, m6 y m7 (al revés).
+- a) Diagrama de transición, aclarando entradas, salidas y estados.
+- b) Tabla de estados.
+- c) Simplificación por Karnaugh.
+- d) Circuito con JK.
 
 ## Barreras de un paso a nivel
 @F 22-02-2024 (40%, T) y 19-02-2015 (T) [lab]
@@ -693,6 +732,7 @@ JK para A2, D para A1 y T para A0.
 
 ## Registro AC de 4 bits con sumador
 @P 11-10-2013, tema 1, ej. 3 (30%): JK y sumador base 11 [p2:22]
+@F 28-04-2022, ej. 3, según lo recordado por un estudiante: sumador base 13 de dos bloques [pract]
 @F Sin fecha (40%): T y sumador base 9, recopilación de Geradem [ger:7]
 @F Sin fecha (45%): T y sumador base 13, recopilación de Geradem [ger:7]
 Además del registro, diseñar el sumador con su detector y su corrector. El sumador hace AC ← (AC) + (Bus M).
@@ -705,6 +745,8 @@ Además del registro, diseñar el sumador con su detector y su corrector. El sum
 | Transferir al Bus M el complemento a la base de AC | | | 010 |
 | Detección | 11, AC = 1010 | 11, AC = 1010 | 011, AC = 1011 |
 | Desplazamiento cíclico a izquierda | | | 100 |
+
+En el final del 28-04-2022 las operaciones eran sumador base 13, desplazamiento cíclico a izquierda, detección de AC igual a cero y complemento a la base de AC.
 
 ## Registro de 3 bits con carga y salida en paralelo
 @F Sin fecha (35%, T), recopilación de Geradem [ger:8]
@@ -739,12 +781,13 @@ Diseñar el sumador, el detector y el corrector.
 | 14 | | 04-11-2011, tema 1 [p2:12] |
 | 14 | Con semisumador, sumador completo, detector y corrector | Recuperatorio 27-02-2014, tema 1 (30%) [p2:25] |
 
-## Sumador de dos dígitos en base 13 o 11 con lógica de control
+## Sumador de dos dígitos en base 13, 12 u 11 con lógica de control
+@F Sin fecha, ej. 3 (45%): base 12 (por el resto del examen, sería el 08-07-2020) [pract]
 @F Sin fecha (45%), recopilación de Geradem: base 13 [ger:7]
 @F Sin fecha (45%), recopilación de Geradem: base 11 [ger:8]
 Diseñar el sumador, el detector y el corrector, y agregar la lógica de control para transferir el resultado al registro AC, construido con biestables T.
 - **Base 13:** además, detectar resultado igual a cero y desplazamiento cíclico a derecha de AC.
-- **Base 11:** además, detectar resultado igual a cero, desplazamiento cíclico a izquierda y complemento a la base de AC.
+- **Base 12 y base 11:** además, detectar resultado igual a cero, desplazamiento cíclico a izquierda y complemento a la base de AC.
 
 ## Sumador BCD ALFA de dos dígitos
 @F Sin fecha (45%), recopilación de Geradem [ger:7]
@@ -789,7 +832,11 @@ Con los datos conocidos, calcular el resto de la tabla: compuertas AND y entrada
 
 | Organización 2D | Organización 2½D | Organización 3D | Dónde se tomó |
 |---|---|---|---|
-| Sin datos | Puntos, entradas 83886080; escritura, entradas 2048 | Decodificadores, AND 2048 | Final 06-03-2025, ej. 2 (10%) [f250306] |
+| Sin datos | Puntos, entradas 83886080; escritura, entradas 2048 | Decodificadores, AND 2048 | Final 06-03-2025, ej. 2 (10%) [f250306]; final 16-04-2026, ej. 2 (10%) [pract] |
+| No se pide | Puntos, entradas 268307456 (así figura; por los otros datos debería ser 268435456); escritura, entradas 2048 | Decodificadores, AND 2048 | Final 06-08-2026, ej. 2 (10%) [pract] |
+| Decodificadores, AND 1024010 (así figura) | Sin datos | Lectura, entradas 16 | Final 22-02-2024, ej. 3 (10%) [pract] |
+| No se pide | Puntos, entradas 268435456; escritura, entradas 2048 | Decodificadores, AND 2048 | Final 21-12-2023, ej. 3 (10%) [pract] |
+| Sin datos | Decodificadores, AND 1536; puntos, entradas 54525952; lectura, entradas 13338; escritura, entradas 1024 | No se pide el 19-12-2022; sin datos el 03-03-2022 | Finales 19-12-2022 y 03-03-2022, ej. 3 (10%) [pract] |
 | Puntos, AND 2359296 y entradas 6291456 | Decodificadores, AND 384; lectura, AND 3096; escritura, entradas 256 | Sin datos (en algunos temas no está y vale 10%) | Final sin fecha (15%) [ger:9] |
 | Puntos, entradas 33554432 | Decodificadores, AND 768; lectura, AND 8224; escritura, entradas 512 (en otra versión, 256) | No se pide | Final sin fecha (20%) [ger:9] |
 | Puntos, entradas 33554432 | Decodificadores, AND 768; lectura, AND 8224 y entradas 16448; escritura, AND 256 y entradas 512 | Puntos, entradas 46137344 | Final sin fecha (20%) [ger:9] |
@@ -826,6 +873,7 @@ Con este punto de memoria, determinar la cantidad de compuertas AND, NOR y NOT, 
 
 ## Bits de buses y registros, y compuertas de una memoria 2½D
 @F 20-02-2025, ej. 2 (10%) [f250220]
+@F 28-04-2022, ej. 1, sin los datos [pract]
 @F Sin fecha (20%) y (10%), recopilación de Geradem [ger:8]
 Para una máquina Von Neumann, determinar cuántos bits tiene cada bus y cada registro. Calcular compuertas AND y entradas si la memoria es 2½D, para el decodificador, los puntos de memoria, la lectura y la escritura. Justificar.
 
@@ -915,6 +963,14 @@ En [0x7FF; 0x806] están los estados de las alarmas de un robot: 0x01 activa y 0
 
 **Set:** 0000 Fin · 0001 Cargar AC · 0010 Almacenar AC · 0011 Cargar Ix · 0100 Cargar B · 0101 Salto incondicional · 0110 Salto si Ix = 0 · 0111 Salto si AC = 0 · 1000 Salto si AC < 0 · 1001 XOR · 1010 Restar · 1011 Incrementar Ix · 1100 Decrementar Ix · 1101 AND · 1110 Rotar a derecha · 1111 Rotar a izquierda
 
+## Complemento a la base de los menores o iguales a 0x0F
+@F 03-03-2022, ej. 1 (45%) [pract]
+Recorrer el intervalo A = [0x3A; 0x45]. Si el contenido es menor o igual a 0x0F, poner su complemento a la base en el intervalo B, que empieza en 0x10; si no, poner en 0 esa posición de A. Además, contar las posiciones con un valor menor o igual a 0x0F y guardar la cantidad en 0x50. Se pide diagrama de flujo y programa.
+
+**Formato:** CO bits 0 a 3, MD 4 y 5, Ix 6 y 7, Acc 8, D 9 a 20. MD: 00 inmediato, 01 directo, 10 indirecto. Ix: 00 no usa, 01 Ix1, 10 Ix2, 11 Ix3. Acc: 0 no usa, 1 usa accesorio.
+
+**Set:** 0000 Fin · 0001 Cargar AC · 0010 Cargar Ix · 0011 Almacenar AC · 0100 Salto si Ix = 0 · 0101 Salto incondicional · 0110 Sumar · 0111 Restar · 1000 Decrementar Ix · 1001 Salto si AC < 0 · 1010 Salto si AC = 0 · 1011 Salto si AC > 0 · 1100 AND · 1101 Incrementar Ix · 1110 XOR
+
 ## Mayor o menor valor de un intervalo
 @F 08-07-2020, ej. 2 (45%): mayor valor [lab]
 @F 18-02-2021, ej. 3 (45%): menor valor [lab]
@@ -942,6 +998,10 @@ El intervalo [0x1A; 0x2A] contiene enteros positivos. Ordenarlo de mayor a menor
 @F 10-12-2015 (45%) [lab]
 @F Sin fecha (45%), recopilación de Geradem [ger:10]
 En [0x7B; 0x8E] hay números en BCD de dos dígitos. Sumar los contenidos de las posiciones contiguas; cada número se suma una sola vez. Guardar los resultados, en BCD, a partir de 0x10. Se pide diagrama de flujo, definición del RI, definición del set de instrucciones y programa.
+
+## Suma BCD de dos intervalos en un tercero
+@F 20-02-2020, ej. 1, según lo recordado por un estudiante [pract]
+Sumar los contenidos de un intervalo, números BCD de un dígito, con los de las posiciones análogas de otro y guardar los resultados en las posiciones análogas de un tercero. El set de instrucciones no traía una para sumar y la cátedra la agregó durante el examen. No se pedía el diagrama de flujo, pero descontaban puntos si faltaba.
 
 ## Mover los contenidos distintos o mayores que 0xFA
 @F 01-08-2012 (40%): distintos, a partir de 0x71 [lab]
@@ -1142,16 +1202,17 @@ Dado un arreglo precargado de 12 números y uno ingresado por teclado, guardar e
 
 ## Contenidos de un vector que son dígitos en ASCII
 @F 24-02-2022 (45%) [lab]
+@F 22-02-2024, ej. 1 (45%): mismo enunciado, puede ser el mismo examen [pract]
 Recorrer un vector precargado de 10 elementos, determinar cuáles corresponden a números en ASCII e imprimirlos.
 
 ## Otros finales, sin la fecha exacta
 @F Según lo recordado por estudiantes [lab]
 - Ordenar una cadena ingresada con el método de burbuja (abril de 2024).
-- Mostrar al revés una cadena ingresada (junio de 2022 y febrero de 2024).
+- Mostrar al revés una cadena ingresada (junio de 2022 y febrero de 2024). El 09-06-2022 la idea era usar la pila: PUSH al leer y POP al imprimir [pract].
 - Decir si la cantidad de unos de una cadena binaria es par o impar (marzo de 2023).
 - Reconocer si en una cadena aparecen los caracteres "es" seguidos (febrero de 2023).
 - Dado un vector precargado (a, 1, v, t, y), pasar a otro los elementos distintos de un carácter ingresado e imprimirlo (febrero de 2023).
-- Decir si dos cadenas ingresadas son iguales (junio de 2022).
+- Decir si dos cadenas del mismo largo son iguales (2022; la fecha figura como 04-06 y como 04-08) [pract].
 - Decir si un dígito ingresado es primo.
 - Poner en mayúscula solo las consonantes de una cadena, guardarlas en un vector e imprimirlo.
 - Ingresar dígitos hasta ENTER y mostrar la suma de los pares y, en otra línea, la de los impares.
@@ -1204,8 +1265,11 @@ El intervalo V1 [0x25; 0x2F] tiene valores que representan errores de un conjunt
 Recorrer [0x10; 0x1F] y hacer el XOR entre los bits 0 y 7 de cada posición par. Guardar el resultado en el bit 0 de la posición impar siguiente y poner a cero el resto de ese registro.
 
 ## Suma BCD de dos intervalos
+@F 20-12-2018, ej. 2 (45%), PIC 16F84 [pract]
 @F Sin fecha (45%), recopilación de Geradem [ger:17]
 [0x10; 0x1F] y [0x20; 0x2F] contienen números BCD válidos. Sumar en BCD las posiciones análogas y dejar el resultado en el segundo intervalo.
+
+En el final del 20-12-2018 los números son de dos dígitos, el resultado corregido queda en el primer intervalo y el acarreo de la segunda etapa, en el segundo.
 
 ## Complemento a la base de un intervalo
 @F Sin fecha (40%), recopilación de Geradem [ger:17]
