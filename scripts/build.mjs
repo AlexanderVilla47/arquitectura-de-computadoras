@@ -1410,9 +1410,9 @@ ${lecturas}
     </div>
   </section>
 
-${bloque('Temas', 'Todo lo de cada tema, junto', temas, 'tres', 120, 'temas')}
+${bloque('Para organizarte', 'Qué estudiar y con qué practicar', guias, 'tres', 120)}
 
-${bloque('Para organizarte', 'Qué estudiar y con qué practicar', guias, 'tres', 240)}
+${bloque('Temas', 'Todo lo de cada tema, junto', temas, 'tres', 240, 'temas')}
 <script type="application/json" id="indice">${indiceDeBusqueda(paginas)}</script>
 <script>${BUSCADOR}</script>`,
     },
