@@ -102,23 +102,27 @@
         }
       ],
       "teoria": "Es la teoría de los temas de arriba que tenés que saber de memoria, para explicarla y dibujarla.",
-      "teoria_despues": "Cuando termines los siete temas y la lista de Mauro, **repasá todas las unidades de atrás para adelante**, de la 8 a la 1, con la [lista completa de temas](#completo). Creo que lo último de la materia es lo más probable que tome, si no toma lo que le encanta. No es lo único que tenés que ver, pero en ese repaso prestale más atención a esto, **en orden de importancia**:",
+      "teoria_despues": "Si ya terminaste con la lista de temas, seguí en este orden: **primero las últimas unidades, y después el resto, de atrás para adelante**.",
       "teoria_orden": [
         {
-          "titulo": "Canales",
-          "texto": "Enlace programado y programa de canal."
+          "titulo": "Canales y lenguaje de máquina",
+          "texto": "Mauro considera que si sabés muy bien Assembler, ya sabés estos dos: por eso últimamente toma Assembler. Pero por ahí te sorprende. De canales, mirá enlace programado y programa de canal; de lenguaje de máquina, recorrer un intervalo y usar índices."
         },
         {
-          "titulo": "Memoria central",
+          "titulo": "Completar memoria central",
           "texto": "Organización 2D, 2½D y 3D, con sus compuertas; clasificación de memorias; y memorias estáticas y dinámicas."
         },
         {
-          "titulo": "Cronogramas de ALM y SAI",
-          "texto": "Son los dibujos que muestran qué señales se activan en cada fase de una instrucción. El de la suma ya está en la lista de Mauro: con ese entendido, estos salen más fácil."
+          "titulo": "Completar unidad de control",
+          "texto": "Los cronogramas de ALM y SAI: son los dibujos que muestran qué señales se activan en cada fase de una instrucción. El de la suma ya está en la lista de Mauro: con ese entendido, estos salen más fácil."
         },
         {
-          "titulo": "Las primeras unidades y lo que más se repite en el multiple choice",
-          "texto": "Generaciones de computadoras y qué apareció en cada una; paridad y EBCDIC; FNC, FND, minitérminos y maxitérminos; y las definiciones de computador, sistema digital y circuito combinacional. Si te queda tiempo, sumá registros con biestables, reglas de Boole, comparadores y sistemas de numeración. Para practicarlo, hacé el [cuestionario de parciales anteriores](../../Recursos%20Extras/Cuestionarios/07-parciales-anteriores.html)."
+          "titulo": "Completar ALU",
+          "texto": "Sumadores en BCD y otras bases, operaciones elementales y mini ALU."
+        },
+        {
+          "titulo": "Lo demás de las primeras unidades",
+          "texto": "Lo que más se repite en el multiple choice: generaciones de computadoras y qué apareció en cada una; paridad y EBCDIC; FNC, FND, minitérminos y maxitérminos; y las definiciones de computador, sistema digital y circuito combinacional. Si te queda tiempo, sumá registros con biestables, reglas de Boole, comparadores y sistemas de numeración. Para practicarlo, hacé el [cuestionario de parciales anteriores](../../Recursos%20Extras/Cuestionarios/07-parciales-anteriores.html)."
         }
       ],
       "ritmo": "La última semana, solo simulacros y repaso de esquemas."
