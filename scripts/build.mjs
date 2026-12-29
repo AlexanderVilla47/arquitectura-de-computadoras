@@ -795,7 +795,7 @@ a { color: inherit; text-decoration: none; }
 /* ================================ Roadmap ============================== */
 
 .rm-tit { font-size: 1.35rem; margin: 44px 0 6px; scroll-margin-top: 110px; }
-.rm-nota { color: var(--apagado); margin: 0 0 6px; max-width: 68ch; }
+.rm-nota { color: var(--apagado); margin: 0 0 6px; }
 .rm-nota a, .paso a { text-decoration: underline; text-underline-offset: 3px; }
 .rm-sub { font-size: 1.08rem; margin: 30px 0 8px; }
 .rm-nota strong, .paso strong { color: var(--tinta); }
@@ -808,16 +808,13 @@ a { color: inherit; text-decoration: none; }
 .camino .ir { margin-top: auto; padding-top: 6px; color: var(--tinta); font-size: .92rem; text-decoration: underline; text-underline-offset: 3px; }
 
 .pasos { list-style: none; counter-reset: paso; padding: 0; margin: 12px 0; }
-.paso { counter-increment: paso; position: relative; padding: 0 0 16px 46px; max-width: 72ch; color: var(--apagado); }
+.paso { counter-increment: paso; position: relative; padding: 0 0 16px 46px; color: var(--apagado); }
 .paso::before {
   content: counter(paso); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%;
   display: grid; place-items: center; font-family: var(--mono); font-size: .85rem; color: var(--tinta);
   border: 1px solid var(--borde-vivo); background: var(--superficie);
 }
 .paso strong { display: block; }
-
-.pedido { border: 1px solid var(--borde-vivo); border-radius: 10px; padding: 13px 16px; margin: 4px 0 10px; max-width: 72ch; }
-.pedido p { margin: 6px 0 0; color: var(--apagado); }
 
 .paso p { margin: 3px 0 0; }
 .paso p b { color: var(--tinta); font-weight: 600; }
@@ -1294,12 +1291,13 @@ const ABRIR_PARTES = `
 
 /** Consejos para elegir la teoría, estudiar cada tema y preparar el final. */
 function guiaDeEstudio(guia, critico) {
-  const { intro, teoria, teoria_nota: nota, profundidad, ia, ia_nota: iaNota, pasos, simulacro, orden, final } = guia;
+  const { apertura, intro, teoria, teoria_nota: nota, profundidad, pasos, simulacro, orden, final } = guia;
   const parrafo = (texto) => `    <p class="rm-nota">${conEnlaces(texto)}</p>`;
   const enPasos = (lista) => `    <ol class="pasos">
 ${lista.map((p) => `      <li class="paso"><strong>${esc(p.titulo)}</strong>${conEnlaces(p.texto)}</li>`).join('\n')}
     </ol>`;
-  const estudiar = `${parrafo(intro)}
+  const estudiar = `${parrafo(apertura)}
+${parrafo(intro)}
     <h3 class="rm-sub">1. Elegí con qué aprender la teoría</h3>
     <div class="caminos">
 ${teoria.map((t) => `      <a class="camino" href="${t.enlace}"><b>${esc(t.titulo)}</b><span>${esc(t.texto)}</span><span class="ir">${esc(t.accion)}</span></a>`).join('\n')}
@@ -1307,8 +1305,6 @@ ${teoria.map((t) => `      <a class="camino" href="${t.enlace}"><b>${esc(t.titul
 ${parrafo(nota)}
     <h3 class="rm-sub">2. No todo se estudia igual</h3>
 ${enPasos(profundidad)}
-    <div class="pedido"><b>Qué pedirle a la IA, junto con el apunte</b><p>${esc(ia)}</p></div>
-${parrafo(iaNota)}
     <h3 class="rm-sub">3. En cada tema, seguí estos pasos</h3>
 ${enPasos(pasos)}
     <h3 class="rm-sub">4. Cerrá con simulacros</h3>
