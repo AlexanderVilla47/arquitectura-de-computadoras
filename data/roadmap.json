@@ -57,6 +57,7 @@
     "final": {
       "aclaracion": "**Esto es una recomendación.** La cátedra puede tomar lo que quiera, pero está basada en los finales que tenemos: 18 completos y más de 100 ejercicios sueltos, desde 2011.",
       "practica": "**Este orden está basado en la parte práctica del final.** Más abajo están [los temas que toma Mauro en la teoría](#critico), y muchos coinciden. En cada tema aplicá los pasos de [Cómo estudiar](#como-estudiar): primero la teoría, después la práctica, y recién ahí el siguiente. Las cantidades “de 18” salen de los finales prácticos más recientes que tenemos completos, de agosto de 2023 a diciembre de 2026.",
+      "presentaciones": "**Para arrancar la práctica de cada tema, revisá primero las presentaciones de la cátedra.** Están en la sección [Temas](../index.html#temas): entrá a la unidad y buscá las que empiezan con “Clase” o “Presentación”. Ahí la cátedra suele dar los formatos y las convenciones que se usan en los ejercicios, y también trae ejemplos resueltos.",
       "ruta": [
         {
           "titulo": "Assembler 8086",
