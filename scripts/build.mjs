@@ -820,6 +820,7 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 720px) { .caminos, .prioridades li { grid-template-columns: 1fr; } }
 
 .parte { margin: 14px 0; }
+.parte .parte { border-color: var(--borde-vivo); }
 .parte summary { padding: 18px 20px; }
 .parte summary h2 { flex: 1; min-width: 0; margin: 0; font-size: 1.2rem; }
 .parte-cuerpo { padding: 14px 20px 20px; border-top: 1px solid var(--borde); }
@@ -842,7 +843,7 @@ a { color: inherit; text-decoration: none; }
 .ej summary { display: flex; align-items: center; gap: 12px; padding: 13px 16px; cursor: pointer; list-style: none; }
 .ej summary::-webkit-details-marker { display: none; }
 .ej summary::before { content: "+"; font-family: var(--mono); color: var(--apagado); width: 1ch; flex: none; }
-.ej[open] summary::before { content: "−"; }
+.ej[open] > summary::before { content: "−"; }
 .ej summary:hover { background: var(--elevada); border-radius: 10px; }
 .ej-tit { flex: 1; min-width: 0; font-weight: 600; }
 .ej-marcas { display: flex; gap: 6px; flex: none; }
@@ -1228,7 +1229,7 @@ const ABRIR_PARTES = `
   function abrir(id) {
     var e = id && document.getElementById(id);
     if (!e || !e.classList.contains('parte')) return;
-    e.open = true;
+    for (var p = e; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
     e.scrollIntoView();
   }
   function delHash() { abrir(decodeURIComponent(location.hash.slice(1))); }
@@ -1242,7 +1243,7 @@ const ABRIR_PARTES = `
 `;
 
 /** Consejos para elegir la teoría, estudiar cada tema y preparar el final. */
-function guiaDeEstudio({ intro, teoria, teoria_nota: nota, pasos, simulacro, final }) {
+function guiaDeEstudio({ intro, teoria, teoria_nota: nota, pasos, simulacro, final }, critico) {
   const parrafo = (texto) => `    <p class="rm-nota">${conEnlaces(texto)}</p>`;
   const enPasos = (lista) => `    <ol class="pasos">
 ${lista.map((p) => `      <li class="paso"><strong>${esc(p.titulo)}</strong>${conEnlaces(p.texto)}</li>`).join('\n')}
@@ -1269,13 +1270,15 @@ ${parrafo(final.otros)}
 ${temas(final.otros_temas)}
     <h3 class="rm-sub">Teoría</h3>
 ${parrafo(final.teoria)}
+${critico}
+${parrafo(final.teoria_despues)}
 ${enPasos(final.teoria_orden)}
 ${parrafo(final.ritmo)}`;
   return `${desplegable('como-estudiar', 'Cómo estudiar', estudiar)}
 ${desplegable('final', 'Si vas a rendir final, leé esto', directo)}`;
 }
 
-/** La guía, todos los temas y, abajo, lo que seguro toman en teoría. */
+/** La guía, con lo que seguro toman en teoría adentro de la parte del final, y todos los temas. */
 function cuerpoRoadmap(seccion) {
   const { temas, seguro_en_teoria: seguro } = seccion.datos;
   const h = matizDe(seccion);
@@ -1299,9 +1302,9 @@ ${filas.join('\n')}
     .join('\n');
 
   const nota = (texto) => `    <p class="rm-nota">${esc(texto)}</p>`;
-  return `${guiaDeEstudio(seccion.datos.como_estudiar)}
+  const critico = desplegable('critico', 'ESTO LE ENCANTA TOMAR A MAURO: ESTUDIAR SÍ O SÍ', `${nota('Temas de teoría. Es muy muy probable que te tome esto.')}\n${lista}`, `${cuantos(seguro, 'temas')} temas`);
+  return `${guiaDeEstudio(seccion.datos.como_estudiar, critico)}
 ${desplegable('completo', 'Roadmap completo', `${nota('Todos los temas, en orden y sin plazos: avanzá a tu ritmo.')}\n${completo}`, `${cuantos(temas, 'subtemas')} temas`)}
-${desplegable('critico', 'ESTO LE ENCANTA TOMAR A MAURO: ESTUDIAR SÍ O SÍ', `${nota('Temas de teoría. Es muy muy probable que te tome esto.')}\n${lista}`, `${cuantos(seguro, 'temas')} temas`)}
 <script>${ABRIR_PARTES}</script>`;
 }
 

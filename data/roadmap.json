@@ -107,7 +107,8 @@
           "antes": "Arquitectura del PIC"
         }
       ],
-      "teoria": "Empezá por [lo que le encanta tomar a Mauro](#critico) y preparalo para explicarlo y dibujarlo de memoria. Después completá **de atrás para adelante**: lo último de la materia es lo más importante.",
+      "teoria": "Empezá por esta lista y preparala para explicarla y dibujarla de memoria.",
+      "teoria_despues": "Después completá **de atrás para adelante**: lo último de la materia es lo más importante.",
       "teoria_orden": [
         {
           "titulo": "Canales",

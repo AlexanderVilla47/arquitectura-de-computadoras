@@ -673,6 +673,7 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 720px) { .caminos, .prioridades li { grid-template-columns: 1fr; } }
 
 .parte { margin: 14px 0; }
+.parte .parte { border-color: var(--borde-vivo); }
 .parte summary { padding: 18px 20px; }
 .parte summary h2 { flex: 1; min-width: 0; margin: 0; font-size: 1.2rem; }
 .parte-cuerpo { padding: 14px 20px 20px; border-top: 1px solid var(--borde); }
@@ -695,7 +696,7 @@ a { color: inherit; text-decoration: none; }
 .ej summary { display: flex; align-items: center; gap: 12px; padding: 13px 16px; cursor: pointer; list-style: none; }
 .ej summary::-webkit-details-marker { display: none; }
 .ej summary::before { content: "+"; font-family: var(--mono); color: var(--apagado); width: 1ch; flex: none; }
-.ej[open] summary::before { content: "−"; }
+.ej[open] > summary::before { content: "−"; }
 .ej summary:hover { background: var(--elevada); border-radius: 10px; }
 .ej-tit { flex: 1; min-width: 0; font-weight: 600; }
 .ej-marcas { display: flex; gap: 6px; flex: none; }
