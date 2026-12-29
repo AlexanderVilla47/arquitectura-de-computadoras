@@ -109,24 +109,16 @@
           "texto": "Enlace programado y programa de canal."
         },
         {
-          "titulo": "Organización de memoria 2D, 2½D y 3D, a fondo",
-          "texto": "Lo básico ya lo viste para la práctica: ahora, los esquemas completos con sus compuertas."
+          "titulo": "Memoria central",
+          "texto": "La organización 2D, 2½D y 3D a fondo, con los esquemas completos y sus compuertas; clasificación de memorias; y memorias estáticas y dinámicas."
         },
         {
           "titulo": "Cronogramas de las instrucciones",
           "texto": "Los de SAI y ALM."
         },
         {
-          "titulo": "Lo que más se repite en el multiple choice",
-          "texto": "Generaciones de computadoras y qué apareció en cada una; paridad y EBCDIC; FNC, FND, minitérminos y maxitérminos; y las definiciones de computador, sistema digital y circuito combinacional. Para practicarlo, hacé el [cuestionario de parciales anteriores](../../Recursos%20Extras/Cuestionarios/07-parciales-anteriores.html)."
-        },
-        {
-          "titulo": "El resto de memoria central",
-          "texto": "Clasificación de memorias, y memorias estáticas y dinámicas."
-        },
-        {
-          "titulo": "El resto de las primeras unidades",
-          "texto": "Registros con biestables, reglas de Boole, comparadores y sistemas de numeración."
+          "titulo": "Las primeras unidades y lo que más se repite en el multiple choice",
+          "texto": "Generaciones de computadoras y qué apareció en cada una; paridad y EBCDIC; FNC, FND, minitérminos y maxitérminos; y las definiciones de computador, sistema digital y circuito combinacional. Si te queda tiempo, sumá registros con biestables, reglas de Boole, comparadores y sistemas de numeración. Para practicarlo, hacé el [cuestionario de parciales anteriores](../../Recursos%20Extras/Cuestionarios/07-parciales-anteriores.html)."
         }
       ],
       "ritmo": "La última semana, solo simulacros y repaso de esquemas."
