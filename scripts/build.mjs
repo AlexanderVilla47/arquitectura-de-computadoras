@@ -640,6 +640,8 @@ a { color: inherit; text-decoration: none; }
 
 .lista li { border-bottom: 1px solid var(--borde); }
 .lista li:last-child { border-bottom: 0; }
+.lista .tema { padding: 11px 0; }
+.lista .tema .fila-desc { display: block; max-width: none; }
 
 .fila {
   --h: 220;
@@ -1349,8 +1351,10 @@ function cuerpoRoadmap(seccion) {
   const { temas, seguro_en_teoria: seguro } = seccion.datos;
   const h = matizDe(seccion);
   const cuantos = (grupos, clave) => grupos.reduce((n, g) => n + g[clave].length, 0);
-  const filaTema = (titulo, pagina, nota) => `      <li><a class="fila" style="--h:${h}" href="${encodeURIComponent(pagina)}.html">
-        <span class="fila-cuerpo"><span class="fila-nom">${esc(titulo)}</span>${nota ? `<span class="fila-desc">${esc(nota)}</span>` : ''}</span>
+  const temaSuelto = ({ titulo, nota }) =>
+    `      <li class="tema"><span class="fila-nom">${esc(titulo)}</span>${nota ? `<span class="fila-desc">${esc(nota)}</span>` : ''}</li>`;
+  const filaTema = (titulo, pagina) => `      <li><a class="fila" style="--h:${h}" href="${encodeURIComponent(pagina)}.html">
+        <span class="fila-cuerpo"><span class="fila-nom">${esc(titulo)}</span></span>
         <span class="fila-meta"><span class="accion">→</span></span>
       </a></li>`;
   const grupo = (titulo, filas) => `    <h3 class="grupo" style="--h:${h}">${esc(titulo)}</h3>
@@ -1359,7 +1363,7 @@ ${filas.join('\n')}
     </ul>`;
 
   const lista = seguro
-    .map((g) => grupo(g.titulo, g.temas.map((t) => filaTema(t.titulo, g.pagina, t.nota))))
+    .map((g) => grupo(g.titulo, g.temas.map(temaSuelto)))
     .join('\n');
   const completo = temas
     .map((t, i) =>
@@ -1368,7 +1372,7 @@ ${filas.join('\n')}
     .join('\n');
 
   const nota = (texto) => `    <p class="rm-nota">${esc(texto)}</p>`;
-  const critico = desplegable('critico', 'ESTO LE ENCANTA TOMAR A MAURO: ESTUDIAR SÍ O SÍ', `${nota('Temas de teoría. Es muy muy probable que te tome esto.')}\n${lista}`, `${cuantos(seguro, 'temas')} temas`);
+  const critico = desplegable('critico', 'ESTO LE ENCANTA TOMAR A MAURO: ESTUDIAR SÍ O SÍ', `${nota('Temas de teoría. Es muy muy probable que te tome esto. Buscalos en el apunte que elegiste.')}\n${lista}`, `${cuantos(seguro, 'temas')} temas`);
   return `${guiaDeEstudio(seccion.datos.como_estudiar, critico)}
 ${desplegable('completo', 'Extra: lista de temas completa en orden', `${nota('Para quien está cursando o empieza de cero. Cada tema te lleva a su material: avanzá a tu ritmo, sin plazos.')}\n${completo}`, `${cuantos(temas, 'subtemas')} temas`)}
 <script>${ABRIR_PARTES}</script>`;
