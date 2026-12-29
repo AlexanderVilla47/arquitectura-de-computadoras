@@ -73,7 +73,7 @@
         {
           "titulo": "ALU",
           "pagina": "04-alu",
-          "teoria": "primero, el diagrama completo de ABACUS; después, lo de ALU de la lista de Mauro. Para multiplicación y división, mirá antes las instrucciones básicas de lenguaje de máquina.",
+          "teoria": "primero, el diagrama completo de ABACUS; después, lo de ALU de la lista de Mauro.",
           "practica": "[registros de la ALU](91-finales-parciales.html#tema-alu-registros-y-operaciones). En 4 de 18, pero valió 40 y 45% en los dos últimos. Los [sumadores BCD y en otras bases](91-finales-parciales.html#tema-alu-sumadores-multiplicacion-y-division) no aparecen con fecha desde abril de 2022."
         },
         {
