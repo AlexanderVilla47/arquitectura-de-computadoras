@@ -25,6 +25,13 @@
       </span>
     </a>
     <nav class="nav" aria-label="Principal"><a href="../../site/secciones/00-roadmap.html">Roadmap</a><a href="../../site/index.html#temas" aria-current="page">Temas</a><a href="../../site/secciones/00-videos-teoria.html">Videos</a><a href="../../site/secciones/91-finales-parciales.html">Exámenes</a><a href="../../site/secciones/90-apuntes-teoria.html">Apuntes</a></nav>
+    <div class="buscador" role="search">
+      <input id="buscar" type="search" autocomplete="off" placeholder="Buscar…" aria-label="Buscar en todo el material">
+      <div class="panel-resultados" id="panel" hidden>
+        <p class="estado" id="estado" role="status"></p>
+        <ul class="lista" id="resultados"></ul>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -336,5 +343,6 @@
     <span>Arquitectura de Computadoras · UTN FRRE</span>
   </footer>
 </main>
+<script src="../../site/buscador.js"></script>
 </body>
 </html>

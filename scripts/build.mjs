@@ -4,7 +4,7 @@
 //
 //   node scripts/build.mjs
 //
-// Salida: site/index.html, site/estilos.css, site/secciones/<id>.html
+// Salida: site/index.html, site/estilos.css, site/buscador.js, site/secciones/<id>.html
 // y el índice del README entre los marcadores INDICE:INICIO / INDICE:FIN.
 //
 // Sin frameworks, sin CDNs, sin build tools. Todo abre con doble clic (file://).
@@ -272,6 +272,7 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   align-items: center;
   gap: 14px;
+  position: relative;
 }
 
 .marca { display: flex; align-items: center; gap: 11px; min-width: 0; }
@@ -316,7 +317,7 @@ a { color: inherit; text-decoration: none; }
 
 /* =============================== Portada ============================== */
 
-.hero { padding: 76px 0 62px; position: relative; }
+.hero { padding: 38px 0 0; position: relative; }
 
 .kicker {
   font-family: var(--mono);
@@ -327,7 +328,7 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 22px;
+  margin-bottom: 14px;
 }
 
 /* La "traza" es un cable de circuito que sale del kicker y se pierde. */
@@ -342,10 +343,10 @@ a { color: inherit; text-decoration: none; }
 .hero h1 {
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(34px, 6.6vw, 76px);
-  line-height: .95;
+  font-size: clamp(34px, 5.2vw, 58px);
+  line-height: .98;
   letter-spacing: -.022em;
-  margin: 0 0 22px;
+  margin: 0 0 14px;
   text-transform: uppercase;
 }
 
@@ -361,29 +362,29 @@ a { color: inherit; text-decoration: none; }
 
 .hero p {
   margin: 0;
-  max-width: 56ch;
+  max-width: 78ch;
   color: var(--apagado);
-  font-size: 16.5px;
-  line-height: 1.68;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 /* --- Panel de lecturas, tipo instrumental --- */
 .lecturas {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 1px;
-  margin-top: 46px;
+  margin-top: 24px;
   background: var(--borde);
   border: 1px solid var(--borde);
   border-radius: var(--radio);
   overflow: hidden;
 }
 
-.lectura-celda { background: var(--superficie); padding: 18px 20px; }
+.lectura-celda { flex: 1 1 150px; background: var(--superficie); padding: 13px 18px; }
 
 .lectura-celda .val {
   font-family: var(--mono);
-  font-size: 27px;
+  font-size: 23px;
   font-weight: 600;
   letter-spacing: -.02em;
   color: hsl(var(--senal) 82% 64%);
@@ -401,7 +402,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ========================== Títulos de bloque ========================= */
 
-.bloque { margin-top: 62px; }
+.bloque { margin-top: 38px; }
 
 .bloque-tit {
   display: flex;
@@ -854,9 +855,9 @@ a { color: inherit; text-decoration: none; }
 .ej summary:hover { background: var(--elevada); border-radius: 10px; }
 .ej-tit { flex: 1; min-width: 0; font-weight: 600; }
 .ej-marcas { display: flex; gap: 6px; flex: none; }
-.marca { font-size: .78rem; border: 1px solid var(--borde-vivo); border-radius: 999px; padding: 2px 9px; color: var(--apagado); }
-.marca.final { color: var(--tinta); border-color: currentColor; }
-.marca.resuelto { color: var(--tinta); border-color: transparent; background: hsl(var(--senal) 80% 50% / .22); }
+.ej .marca { font-size: .78rem; border: 1px solid var(--borde-vivo); border-radius: 999px; padding: 2px 9px; color: var(--apagado); }
+.ej .marca.final { color: var(--tinta); border-color: currentColor; }
+.ej .marca.resuelto { color: var(--tinta); border-color: transparent; background: hsl(var(--senal) 80% 50% / .22); }
 .programa { margin: 16px 0 0; border: 1px solid var(--borde-vivo); border-radius: 8px; padding: 0 14px; }
 .programa summary { margin: 0 -14px; }
 .programa pre { margin: 12px 0 14px; padding: 14px; overflow-x: auto; border-radius: 8px; background: var(--elevada); font-size: .88rem; line-height: 1.5; overflow-wrap: normal; }
@@ -952,7 +953,7 @@ a { color: inherit; text-decoration: none; }
 
 @media (max-width: 720px) {
   .envoltura, .top-int { padding-left: 18px; padding-right: 18px; }
-  .hero { padding: 48px 0 38px; }
+  .hero { padding: 28px 0 0; }
   .enc-fila { flex-direction: column; gap: 12px; }
   .enc-num { font-size: 44px; }
   .nav-pies { grid-template-columns: minmax(0, 1fr); }
@@ -989,23 +990,35 @@ a { color: inherit; text-decoration: none; }
 .nav a:hover { color: var(--tinta); background: var(--elevada); }
 .nav a[aria-current] { color: var(--tinta); background: var(--elevada); }
 
-.buscador { margin-top: 34px; }
-.buscador label { display: block; font-size: 14px; color: var(--apagado); margin-bottom: 8px; }
 .buscador input {
-  width: 100%;
+  width: 180px;
   font: inherit;
-  font-size: 16px;
+  font-size: 13.5px;
   color: var(--tinta);
   background: var(--superficie);
   border: 1px solid var(--borde-vivo);
-  border-radius: 11px;
-  padding: 14px 16px;
+  border-radius: 8px;
+  padding: 6px 11px;
 }
+.panel-resultados {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 26px;
+  width: min(460px, calc(100% - 52px));
+  max-height: min(70vh, 560px);
+  overflow-y: auto;
+  padding: 4px 18px 12px;
+  background: var(--superficie);
+  border: 1px solid var(--borde-vivo);
+  border-radius: 12px;
+  box-shadow: 0 18px 44px rgb(0 0 0 / .35);
+}
+.panel-resultados .fila { padding-top: 10px; padding-bottom: 10px; }
 .buscador input:focus-visible, .nav a:focus-visible, .atajos a:focus-visible {
   outline: 2px solid hsl(var(--senal) 85% 62%);
   outline-offset: 2px;
 }
-.buscador .estado { font-size: 14px; color: var(--apagado); margin: 12px 0 0; }
+.panel-resultados .estado { font-size: 13.5px; color: var(--apagado); margin: 10px 0 4px; }
 
 .atajos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .atajos a {
@@ -1019,10 +1032,20 @@ a { color: inherit; text-decoration: none; }
 .atajos b { color: var(--tinta); font-weight: 600; margin-left: 4px; }
 h2.grupo, #temas { scroll-margin-top: 130px; }
 
-@media (max-width: 720px) {
+/* Con poco ancho: nombre y buscador arriba, menú abajo. */
+@media (max-width: 960px) {
   .top-int { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 8px; row-gap: 6px; }
-  .nav { margin: 0 -8px; width: calc(100% + 16px); justify-content: space-between; }
+  .buscador { order: 1; margin-left: auto; }
+  .nav { order: 2; margin: 0 -8px; width: calc(100% + 16px); }
   .nav a { padding: 7px 8px; }
+}
+@media (max-width: 560px) {
+  .marca-txt { display: none; }
+  .buscador { flex: 1; }
+  /* 16px: con menos, el iPhone agranda la página al tocar el campo. */
+  .buscador input { width: 100%; font-size: 16px; padding: 4px 11px; }
+  .nav { justify-content: space-between; }
+  .panel-resultados { left: 18px; right: 18px; width: auto; }
 }
 
 @media print {
@@ -1083,6 +1106,13 @@ function pagina({ titulo, subida, activa, cuerpo, matiz = 186 }) {
       </span>
     </a>
     ${navegacion(subida, activa)}
+    <div class="buscador" role="search">
+      <input id="buscar" type="search" autocomplete="off" placeholder="Buscar…" aria-label="Buscar en todo el material">
+      <div class="panel-resultados" id="panel" hidden>
+        <p class="estado" id="estado" role="status"></p>
+        <ul class="lista" id="resultados"></ul>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -1092,6 +1122,7 @@ ${cuerpo.html}
     <span>Arquitectura de Computadoras · UTN FRRE</span>
   </footer>
 </main>
+<script src="${subida}site/buscador.js"></script>
 </body>
 </html>
 `;
@@ -1553,13 +1584,14 @@ function indiceDeBusqueda(paginas) {
       }
     }
   }
-  // "<" escapado: un título no puede cerrar la etiqueta <script>.
-  return JSON.stringify([...entradas.values()]).replace(/</g, '\\u003c');
+  return JSON.stringify([...entradas.values()]);
 }
 
-const BUSCADOR = `
-(function () {
-  var datos = JSON.parse(document.getElementById('indice').textContent);
+/** Un solo archivo para todas las páginas. Los links del índice parten de site/. */
+const buscadorJs = (paginas) => `(function () {
+  var datos = ${indiceDeBusqueda(paginas)};
+  var base = document.currentScript.src;
+  var panel = document.getElementById('panel');
   var campo = document.getElementById('buscar');
   var lista = document.getElementById('resultados');
   var estado = document.getElementById('estado');
@@ -1575,6 +1607,7 @@ const BUSCADOR = `
   function buscar() {
     var palabras = plano(campo.value).split(/\\s+/).filter(Boolean);
     lista.textContent = '';
+    panel.hidden = !palabras.length;
     if (!palabras.length) { estado.textContent = ''; return; }
     var hallados = datos.filter(function (d) {
       return palabras.every(function (p) { return d.todo.indexOf(p) >= 0; });
@@ -1590,7 +1623,7 @@ const BUSCADOR = `
       var li = document.createElement('li');
       var a = document.createElement('a');
       a.className = 'fila';
-      a.href = d.u;
+      a.href = new URL(d.u, base).href;
       if (/^https?:/.test(d.u)) { a.target = '_blank'; a.rel = 'noopener'; }
       var cuerpo = nodo('fila-cuerpo', '');
       cuerpo.appendChild(nodo('fila-nom', d.t));
@@ -1601,7 +1634,13 @@ const BUSCADOR = `
     });
   }
   campo.addEventListener('input', buscar);
-  buscar();
+  campo.addEventListener('focus', buscar);
+  document.addEventListener('click', function (ev) {
+    if (!ev.target.closest('.buscador') || ev.target.closest('#resultados a')) panel.hidden = true;
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') panel.hidden = true;
+  });
 })();
 `;
 
@@ -1622,11 +1661,14 @@ function paginaIndice(curso, paginas) {
   const materiales = unicos.filter((i) => i.tipo !== 'video' && i.tipo !== 'cuestionario').length;
   const preguntas = unicos.reduce((suma, i) => suma + (i.preguntas ?? 0), 0);
 
+  const ejercicios = paginas.reduce((suma, p) => suma + (p.ejercicios?.total ?? 0), 0);
+
   const lecturas = [
     [temas.length, 'Temas'],
     [videos, 'Videos'],
-    [materiales, 'Materiales'],
+    [ejercicios, 'Ejercicios de examen'],
     [preguntas, 'Preguntas'],
+    [materiales, 'Apuntes y materiales'],
   ]
     .map(
       ([v, e]) =>
@@ -1644,12 +1686,6 @@ function paginaIndice(curso, paginas) {
     <div class="kicker">UTN FRRE</div>
     <h1>Arquitectura<br><span class="brillo">de Computadoras</span></h1>
     <p>Elegí un tema y encontrá todo junto: videos, teoría, simuladores, guías resueltas y cuestionarios. Si no sabés por dónde arrancar, seguí el roadmap a tu ritmo.</p>
-    <div class="buscador" role="search">
-      <label for="buscar">Buscar en todo el material</label>
-      <input id="buscar" type="search" autocomplete="off" placeholder="Hamming, biestables, final 2025…">
-      <p class="estado" id="estado" role="status"></p>
-      <ul class="lista" id="resultados"></ul>
-    </div>
     <div class="lecturas">
 ${lecturas}
     </div>
@@ -1657,9 +1693,7 @@ ${lecturas}
 
 ${bloque('Para organizarte', 'Qué estudiar y con qué practicar', guias, 'pares', 120)}
 
-${bloque('Temas', 'Todo lo de cada tema, junto', temas, 'tres', 240, 'temas')}
-<script type="application/json" id="indice">${indiceDeBusqueda(paginas)}</script>
-<script>${BUSCADOR}</script>`,
+${bloque('Temas', 'Todo lo de cada tema, junto', temas, 'tres', 240, 'temas')}`,
     },
   });
 }
@@ -1733,6 +1767,7 @@ function main() {
 
   fs.mkdirSync(DIR_SECCIONES, { recursive: true });
   fs.writeFileSync(path.join(SITIO, 'estilos.css'), CSS, 'utf8');
+  fs.writeFileSync(path.join(SITIO, 'buscador.js'), buscadorJs(paginas), 'utf8');
   fs.writeFileSync(path.join(SITIO, 'index.html'), paginaIndice(curso, paginas), 'utf8');
 
   for (const p of paginas) {
@@ -1777,6 +1812,7 @@ function main() {
   console.log('  index.html             (redireccion para GitHub Pages)');
   console.log('  site/index.html');
   console.log('  site/estilos.css');
+  console.log('  site/buscador.js');
   console.log(`  site/secciones/*.html  (${paginas.length} páginas)`);
   console.log(`  README.md              ${readmeOk ? 'índice actualizado' : '(sin marcadores, no se tocó)'}`);
   console.log('\nAbrilo con doble clic en site/index.html\n');
