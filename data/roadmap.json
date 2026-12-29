@@ -56,7 +56,7 @@
     "simulacro": "Cuando termines los temas, agarrá un [final completo](91-finales-parciales.html#originales) que no hayas visto y hacelo de corrido, en papel, sin apuntes y con reloj. Corregilo y volvé solo a los temas que te fallaron. Hacé tres como mínimo.",
     "final": {
       "aclaracion": "**Esto es una recomendación.** La cátedra puede tomar lo que quiera, pero está basada en los finales que tenemos: 18 completos y más de 100 ejercicios sueltos, desde 2011.",
-      "practica": "Este es el orden que te conviene seguir. En cada tema aplicá los pasos de [Cómo estudiar](#como-estudiar): primero la teoría, después la práctica, y recién ahí el siguiente. Las cantidades “de 18” salen de los finales prácticos más recientes que tenemos completos, de agosto de 2023 a diciembre de 2026.",
+      "practica": "**Este orden está basado en la parte práctica del final.** Más abajo están [los temas que toma Mauro en la teoría](#critico), y muchos coinciden. En cada tema aplicá los pasos de [Cómo estudiar](#como-estudiar): primero la teoría, después la práctica, y recién ahí el siguiente. Las cantidades “de 18” salen de los finales prácticos más recientes que tenemos completos, de agosto de 2023 a diciembre de 2026.",
       "ruta": [
         {
           "titulo": "Assembler 8086",
@@ -102,7 +102,7 @@
         }
       ],
       "teoria": "Es la teoría de los temas de arriba que tenés que saber de memoria, para explicarla y dibujarla.",
-      "teoria_despues": "Cuando termines los siete, completá la teoría que falta **de atrás para adelante**: lo último de la materia es lo más importante.",
+      "teoria_despues": "Cuando termines los siete, completá la teoría que falta **de atrás para adelante**: creo que lo último de la materia es lo más probable que tome, si no toma lo que le encanta.",
       "teoria_orden": [
         {
           "titulo": "Canales",
