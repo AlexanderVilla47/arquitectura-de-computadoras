@@ -102,27 +102,31 @@
         }
       ],
       "teoria": "Es la teoría de los temas de arriba que tenés que saber de memoria, para explicarla y dibujarla.",
-      "teoria_despues": "Cuando termines los siete, completá la teoría que falta **de atrás para adelante**: creo que lo último de la materia es lo más probable que tome, si no toma lo que le encanta.",
+      "teoria_despues": "Cuando termines los siete temas y la lista de Mauro, seguí con esto. Está **en orden de importancia**: primero, lo que creo que es más probable que tome si no toma lo que le encanta.",
       "teoria_orden": [
         {
           "titulo": "Canales",
           "texto": "Enlace programado y programa de canal."
         },
         {
-          "titulo": "Unidad de control",
-          "texto": "Los cronogramas de las instrucciones. De las ecuaciones no toman más que LEC, SRM y EAC."
+          "titulo": "Organización de memoria 2D, 2½D y 3D, a fondo",
+          "texto": "Lo básico ya lo viste para la práctica: ahora, los esquemas completos con sus compuertas."
         },
         {
-          "titulo": "Memoria central",
-          "texto": "La organización 2D, 2½D y 3D a fondo, con sus compuertas; clasificación, memorias estáticas y dinámicas, y modos de direccionamiento."
+          "titulo": "Cronogramas de las instrucciones",
+          "texto": "Los de SAI y ALM."
         },
         {
-          "titulo": "ALU, secuenciales y Boole",
-          "texto": "Sumadores en BCD y otras bases, registros con biestables y reglas de Boole."
+          "titulo": "Lo que más se repite en el multiple choice",
+          "texto": "Generaciones de computadoras y qué apareció en cada una; paridad y EBCDIC; FNC, FND, minitérminos y maxitérminos; y las definiciones de computador, sistema digital y circuito combinacional. Para practicarlo, hacé el [cuestionario de parciales anteriores](../../Recursos%20Extras/Cuestionarios/07-parciales-anteriores.html)."
         },
         {
-          "titulo": "Unidad 1 y lo que más se repite en el multiple choice",
-          "texto": "Las generaciones de computadoras y qué apareció en cada una; paridad y códigos, con EBCDIC; FNC, FND, minitérminos y maxitérminos; y las definiciones de computador, sistema digital y circuito combinacional. Para practicarlo, hacé el [cuestionario de parciales anteriores](../../Recursos%20Extras/Cuestionarios/07-parciales-anteriores.html)."
+          "titulo": "El resto de memoria central",
+          "texto": "Clasificación de memorias, y memorias estáticas y dinámicas."
+        },
+        {
+          "titulo": "El resto de las primeras unidades",
+          "texto": "Registros con biestables, reglas de Boole, comparadores y sistemas de numeración."
         }
       ],
       "ritmo": "La última semana, solo simulacros y repaso de esquemas."
