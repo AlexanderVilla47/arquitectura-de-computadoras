@@ -99,12 +99,6 @@
           "enlace": "91-finales-parciales.html#tema-biestables",
           "cuanto": "En un final sin fecha, con 20%",
           "antes": "Tablas de los biestables"
-        },
-        {
-          "titulo": "Assembler para PIC",
-          "enlace": "91-finales-parciales.html#tema-assembler-para-microcontroladores-pic-16c84",
-          "cuanto": "El último con fecha es de 2018. Desde 2022 piden 8086",
-          "antes": "Arquitectura del PIC"
         }
       ],
       "teoria": "Empezá por esta lista y preparala para explicarla y dibujarla de memoria.",
