@@ -816,6 +816,9 @@ a { color: inherit; text-decoration: none; }
 }
 .paso strong { display: block; }
 
+.pedido { border: 1px solid var(--borde-vivo); border-radius: 10px; padding: 13px 16px; margin: 4px 0 10px; max-width: 72ch; }
+.pedido p { margin: 6px 0 0; color: var(--apagado); }
+
 .prioridades { list-style: none; padding: 0; margin: 12px 0; }
 .prioridades li { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--borde); }
 .prioridades span { color: var(--apagado); font-size: .94rem; }
@@ -1291,7 +1294,8 @@ const ABRIR_PARTES = `
 `;
 
 /** Consejos para elegir la teoría, estudiar cada tema y preparar el final. */
-function guiaDeEstudio({ intro, teoria, teoria_nota: nota, pasos, simulacro, final }, critico) {
+function guiaDeEstudio(guia, critico) {
+  const { intro, teoria, teoria_nota: nota, profundidad, ia, ia_nota: iaNota, pasos, simulacro, final } = guia;
   const parrafo = (texto) => `    <p class="rm-nota">${conEnlaces(texto)}</p>`;
   const enPasos = (lista) => `    <ol class="pasos">
 ${lista.map((p) => `      <li class="paso"><strong>${esc(p.titulo)}</strong>${conEnlaces(p.texto)}</li>`).join('\n')}
@@ -1302,9 +1306,13 @@ ${lista.map((p) => `      <li class="paso"><strong>${esc(p.titulo)}</strong>${co
 ${teoria.map((t) => `      <a class="camino" href="${t.enlace}"><b>${esc(t.titulo)}</b><span>${esc(t.texto)}</span><span class="ir">${esc(t.accion)}</span></a>`).join('\n')}
     </div>
 ${parrafo(nota)}
-    <h3 class="rm-sub">2. En cada tema, seguí estos pasos</h3>
+    <h3 class="rm-sub">2. No todo se estudia igual</h3>
+${enPasos(profundidad)}
+    <div class="pedido"><b>Qué pedirle a la IA, junto con el apunte</b><p>${esc(ia)}</p></div>
+${parrafo(iaNota)}
+    <h3 class="rm-sub">3. En cada tema, seguí estos pasos</h3>
 ${enPasos(pasos)}
-    <h3 class="rm-sub">3. Cerrá con simulacros</h3>
+    <h3 class="rm-sub">4. Cerrá con simulacros</h3>
 ${parrafo(simulacro)}`;
   const temas = (lista) => `    <ol class="prioridades">
 ${lista.map((p) => `      <li><a href="${p.enlace}">${esc(p.titulo)}</a><span>${esc(p.cuanto)}</span><span>Antes repasá: ${esc(p.antes)}</span></li>`).join('\n')}

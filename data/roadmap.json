@@ -1,10 +1,10 @@
 {
   "como_estudiar": {
-    "intro": "Lo más importante: estudiá **tema por tema**, no todo de golpe. Si mirás los 39 videos seguidos, cuando llegues a practicar ya te olvidaste de los primeros.",
+    "intro": "Andá **tema por tema: primero toda la teoría y después su práctica**. Por ejemplo, cuando terminás la teoría completa de secuenciales, hacés los ejercicios de secuenciales, y recién ahí pasás a ALU. Así practicás con la teoría fresca.",
     "teoria": [
       {
         "titulo": "Con los videos del profe",
-        "texto": "Muchos estudian la teoría así. Están todos, en orden, en su propia sección.",
+        "texto": "Es lo que más recomendamos. Están todos, en orden y en su propia sección: mirá los del tema que estás estudiando.",
         "enlace": "00-videos-teoria.html",
         "accion": "Ver los videos"
       },
@@ -16,14 +16,30 @@
       }
     ],
     "teoria_nota": "Con uno de los dos alcanza. Usá el otro solo para lo que no te haya quedado claro.",
+    "profundidad": [
+      {
+        "titulo": "De memoria: lo que le encanta tomar a Mauro",
+        "texto": "[Esta lista](#critico) es la teoría que más conviene saber. Preparala para explicarla y dibujar los esquemas sin mirar."
+      },
+      {
+        "titulo": "Lo básico: lo que aparece en la práctica y no está en esa lista",
+        "texto": "Por ejemplo, Karnaugh, Hamming o las instrucciones de Assembler. No hace falta que lo estudies a fondo: pasale un apunte a tu IA de confianza, pedile que te explique lo justo para entender qué está pasando, hacé un ejercicio y seguí avanzando con la práctica."
+      },
+      {
+        "titulo": "Si te sobra tiempo: el resto",
+        "texto": "Cuando ya te salen los ejercicios y la lista de Mauro, volvé a los otros temas y profundizá."
+      }
+    ],
+    "ia": "Te paso un apunte de [tema]. Explicame solo lo básico que necesito para resolver ejercicios, con palabras simples y un ejemplo corto. Después dame un ejercicio parecido a los de examen, esperá mi respuesta y corregime paso a paso.",
+    "ia_nota": "La IA se puede equivocar: si algo no te cierra, comparalo con el apunte o con un ejercicio resuelto.",
     "pasos": [
       {
-        "titulo": "Entender",
-        "texto": "Mirá el video o leé el tema en tu apunte. No copies todo: anotá el esquema y lo que no entendiste."
+        "titulo": "Teoría completa",
+        "texto": "Mirá los videos del tema, o leelo en tu apunte, de principio a fin. No copies todo: anotá el esquema y lo que no entendiste."
       },
       {
         "titulo": "Contarlo sin mirar",
-        "texto": "Cerrá todo y explicá el tema en voz alta, dibujando el esquema. Lo que no te sale es lo que tenés que repasar."
+        "texto": "Cerrá todo y explicá el tema en voz alta, dibujando el esquema. Lo que no te sale es lo que tenés que repasar antes de pasar a la práctica."
       },
       {
         "titulo": "Practicar",
@@ -126,7 +142,7 @@
           "texto": "Lo único que te puede sorprender son las generaciones de computadoras."
         }
       ],
-      "ritmo": "No dejes la teoría para lo último: cada día, un rato de teoría y un ejercicio completo de práctica. La última semana, solo simulacros y repaso de esquemas."
+      "ritmo": "No dejes la teoría para lo último: en cada tema, primero la teoría y después la práctica. La última semana, solo simulacros y repaso de esquemas."
     }
   },
   "seguro_en_teoria": [
