@@ -62,7 +62,7 @@
         {
           "titulo": "Assembler 8086",
           "pagina": "08-assembler",
-          "teoria": "todo. Arquitectura del 8086, instrucciones y modos de direccionamiento.",
+          "teoria": "todo. Arquitectura del 8086, registros, instrucciones y modos de direccionamiento.",
           "practica": "[ejercicios de Assembler 8086](91-finales-parciales.html#tema-assembler-8086). En 15 de 18, y vale 40 o 45%."
         },
         {
@@ -74,13 +74,13 @@
         {
           "titulo": "ALU",
           "pagina": "04-alu",
-          "teoria": "sumador/sustractor, suma en punto fijo, punto flotante, multiplicación y división.",
+          "teoria": "sumador/sustractor, números con signo y punto fijo, coma flotante, multiplicación y división.",
           "practica": "[registros de la ALU](91-finales-parciales.html#tema-alu-registros-y-operaciones). En 4 de 18, pero valió 40 y 45% en los dos últimos. Los [sumadores BCD y en otras bases](91-finales-parciales.html#tema-alu-sumadores-multiplicacion-y-division) no aparecen con fecha desde abril de 2022."
         },
         {
           "titulo": "Unidad de control",
           "pagina": "06-unidad-control",
-          "teoria": "diagrama de ABACUS, ecuaciones LEC, SRM y EAC, secuenciador, Wilkes, CISC y RISC.",
+          "teoria": "arquitectura multinivel, diagrama de ABACUS, señales de la suma, ecuaciones LEC, SRM y EAC, secuenciador, distribuidor de fases, Wilkes, CISC y RISC.",
           "practica": "[buses, registros y formato de la instrucción](91-finales-parciales.html#tema-unidad-de-control-instruccion-buses-y-registros). El último fue en febrero de 2025, con 10%."
         },
         {
@@ -151,21 +151,21 @@
       "pagina": "04-alu",
       "temas": [
         {
-          "titulo": "Sumador/sustractor y desbordamiento"
+          "titulo": "Sumador/sustractor algebraico binario y desbordamiento"
         },
         {
-          "titulo": "Suma en punto fijo"
+          "titulo": "Números binarios con signo y suma en punto fijo"
         },
         {
-          "titulo": "Punto flotante"
+          "titulo": "Coma flotante: representación binaria y suma"
         },
         {
-          "titulo": "Multiplicación",
-          "nota": "Hay varios modelos: estudiá todos, con esquema y lenguaje de máquina"
+          "titulo": "Multiplicación: esquemas y diagramas de flujo",
+          "nota": "Hay varios modelos, también el multiplicador celular. Estudiá todos, con su lenguaje de máquina; suelen tomar los básicos"
         },
         {
-          "titulo": "División",
-          "nota": "Hay varios modelos: estudiá todos, con esquema y lenguaje de máquina"
+          "titulo": "División: esquemas y diagramas de flujo",
+          "nota": "Hay varios modelos, con y sin restauración. Estudiá todos, con su lenguaje de máquina; suelen tomar los básicos"
         }
       ]
     },
@@ -174,10 +174,10 @@
       "pagina": "05-memoria-central",
       "temas": [
         {
-          "titulo": "Jerarquía de memorias"
+          "titulo": "Jerarquía de memorias, completa"
         },
         {
-          "titulo": "Histéresis y ferrita"
+          "titulo": "Ciclo de histéresis y ferrita"
         }
       ]
     },
@@ -186,7 +186,13 @@
       "pagina": "06-unidad-control",
       "temas": [
         {
+          "titulo": "Arquitectura multinivel"
+        },
+        {
           "titulo": "Diagrama completo de ABACUS"
+        },
+        {
+          "titulo": "Conjunto de señales de la suma, con su esquema"
         },
         {
           "titulo": "Ecuaciones LEC, SRM y EAC"
@@ -195,10 +201,13 @@
           "titulo": "Secuenciador: cableado vs. microprogramado"
         },
         {
+          "titulo": "Distribuidor de fases"
+        },
+        {
           "titulo": "Modelo de Wilkes"
         },
         {
-          "titulo": "CISC y RISC: comparación"
+          "titulo": "Compiladores y circuitos: CISC vs. RISC"
         }
       ]
     },
@@ -208,10 +217,13 @@
       "temas": [
         {
           "titulo": "Arquitectura del 8086",
-          "nota": "Assembler se estudia todo: arquitectura, instrucciones y direccionamientos"
+          "nota": "Assembler se estudia todo: arquitectura, registros, instrucciones y direccionamientos"
         },
         {
-          "titulo": "Instrucciones del 8086"
+          "titulo": "Registros del 8086"
+        },
+        {
+          "titulo": "Instrucciones básicas"
         },
         {
           "titulo": "Modos de direccionamiento"

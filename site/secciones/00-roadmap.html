@@ -87,16 +87,16 @@
     <p class="rm-nota"><strong>Para arrancar la práctica de cada tema, revisá primero las presentaciones de la cátedra.</strong> Están en la sección <a href="../index.html#temas">Temas</a>: entrá a la unidad y buscá las que empiezan con “Clase” o “Presentación”. Ahí la cátedra suele dar los formatos y las convenciones que se usan en los ejercicios, y también trae ejemplos resueltos.</p>
     <ol class="pasos">
       <li class="paso"><strong><a href="08-assembler.html">Assembler 8086</a></strong>
-        <p><b>Teoría:</b> todo. Arquitectura del 8086, instrucciones y modos de direccionamiento.</p>
+        <p><b>Teoría:</b> todo. Arquitectura del 8086, registros, instrucciones y modos de direccionamiento.</p>
         <p><b>Práctica:</b> <a href="91-finales-parciales.html#tema-assembler-8086">ejercicios de Assembler 8086</a>. En 15 de 18, y vale 40 o 45%.</p></li>
       <li class="paso"><strong><a href="03-circuitos-secuenciales.html">Circuitos secuenciales</a></strong>
         <p><b>Teoría:</b> autómatas, biestables, monoestables y báscula. De Karnaugh, lo básico.</p>
         <p><b>Práctica:</b> <a href="91-finales-parciales.html#tema-disenar-un-secuencial-sistemas">diseñar un circuito secuencial</a>. Estuvo en los 18. Una vez tomaron también <a href="91-finales-parciales.html#tema-biestables">conversión de biestables</a>.</p></li>
       <li class="paso"><strong><a href="04-alu.html">ALU</a></strong>
-        <p><b>Teoría:</b> sumador/sustractor, suma en punto fijo, punto flotante, multiplicación y división.</p>
+        <p><b>Teoría:</b> sumador/sustractor, números con signo y punto fijo, coma flotante, multiplicación y división.</p>
         <p><b>Práctica:</b> <a href="91-finales-parciales.html#tema-alu-registros-y-operaciones">registros de la ALU</a>. En 4 de 18, pero valió 40 y 45% en los dos últimos. Los <a href="91-finales-parciales.html#tema-alu-sumadores-multiplicacion-y-division">sumadores BCD y en otras bases</a> no aparecen con fecha desde abril de 2022.</p></li>
       <li class="paso"><strong><a href="06-unidad-control.html">Unidad de control</a></strong>
-        <p><b>Teoría:</b> diagrama de ABACUS, ecuaciones LEC, SRM y EAC, secuenciador, Wilkes, CISC y RISC.</p>
+        <p><b>Teoría:</b> arquitectura multinivel, diagrama de ABACUS, señales de la suma, ecuaciones LEC, SRM y EAC, secuenciador, distribuidor de fases, Wilkes, CISC y RISC.</p>
         <p><b>Práctica:</b> <a href="91-finales-parciales.html#tema-unidad-de-control-instruccion-buses-y-registros">buses, registros y formato de la instrucción</a>. El último fue en febrero de 2025, con 10%.</p></li>
       <li class="paso"><strong><a href="05-memoria-central.html">Memoria central</a></strong>
         <p><b>Teoría:</b> jerarquía de memorias, histéresis y ferrita, y la organización 2D, 2½D y 3D con sus compuertas.</p>
@@ -111,7 +111,7 @@
     <h3 class="rm-sub">La teoría que no puede faltar</h3>
     <p class="rm-nota">Es la teoría de los temas de arriba que tenés que saber de memoria, para explicarla y dibujarla.</p>
     <details class="ej parte" id="critico">
-      <summary><h2>ESTO LE ENCANTA TOMAR A MAURO: ESTUDIAR SÍ O SÍ</h2><span class="marca">18 temas</span></summary>
+      <summary><h2>ESTO LE ENCANTA TOMAR A MAURO: ESTUDIAR SÍ O SÍ</h2><span class="marca">22 temas</span></summary>
       <div class="parte-cuerpo">
     <p class="rm-nota">Temas de teoría. Es muy muy probable que te tome esto.</p>
     <h3 class="grupo" style="--h:172">Secuenciales</h3>
@@ -132,41 +132,49 @@
     <h3 class="grupo" style="--h:172">ALU</h3>
     <ul class="lista">
       <li><a class="fila" style="--h:172" href="04-alu.html">
-        <span class="fila-cuerpo"><span class="fila-nom">Sumador/sustractor y desbordamiento</span></span>
+        <span class="fila-cuerpo"><span class="fila-nom">Sumador/sustractor algebraico binario y desbordamiento</span></span>
         <span class="fila-meta"><span class="accion">→</span></span>
       </a></li>
       <li><a class="fila" style="--h:172" href="04-alu.html">
-        <span class="fila-cuerpo"><span class="fila-nom">Suma en punto fijo</span></span>
+        <span class="fila-cuerpo"><span class="fila-nom">Números binarios con signo y suma en punto fijo</span></span>
         <span class="fila-meta"><span class="accion">→</span></span>
       </a></li>
       <li><a class="fila" style="--h:172" href="04-alu.html">
-        <span class="fila-cuerpo"><span class="fila-nom">Punto flotante</span></span>
+        <span class="fila-cuerpo"><span class="fila-nom">Coma flotante: representación binaria y suma</span></span>
         <span class="fila-meta"><span class="accion">→</span></span>
       </a></li>
       <li><a class="fila" style="--h:172" href="04-alu.html">
-        <span class="fila-cuerpo"><span class="fila-nom">Multiplicación</span><span class="fila-desc">Hay varios modelos: estudiá todos, con esquema y lenguaje de máquina</span></span>
+        <span class="fila-cuerpo"><span class="fila-nom">Multiplicación: esquemas y diagramas de flujo</span><span class="fila-desc">Hay varios modelos, también el multiplicador celular. Estudiá todos, con su lenguaje de máquina; suelen tomar los básicos</span></span>
         <span class="fila-meta"><span class="accion">→</span></span>
       </a></li>
       <li><a class="fila" style="--h:172" href="04-alu.html">
-        <span class="fila-cuerpo"><span class="fila-nom">División</span><span class="fila-desc">Hay varios modelos: estudiá todos, con esquema y lenguaje de máquina</span></span>
+        <span class="fila-cuerpo"><span class="fila-nom">División: esquemas y diagramas de flujo</span><span class="fila-desc">Hay varios modelos, con y sin restauración. Estudiá todos, con su lenguaje de máquina; suelen tomar los básicos</span></span>
         <span class="fila-meta"><span class="accion">→</span></span>
       </a></li>
     </ul>
     <h3 class="grupo" style="--h:172">Memoria central</h3>
     <ul class="lista">
       <li><a class="fila" style="--h:172" href="05-memoria-central.html">
-        <span class="fila-cuerpo"><span class="fila-nom">Jerarquía de memorias</span></span>
+        <span class="fila-cuerpo"><span class="fila-nom">Jerarquía de memorias, completa</span></span>
         <span class="fila-meta"><span class="accion">→</span></span>
       </a></li>
       <li><a class="fila" style="--h:172" href="05-memoria-central.html">
-        <span class="fila-cuerpo"><span class="fila-nom">Histéresis y ferrita</span></span>
+        <span class="fila-cuerpo"><span class="fila-nom">Ciclo de histéresis y ferrita</span></span>
         <span class="fila-meta"><span class="accion">→</span></span>
       </a></li>
     </ul>
     <h3 class="grupo" style="--h:172">Unidad de control</h3>
     <ul class="lista">
       <li><a class="fila" style="--h:172" href="06-unidad-control.html">
+        <span class="fila-cuerpo"><span class="fila-nom">Arquitectura multinivel</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="06-unidad-control.html">
         <span class="fila-cuerpo"><span class="fila-nom">Diagrama completo de ABACUS</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="06-unidad-control.html">
+        <span class="fila-cuerpo"><span class="fila-nom">Conjunto de señales de la suma, con su esquema</span></span>
         <span class="fila-meta"><span class="accion">→</span></span>
       </a></li>
       <li><a class="fila" style="--h:172" href="06-unidad-control.html">
@@ -178,22 +186,30 @@
         <span class="fila-meta"><span class="accion">→</span></span>
       </a></li>
       <li><a class="fila" style="--h:172" href="06-unidad-control.html">
+        <span class="fila-cuerpo"><span class="fila-nom">Distribuidor de fases</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="06-unidad-control.html">
         <span class="fila-cuerpo"><span class="fila-nom">Modelo de Wilkes</span></span>
         <span class="fila-meta"><span class="accion">→</span></span>
       </a></li>
       <li><a class="fila" style="--h:172" href="06-unidad-control.html">
-        <span class="fila-cuerpo"><span class="fila-nom">CISC y RISC: comparación</span></span>
+        <span class="fila-cuerpo"><span class="fila-nom">Compiladores y circuitos: CISC vs. RISC</span></span>
         <span class="fila-meta"><span class="accion">→</span></span>
       </a></li>
     </ul>
     <h3 class="grupo" style="--h:172">Assembler</h3>
     <ul class="lista">
       <li><a class="fila" style="--h:172" href="08-assembler.html">
-        <span class="fila-cuerpo"><span class="fila-nom">Arquitectura del 8086</span><span class="fila-desc">Assembler se estudia todo: arquitectura, instrucciones y direccionamientos</span></span>
+        <span class="fila-cuerpo"><span class="fila-nom">Arquitectura del 8086</span><span class="fila-desc">Assembler se estudia todo: arquitectura, registros, instrucciones y direccionamientos</span></span>
         <span class="fila-meta"><span class="accion">→</span></span>
       </a></li>
       <li><a class="fila" style="--h:172" href="08-assembler.html">
-        <span class="fila-cuerpo"><span class="fila-nom">Instrucciones del 8086</span></span>
+        <span class="fila-cuerpo"><span class="fila-nom">Registros del 8086</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="08-assembler.html">
+        <span class="fila-cuerpo"><span class="fila-nom">Instrucciones básicas</span></span>
         <span class="fila-meta"><span class="accion">→</span></span>
       </a></li>
       <li><a class="fila" style="--h:172" href="08-assembler.html">
