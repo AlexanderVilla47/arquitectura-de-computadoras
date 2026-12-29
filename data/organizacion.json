@@ -7,6 +7,22 @@
           "titulo": "Entender",
           "items": [
             {
+              "url": "https://www.youtube.com/watch?v=FB6VrGXU4N0",
+              "titulo": "Teoría de Mauro: introducción a la arquitectura"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=rJL3HsV-lBk",
+              "titulo": "Teoría de Mauro: codificación de la información"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=AR7f03055X0",
+              "titulo": "Teoría de Mauro: codificación (I)"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=hqIV4yiuzHY",
+              "titulo": "Teoría de Mauro: codificación (II) y combinacionales"
+            },
+            {
               "url": "https://www.youtube.com/watch?v=7_SjaPZSfyE&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=1&pp=iAQB",
               "titulo": "Clase: codificación y Hamming"
             },
@@ -75,6 +91,10 @@
         {
           "titulo": "Entender",
           "items": [
+            {
+              "url": "https://www.youtube.com/watch?v=hqIV4yiuzHY",
+              "titulo": "Teoría de Mauro: codificación (II) y combinacionales"
+            },
             {
               "url": "https://www.youtube.com/watch?v=vOSCevaytLA&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=7&pp=iAQB",
               "titulo": "Reglas de Boole sin memorizar"
@@ -161,6 +181,18 @@
         {
           "titulo": "Entender",
           "items": [
+            {
+              "url": "https://www.youtube.com/watch?v=F6nis6ZnLQU",
+              "titulo": "Teoría de Mauro: circuitos secuenciales"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=ZM6P_jJiW9g",
+              "titulo": "Teoría de Mauro: secuenciales II: flip flop"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=yeZdvzL6mGI",
+              "titulo": "Teoría de Mauro: buses y registros"
+            },
             {
               "url": "https://www.youtube.com/watch?v=VXX3jLUjJCQ&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=11&pp=iAQB",
               "titulo": "Clase: circuitos secuenciales I"
@@ -273,6 +305,18 @@
           "titulo": "Entender",
           "items": [
             {
+              "url": "https://www.youtube.com/watch?v=F6TijvGL1Wk",
+              "titulo": "Teoría de Mauro: ALU de ABACUS"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=L13o3Tx7OUg",
+              "titulo": "Teoría de Mauro: unidad de punto flotante"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=QJX36W2zLlQ",
+              "titulo": "Teoría de Mauro: producto y división"
+            },
+            {
               "url": "https://www.youtube.com/watch?v=4vzIbbw5kjc&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=20&pp=iAQB",
               "titulo": "Clase: ALU y suma"
             },
@@ -360,6 +404,22 @@
           "titulo": "Entender",
           "items": [
             {
+              "url": "https://www.youtube.com/watch?v=1L7_Hkbmruo",
+              "titulo": "Teoría de Mauro: jerarquías de memoria"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=9PtzI_juHbA",
+              "titulo": "Teoría de Mauro: núcleos magnéticos, estáticas y dinámicas"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=tTJMzhr_5Cg",
+              "titulo": "Teoría de Mauro: memorias 2D, 3D y 2½D"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=Xg8W9cMag_U",
+              "titulo": "Teoría de Mauro: direccionamientos"
+            },
+            {
               "url": "https://www.youtube.com/watch?v=tXEY-9wbM9A&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=25&pp=iAQB",
               "titulo": "Clase: ALU e introducción a la memoria central"
             },
@@ -419,6 +479,26 @@
         {
           "titulo": "Entender",
           "items": [
+            {
+              "url": "https://www.youtube.com/watch?v=DE3GcYnI3II",
+              "titulo": "Teoría de Mauro: ruta de datos"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=_2kVqrubzng",
+              "titulo": "Teoría de Mauro: ruta de datos I"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=AIWH0O9aI1g",
+              "titulo": "Teoría de Mauro: el secuenciador (ruta de datos II)"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=bvIoU-jbT_c",
+              "titulo": "Teoría de Mauro: el secuenciador (ruta de datos III)"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=UAac3iJ3VRc",
+              "titulo": "Teoría de Mauro: modelo de Wilkes"
+            },
             {
               "url": "https://www.youtube.com/watch?v=2gaW51ybRoI&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=27&pp=iAQB0gcJCa0JAYcqIYzv",
               "titulo": "Clase: introducción a la unidad de control"
@@ -485,6 +565,22 @@
           "titulo": "Entender",
           "items": [
             {
+              "url": "https://www.youtube.com/watch?v=e10fMEpXHbk",
+              "titulo": "Teoría de Mauro: RISC/CISC y lenguaje de máquina"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=7_WCPcLicQs",
+              "titulo": "Teoría de Mauro: canales"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=nM3GGI9sHlk",
+              "titulo": "Teoría de Mauro: canales I"
+            },
+            {
+              "url": "https://www.youtube.com/watch?v=KgTjRGx2-q8",
+              "titulo": "Teoría de Mauro: canales II"
+            },
+            {
               "url": "https://www.youtube.com/watch?v=oI5Oaq6hDw0&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=32&pp=iAQB",
               "titulo": "Clase: lenguaje de máquina"
             },
@@ -547,6 +643,10 @@
         {
           "titulo": "Entender",
           "items": [
+            {
+              "url": "https://www.youtube.com/watch?v=BCvq-S622qk",
+              "titulo": "Teoría de Mauro: arquitectura 8086/88 y assembler"
+            },
             {
               "url": "https://www.youtube.com/watch?v=trp0d5mtG_A&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=36&t=1088s&pp=iAQB",
               "titulo": "Clase: procesador 8086 y 8088 (1 de 4)"

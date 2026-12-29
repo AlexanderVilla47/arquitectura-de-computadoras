@@ -1,0 +1,98 @@
+[
+  {
+    "titulo": "Introducción a la arquitectura",
+    "url": "https://www.youtube.com/watch?v=FB6VrGXU4N0"
+  },
+  {
+    "titulo": "Codificación de la información",
+    "url": "https://www.youtube.com/watch?v=rJL3HsV-lBk"
+  },
+  {
+    "titulo": "Codificación (I)",
+    "url": "https://www.youtube.com/watch?v=AR7f03055X0"
+  },
+  {
+    "titulo": "Codificación (II) y combinacionales",
+    "url": "https://www.youtube.com/watch?v=hqIV4yiuzHY"
+  },
+  {
+    "titulo": "Circuitos secuenciales",
+    "url": "https://www.youtube.com/watch?v=F6nis6ZnLQU"
+  },
+  {
+    "titulo": "Secuenciales II: flip flop",
+    "url": "https://www.youtube.com/watch?v=ZM6P_jJiW9g"
+  },
+  {
+    "titulo": "Buses y registros",
+    "url": "https://www.youtube.com/watch?v=yeZdvzL6mGI"
+  },
+  {
+    "titulo": "ALU de ABACUS",
+    "url": "https://www.youtube.com/watch?v=F6TijvGL1Wk"
+  },
+  {
+    "titulo": "Unidad de punto flotante",
+    "url": "https://www.youtube.com/watch?v=L13o3Tx7OUg"
+  },
+  {
+    "titulo": "Producto y división",
+    "url": "https://www.youtube.com/watch?v=QJX36W2zLlQ"
+  },
+  {
+    "titulo": "Jerarquías de memoria",
+    "url": "https://www.youtube.com/watch?v=1L7_Hkbmruo"
+  },
+  {
+    "titulo": "Núcleos magnéticos, estáticas y dinámicas",
+    "url": "https://www.youtube.com/watch?v=9PtzI_juHbA"
+  },
+  {
+    "titulo": "Memorias 2D, 3D y 2½D",
+    "url": "https://www.youtube.com/watch?v=tTJMzhr_5Cg"
+  },
+  {
+    "titulo": "Direccionamientos",
+    "url": "https://www.youtube.com/watch?v=Xg8W9cMag_U"
+  },
+  {
+    "titulo": "Ruta de datos",
+    "url": "https://www.youtube.com/watch?v=DE3GcYnI3II"
+  },
+  {
+    "titulo": "Ruta de datos I",
+    "url": "https://www.youtube.com/watch?v=_2kVqrubzng"
+  },
+  {
+    "titulo": "El secuenciador (ruta de datos II)",
+    "url": "https://www.youtube.com/watch?v=AIWH0O9aI1g"
+  },
+  {
+    "titulo": "El secuenciador (ruta de datos III)",
+    "url": "https://www.youtube.com/watch?v=bvIoU-jbT_c"
+  },
+  {
+    "titulo": "Modelo de Wilkes",
+    "url": "https://www.youtube.com/watch?v=UAac3iJ3VRc"
+  },
+  {
+    "titulo": "RISC/CISC y lenguaje de máquina",
+    "url": "https://www.youtube.com/watch?v=e10fMEpXHbk"
+  },
+  {
+    "titulo": "Canales",
+    "url": "https://www.youtube.com/watch?v=7_WCPcLicQs"
+  },
+  {
+    "titulo": "Canales I",
+    "url": "https://www.youtube.com/watch?v=nM3GGI9sHlk"
+  },
+  {
+    "titulo": "Canales II",
+    "url": "https://www.youtube.com/watch?v=KgTjRGx2-q8"
+  },
+  {
+    "titulo": "Arquitectura 8086/88 y assembler",
+    "url": "https://www.youtube.com/watch?v=BCvq-S622qk"
+  }
+]

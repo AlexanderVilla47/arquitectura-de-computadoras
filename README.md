@@ -192,6 +192,10 @@ Cómo estudiar, el recorrido completo y los temas de teoría que seguro toman.
 
 **Entender**
 
+- [Teoría de Mauro: introducción a la arquitectura](https://www.youtube.com/watch?v=FB6VrGXU4N0)
+- [Teoría de Mauro: codificación de la información](https://www.youtube.com/watch?v=rJL3HsV-lBk)
+- [Teoría de Mauro: codificación (I)](https://www.youtube.com/watch?v=AR7f03055X0)
+- [Teoría de Mauro: codificación (II) y combinacionales](https://www.youtube.com/watch?v=hqIV4yiuzHY)
 - [Clase: codificación y Hamming](https://www.youtube.com/watch?v=7_SjaPZSfyE&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=1&pp=iAQB)
 - [Clase: Hamming y combinacionales (1 de 4)](https://www.youtube.com/watch?v=fxc1kvNbM9A&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=2&pp=iAQB0gcJCa0JAYcqIYzv)
 - [Presentación: sistemas de numeración y codificación](Aula%20Cursado%20Especial/Archivos/1.%20Sistemas%20de%20Numeraci%C3%B3n%20y%20Codificaci%C3%B3n/02%20Sist%20Numeracion%20y%20Codificacion%20Power.pdf)
@@ -219,6 +223,7 @@ Cómo estudiar, el recorrido completo y los temas de teoría que seguro toman.
 
 **Entender**
 
+- [Teoría de Mauro: codificación (II) y combinacionales](https://www.youtube.com/watch?v=hqIV4yiuzHY)
 - [Reglas de Boole sin memorizar](https://www.youtube.com/watch?v=vOSCevaytLA&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=7&pp=iAQB)
 - [Karnaugh: cómo se construye el mapa](https://www.youtube.com/watch?v=nIgIREYHbx4&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=4&pp=iAQB0gcJCa0JAYcqIYzv)
 - [Karnaugh: cómo agrupar los globos](https://www.youtube.com/watch?v=vacBsx_ZljY&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=5&pp=iAQB)
@@ -250,6 +255,9 @@ Cómo estudiar, el recorrido completo y los temas de teoría que seguro toman.
 
 **Entender**
 
+- [Teoría de Mauro: circuitos secuenciales](https://www.youtube.com/watch?v=F6nis6ZnLQU)
+- [Teoría de Mauro: secuenciales II: flip flop](https://www.youtube.com/watch?v=ZM6P_jJiW9g)
+- [Teoría de Mauro: buses y registros](https://www.youtube.com/watch?v=yeZdvzL6mGI)
 - [Clase: circuitos secuenciales I](https://www.youtube.com/watch?v=VXX3jLUjJCQ&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=11&pp=iAQB)
 - [Clase: circuitos secuenciales II](https://www.youtube.com/watch?v=6uRqHk3jAxg&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=13&pp=iAQB)
 - [Biestables: funcionamiento y tabla](https://www.youtube.com/watch?v=Q29XnzI5G0k&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=14&pp=iAQB0gcJCa0JAYcqIYzv)
@@ -288,6 +296,9 @@ Cómo estudiar, el recorrido completo y los temas de teoría que seguro toman.
 
 **Entender**
 
+- [Teoría de Mauro: ALU de ABACUS](https://www.youtube.com/watch?v=F6TijvGL1Wk)
+- [Teoría de Mauro: unidad de punto flotante](https://www.youtube.com/watch?v=L13o3Tx7OUg)
+- [Teoría de Mauro: producto y división](https://www.youtube.com/watch?v=QJX36W2zLlQ)
 - [Clase: ALU y suma](https://www.youtube.com/watch?v=4vzIbbw5kjc&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=20&pp=iAQB)
 - [Clase: sumadores BCD](https://www.youtube.com/watch?v=PbXA3gbA3Bw&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=21&pp=iAQB)
 - [Clase: operaciones y carga forzada](https://www.youtube.com/watch?v=pVWVH0sLw3Y&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=23&pp=iAQB0gcJCa0JAYcqIYzv)
@@ -322,6 +333,10 @@ Cómo estudiar, el recorrido completo y los temas de teoría que seguro toman.
 
 **Entender**
 
+- [Teoría de Mauro: jerarquías de memoria](https://www.youtube.com/watch?v=1L7_Hkbmruo)
+- [Teoría de Mauro: núcleos magnéticos, estáticas y dinámicas](https://www.youtube.com/watch?v=9PtzI_juHbA)
+- [Teoría de Mauro: memorias 2D, 3D y 2½D](https://www.youtube.com/watch?v=tTJMzhr_5Cg)
+- [Teoría de Mauro: direccionamientos](https://www.youtube.com/watch?v=Xg8W9cMag_U)
 - [Clase: ALU e introducción a la memoria central](https://www.youtube.com/watch?v=tXEY-9wbM9A&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=25&pp=iAQB)
 - [Clase: memoria central (1 de 2)](https://www.youtube.com/watch?v=yhpzvWDRhM4&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=28&pp=iAQB)
 - [Clase: memoria central (2 de 2)](https://www.youtube.com/watch?v=cVGrX93lEUo&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=29&pp=iAQB)
@@ -346,6 +361,11 @@ Cómo estudiar, el recorrido completo y los temas de teoría que seguro toman.
 
 **Entender**
 
+- [Teoría de Mauro: ruta de datos](https://www.youtube.com/watch?v=DE3GcYnI3II)
+- [Teoría de Mauro: ruta de datos I](https://www.youtube.com/watch?v=_2kVqrubzng)
+- [Teoría de Mauro: el secuenciador (ruta de datos II)](https://www.youtube.com/watch?v=AIWH0O9aI1g)
+- [Teoría de Mauro: el secuenciador (ruta de datos III)](https://www.youtube.com/watch?v=bvIoU-jbT_c)
+- [Teoría de Mauro: modelo de Wilkes](https://www.youtube.com/watch?v=UAac3iJ3VRc)
 - [Clase: introducción a la unidad de control](https://www.youtube.com/watch?v=2gaW51ybRoI&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=27&pp=iAQB0gcJCa0JAYcqIYzv)
 - [Clase: unidad de control (1 de 2)](https://www.youtube.com/watch?v=dwaUTG1oI1U&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=30&pp=iAQB)
 - [Clase: unidad de control (2 de 2)](https://www.youtube.com/watch?v=PktryKiy6wU&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=31&pp=iAQB)
@@ -374,6 +394,10 @@ Cómo estudiar, el recorrido completo y los temas de teoría que seguro toman.
 
 **Entender**
 
+- [Teoría de Mauro: RISC/CISC y lenguaje de máquina](https://www.youtube.com/watch?v=e10fMEpXHbk)
+- [Teoría de Mauro: canales](https://www.youtube.com/watch?v=7_WCPcLicQs)
+- [Teoría de Mauro: canales I](https://www.youtube.com/watch?v=nM3GGI9sHlk)
+- [Teoría de Mauro: canales II](https://www.youtube.com/watch?v=KgTjRGx2-q8)
 - [Clase: lenguaje de máquina](https://www.youtube.com/watch?v=oI5Oaq6hDw0&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=32&pp=iAQB)
 - [Clase: uso de índices](https://www.youtube.com/watch?v=-J-ISd_xBwI&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=33&pp=iAQB)
 - [Clase: direccionamiento indexado y con base](https://www.youtube.com/watch?v=8ReBwVOV19s&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=34&pp=iAQB)
@@ -400,6 +424,7 @@ Cómo estudiar, el recorrido completo y los temas de teoría que seguro toman.
 
 **Entender**
 
+- [Teoría de Mauro: arquitectura 8086/88 y assembler](https://www.youtube.com/watch?v=BCvq-S622qk)
 - [Clase: procesador 8086 y 8088 (1 de 4)](https://www.youtube.com/watch?v=trp0d5mtG_A&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=36&t=1088s&pp=iAQB)
 - [Clase: procesador 8086 (2 de 4)](https://www.youtube.com/watch?v=8P1K0NE6PAg&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=37&pp=iAQB)
 - [Clase: Assembler e interrupciones (3 de 4)](https://www.youtube.com/watch?v=yHmN1IkOMjo&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=38&pp=iAQB)
@@ -525,6 +550,33 @@ Cómo estudiar, el recorrido completo y los temas de teoría que seguro toman.
 
 <details>
 <summary><b>Todos los videos</b></summary>
+
+**TEORÍA DE MAURO**
+
+- [Introducción a la arquitectura](https://www.youtube.com/watch?v=FB6VrGXU4N0)
+- [Codificación de la información](https://www.youtube.com/watch?v=rJL3HsV-lBk)
+- [Codificación (I)](https://www.youtube.com/watch?v=AR7f03055X0)
+- [Codificación (II) y combinacionales](https://www.youtube.com/watch?v=hqIV4yiuzHY)
+- [Circuitos secuenciales](https://www.youtube.com/watch?v=F6nis6ZnLQU)
+- [Secuenciales II: flip flop](https://www.youtube.com/watch?v=ZM6P_jJiW9g)
+- [Buses y registros](https://www.youtube.com/watch?v=yeZdvzL6mGI)
+- [ALU de ABACUS](https://www.youtube.com/watch?v=F6TijvGL1Wk)
+- [Unidad de punto flotante](https://www.youtube.com/watch?v=L13o3Tx7OUg)
+- [Producto y división](https://www.youtube.com/watch?v=QJX36W2zLlQ)
+- [Jerarquías de memoria](https://www.youtube.com/watch?v=1L7_Hkbmruo)
+- [Núcleos magnéticos, estáticas y dinámicas](https://www.youtube.com/watch?v=9PtzI_juHbA)
+- [Memorias 2D, 3D y 2½D](https://www.youtube.com/watch?v=tTJMzhr_5Cg)
+- [Direccionamientos](https://www.youtube.com/watch?v=Xg8W9cMag_U)
+- [Ruta de datos](https://www.youtube.com/watch?v=DE3GcYnI3II)
+- [Ruta de datos I](https://www.youtube.com/watch?v=_2kVqrubzng)
+- [El secuenciador (ruta de datos II)](https://www.youtube.com/watch?v=AIWH0O9aI1g)
+- [El secuenciador (ruta de datos III)](https://www.youtube.com/watch?v=bvIoU-jbT_c)
+- [Modelo de Wilkes](https://www.youtube.com/watch?v=UAac3iJ3VRc)
+- [RISC/CISC y lenguaje de máquina](https://www.youtube.com/watch?v=e10fMEpXHbk)
+- [Canales](https://www.youtube.com/watch?v=7_WCPcLicQs)
+- [Canales I](https://www.youtube.com/watch?v=nM3GGI9sHlk)
+- [Canales II](https://www.youtube.com/watch?v=KgTjRGx2-q8)
+- [Arquitectura 8086/88 y assembler](https://www.youtube.com/watch?v=BCvq-S622qk)
 
 **CODIFICACIÓN Y CIRCUITOS COMBINACIONALES**
 

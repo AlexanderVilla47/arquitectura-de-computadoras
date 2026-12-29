@@ -1,7 +1,7 @@
 {
   "curso": "Arquitectura de Computadoras",
   "subtitulo": "UTN FRRE",
-  "generado": "2026-12-29T03:24:32.818Z",
+  "generado": "2026-12-29T03:40:41.764Z",
   "pendientes": [],
   "secciones": [
     {
@@ -10,9 +10,177 @@
       "grupo": "inicio",
       "tipo": "videos",
       "titulo": "Videos de Teoría y Práctica",
-      "subtitulo": "39 clases en video",
+      "subtitulo": "63 clases en video",
       "ruta": "Aula Cursado Especial/Videos Teoria.docx",
       "items": [
+        {
+          "tipo": "video",
+          "titulo": "Introducción a la arquitectura",
+          "url": "https://www.youtube.com/watch?v=FB6VrGXU4N0",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 1
+        },
+        {
+          "tipo": "video",
+          "titulo": "Codificación de la información",
+          "url": "https://www.youtube.com/watch?v=rJL3HsV-lBk",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 2
+        },
+        {
+          "tipo": "video",
+          "titulo": "Codificación (I)",
+          "url": "https://www.youtube.com/watch?v=AR7f03055X0",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 3
+        },
+        {
+          "tipo": "video",
+          "titulo": "Codificación (II) y combinacionales",
+          "url": "https://www.youtube.com/watch?v=hqIV4yiuzHY",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 4
+        },
+        {
+          "tipo": "video",
+          "titulo": "Circuitos secuenciales",
+          "url": "https://www.youtube.com/watch?v=F6nis6ZnLQU",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 5
+        },
+        {
+          "tipo": "video",
+          "titulo": "Secuenciales II: flip flop",
+          "url": "https://www.youtube.com/watch?v=ZM6P_jJiW9g",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 6
+        },
+        {
+          "tipo": "video",
+          "titulo": "Buses y registros",
+          "url": "https://www.youtube.com/watch?v=yeZdvzL6mGI",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 7
+        },
+        {
+          "tipo": "video",
+          "titulo": "ALU de ABACUS",
+          "url": "https://www.youtube.com/watch?v=F6TijvGL1Wk",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 8
+        },
+        {
+          "tipo": "video",
+          "titulo": "Unidad de punto flotante",
+          "url": "https://www.youtube.com/watch?v=L13o3Tx7OUg",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 9
+        },
+        {
+          "tipo": "video",
+          "titulo": "Producto y división",
+          "url": "https://www.youtube.com/watch?v=QJX36W2zLlQ",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 10
+        },
+        {
+          "tipo": "video",
+          "titulo": "Jerarquías de memoria",
+          "url": "https://www.youtube.com/watch?v=1L7_Hkbmruo",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 11
+        },
+        {
+          "tipo": "video",
+          "titulo": "Núcleos magnéticos, estáticas y dinámicas",
+          "url": "https://www.youtube.com/watch?v=9PtzI_juHbA",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 12
+        },
+        {
+          "tipo": "video",
+          "titulo": "Memorias 2D, 3D y 2½D",
+          "url": "https://www.youtube.com/watch?v=tTJMzhr_5Cg",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 13
+        },
+        {
+          "tipo": "video",
+          "titulo": "Direccionamientos",
+          "url": "https://www.youtube.com/watch?v=Xg8W9cMag_U",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 14
+        },
+        {
+          "tipo": "video",
+          "titulo": "Ruta de datos",
+          "url": "https://www.youtube.com/watch?v=DE3GcYnI3II",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 15
+        },
+        {
+          "tipo": "video",
+          "titulo": "Ruta de datos I",
+          "url": "https://www.youtube.com/watch?v=_2kVqrubzng",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 16
+        },
+        {
+          "tipo": "video",
+          "titulo": "El secuenciador (ruta de datos II)",
+          "url": "https://www.youtube.com/watch?v=AIWH0O9aI1g",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 17
+        },
+        {
+          "tipo": "video",
+          "titulo": "El secuenciador (ruta de datos III)",
+          "url": "https://www.youtube.com/watch?v=bvIoU-jbT_c",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 18
+        },
+        {
+          "tipo": "video",
+          "titulo": "Modelo de Wilkes",
+          "url": "https://www.youtube.com/watch?v=UAac3iJ3VRc",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 19
+        },
+        {
+          "tipo": "video",
+          "titulo": "RISC/CISC y lenguaje de máquina",
+          "url": "https://www.youtube.com/watch?v=e10fMEpXHbk",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 20
+        },
+        {
+          "tipo": "video",
+          "titulo": "Canales",
+          "url": "https://www.youtube.com/watch?v=7_WCPcLicQs",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 21
+        },
+        {
+          "tipo": "video",
+          "titulo": "Canales I",
+          "url": "https://www.youtube.com/watch?v=nM3GGI9sHlk",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 22
+        },
+        {
+          "tipo": "video",
+          "titulo": "Canales II",
+          "url": "https://www.youtube.com/watch?v=KgTjRGx2-q8",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 23
+        },
+        {
+          "tipo": "video",
+          "titulo": "Arquitectura 8086/88 y assembler",
+          "url": "https://www.youtube.com/watch?v=BCvq-S622qk",
+          "grupo": "TEORÍA DE MAURO",
+          "n": 24
+        },
         {
           "tipo": "video",
           "titulo": "Practica, Clase Nro 1: Codificación y Hamming",

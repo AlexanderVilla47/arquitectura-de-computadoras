@@ -33,6 +33,7 @@ const SUBTITULO = 'UTN FRRE';
 const SALIDA = path.join(RAIZ, 'data', 'curso.json');
 const DIR_AULA = 'Aula Cursado Especial/Archivos';
 const ARCHIVO_VIDEOS = 'Aula Cursado Especial/Videos Teoria.docx';
+const ARCHIVO_TEORIA = 'data/videos-teoria-mauro.json';
 const DIR_CUESTIONARIOS = 'Recursos Extras/Cuestionarios';
 const DIR_ENTRADA = '_Entrada';
 
@@ -227,7 +228,16 @@ function idDeSeccion(nombreCarpeta) {
 function seccionVideos() {
   if (!existe(ARCHIVO_VIDEOS)) return null;
 
-  const items = [];
+  // Mauro's theory playlist is not part of the course document.
+  const items = existe(ARCHIVO_TEORIA)
+    ? JSON.parse(fs.readFileSync(abs(ARCHIVO_TEORIA), 'utf8')).map((v, i) => ({
+        tipo: 'video',
+        titulo: v.titulo,
+        url: v.url,
+        grupo: 'TEORÍA DE MAURO',
+        n: i + 1,
+      }))
+    : [];
   for (const { grupo, videos } of gruposDeVideos(abs(ARCHIVO_VIDEOS))) {
     const nombreGrupo = CORRECCIONES[grupo] ?? grupo;
     for (const v of videos) {
