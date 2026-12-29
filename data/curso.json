@@ -1,7 +1,7 @@
 {
   "curso": "Arquitectura de Computadoras",
   "subtitulo": "UTN FRRE",
-  "generado": "2026-12-28T23:38:19.280Z",
+  "generado": "2026-12-29T03:24:32.818Z",
   "pendientes": [],
   "secciones": [
     {
@@ -1290,6 +1290,56 @@
           "descripcion": "Todas las preguntas del archivo XX.05.25 (C1 20XX, C1 2025 comisión jueves y comisión lunes), tal como las tomó el profe, con corrección y explicación.",
           "preguntas": 58,
           "temas": 4
+        },
+        {
+          "tipo": "cuestionario",
+          "titulo": "Unidad aritmético-lógica",
+          "archivo": "Recursos Extras/Cuestionarios/08-alu.html",
+          "ext": "html",
+          "unidad": "Repaso",
+          "descripcion": "Sumador/sustractor, números con signo, coma flotante, multiplicación y división.",
+          "preguntas": 15,
+          "temas": 4
+        },
+        {
+          "tipo": "cuestionario",
+          "titulo": "Memoria central",
+          "archivo": "Recursos Extras/Cuestionarios/09-memoria-central.html",
+          "ext": "html",
+          "unidad": "Repaso",
+          "descripcion": "Histéresis, jerarquía, clasificación, organización y direccionamiento.",
+          "preguntas": 14,
+          "temas": 5
+        },
+        {
+          "tipo": "cuestionario",
+          "titulo": "Unidad de control",
+          "archivo": "Recursos Extras/Cuestionarios/10-unidad-de-control.html",
+          "ext": "html",
+          "unidad": "Repaso",
+          "descripcion": "Arquitectura multinivel, ABACUS, señales, secuenciador y CISC/RISC.",
+          "preguntas": 14,
+          "temas": 6
+        },
+        {
+          "tipo": "cuestionario",
+          "titulo": "Lenguaje de máquina",
+          "archivo": "Recursos Extras/Cuestionarios/11-lenguaje-de-maquina.html",
+          "ext": "html",
+          "unidad": "Repaso",
+          "descripcion": "Concepto, formatos, tipos de instrucciones y programas.",
+          "preguntas": 14,
+          "temas": 5
+        },
+        {
+          "tipo": "cuestionario",
+          "titulo": "Assembler 8086",
+          "archivo": "Recursos Extras/Cuestionarios/12-assembler.html",
+          "ext": "html",
+          "unidad": "Repaso",
+          "descripcion": "Arquitectura, registros, segmentación, direccionamiento e instrucciones.",
+          "preguntas": 15,
+          "temas": 7
         }
       ]
     }

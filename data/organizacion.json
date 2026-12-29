@@ -342,6 +342,14 @@
               "titulo": "Mini ALU: ejercicio 5 resuelto"
             }
           ]
+        },
+        {
+          "titulo": "Comprobar",
+          "items": [
+            {
+              "archivo": "Recursos Extras/Cuestionarios/08-alu.html"
+            }
+          ]
         }
       ]
     },
@@ -392,6 +400,14 @@
             {
               "archivo": "Aula Cursado Especial/Archivos/5. Memoria Central/04-Guia Memoria Central.pdf",
               "titulo": "Guía: memoria central"
+            }
+          ]
+        },
+        {
+          "titulo": "Comprobar",
+          "items": [
+            {
+              "archivo": "Recursos Extras/Cuestionarios/09-memoria-central.html"
             }
           ]
         }
@@ -451,6 +467,14 @@
               "archivo": "Recursos Extras/Material Propio/06 Unidad de Control/3 Formato de instrucción - procedimiento.pdf"
             }
           ]
+        },
+        {
+          "titulo": "Comprobar",
+          "items": [
+            {
+              "archivo": "Recursos Extras/Cuestionarios/10-unidad-de-control.html"
+            }
+          ]
         }
       ]
     },
@@ -504,6 +528,14 @@
             },
             {
               "archivo": "Recursos Extras/Material Propio/08 Lenguaje de Máquina/4 Ejercicio resuelto - mayor valor.pdf"
+            }
+          ]
+        },
+        {
+          "titulo": "Comprobar",
+          "items": [
+            {
+              "archivo": "Recursos Extras/Cuestionarios/11-lenguaje-de-maquina.html"
             }
           ]
         }
@@ -580,6 +612,14 @@
             },
             {
               "archivo": "Recursos Extras/Material Propio/09 8086 y Assembler/6 Assembler - parciales y finales.html"
+            }
+          ]
+        },
+        {
+          "titulo": "Comprobar",
+          "items": [
+            {
+              "archivo": "Recursos Extras/Cuestionarios/12-assembler.html"
             }
           ]
         },

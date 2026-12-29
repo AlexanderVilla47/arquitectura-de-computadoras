@@ -311,6 +311,10 @@ Cómo estudiar, el recorrido completo y los temas de teoría que seguro toman.
 - [Guía: ALU](Aula%20Cursado%20Especial/Archivos/4.%20ALU/03-Guia%20ALU.pdf)
 - [Mini ALU: ejercicio 5 resuelto](Aula%20Cursado%20Especial/Archivos/4.%20ALU/ALU-Ejercicio5-Mini%20ALU.pdf)
 
+**Comprobar**
+
+- [Unidad aritmético-lógica](Recursos%20Extras/Cuestionarios/08-alu.html)
+
 </details>
 
 <details>
@@ -330,6 +334,10 @@ Cómo estudiar, el recorrido completo y los temas de teoría que seguro toman.
 
 - [Tabla de memoria 2D, 2½D y 3D](Recursos%20Extras/Material%20Propio/05%20Memoria%20Central/1%20Tabla%20de%20memoria%202D%2C%202%C2%BDD%20y%203D.html)
 - [Guía: memoria central](Aula%20Cursado%20Especial/Archivos/5.%20Memoria%20Central/04-Guia%20Memoria%20Central.pdf)
+
+**Comprobar**
+
+- [Memoria central](Recursos%20Extras/Cuestionarios/09-memoria-central.html)
 
 </details>
 
@@ -355,6 +363,10 @@ Cómo estudiar, el recorrido completo y los temas de teoría que seguro toman.
 - [Guía: unidad de control](Aula%20Cursado%20Especial/Archivos/6.%20Unidad%20de%20Control/05-GuiaUC.pdf)
 - [Formato de instrucción - procedimiento](Recursos%20Extras/Material%20Propio/06%20Unidad%20de%20Control/3%20Formato%20de%20instrucci%C3%B3n%20-%20procedimiento.pdf)
 
+**Comprobar**
+
+- [Unidad de control](Recursos%20Extras/Cuestionarios/10-unidad-de-control.html)
+
 </details>
 
 <details>
@@ -376,6 +388,10 @@ Cómo estudiar, el recorrido completo y los temas de teoría que seguro toman.
 - [Cómo resolver el ejercicio](Recursos%20Extras/Material%20Propio/08%20Lenguaje%20de%20M%C3%A1quina/3%20C%C3%B3mo%20resolver%20el%20ejercicio.html)
 - [Guía: lenguaje de máquina](Aula%20Cursado%20Especial/Archivos/7.%20Lenguaje%20de%20M%C3%A1quina/06-GuiaLenguajeMaquina.pdf)
 - [Ejercicio resuelto - mayor valor](Recursos%20Extras/Material%20Propio/08%20Lenguaje%20de%20M%C3%A1quina/4%20Ejercicio%20resuelto%20-%20mayor%20valor.pdf)
+
+**Comprobar**
+
+- [Lenguaje de máquina](Recursos%20Extras/Cuestionarios/11-lenguaje-de-maquina.html)
 
 </details>
 
@@ -405,6 +421,10 @@ Cómo estudiar, el recorrido completo y los temas de teoría que seguro toman.
 - [Assembler: ejercicios resueltos](Aula%20Cursado%20Especial/Archivos/8.%20Assembler/Assembler%20Ejercicios%20Resueltos.pdf)
 - [Clase de ejercicios: control de flujo](https://www.youtube.com/watch?v=ei00SzlrtvA&list=PLnfu22OUNLKA4JOROay711pZN0WpZIYSi&index=40&pp=iAQB0gcJCa0JAYcqIYzv)
 - [Assembler - parciales y finales](Recursos%20Extras/Material%20Propio/09%208086%20y%20Assembler/6%20Assembler%20-%20parciales%20y%20finales.html)
+
+**Comprobar**
+
+- [Assembler 8086](Recursos%20Extras/Cuestionarios/12-assembler.html)
 
 **Tener a mano**
 
