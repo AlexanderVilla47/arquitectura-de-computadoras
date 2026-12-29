@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roadmap · Arquitectura de Computadoras</title>
 <meta name="color-scheme" content="dark light">
-<link rel="stylesheet" href="../../site/estilos.css?v=0133bf65">
+<link rel="stylesheet" href="../../site/estilos.css?v=24f42c43">
 </head>
 <body style="--senal:172">
 <div class="malla"></div>
@@ -50,7 +50,7 @@
     <details class="ej parte" id="como-estudiar">
       <summary><h2>Cómo estudiar</h2></summary>
       <div class="parte-cuerpo">
-    <p class="rm-nota">Andá <strong>tema por tema: primero toda la teoría y después su práctica</strong>. Por ejemplo, cuando terminás la teoría completa de secuenciales, hacés los ejercicios de secuenciales, y recién ahí pasás a ALU. Así practicás con la teoría fresca.</p>
+    <p class="rm-nota">Andá <strong>tema por tema: primero toda la teoría y después su práctica</strong>. Por ejemplo, cuando terminás la teoría completa de secuenciales, hacés los ejercicios de secuenciales, y recién ahí pasás al tema siguiente. Acá está el método; el orden de los temas está en <a href="#final">Si vas a rendir final</a>.</p>
     <h3 class="rm-sub">1. Elegí con qué aprender la teoría</h3>
     <div class="caminos">
       <a class="camino" href="00-videos-teoria.html"><b>Con los videos del profe</b><span>Es lo que más recomendamos. Están todos, en orden y en su propia sección: mirá los del tema que estás estudiando.</span><span class="ir">Ver los videos</span></a>
@@ -59,8 +59,8 @@
     <p class="rm-nota">Con uno de los dos alcanza. Usá el otro solo para lo que no te haya quedado claro.</p>
     <h3 class="rm-sub">2. No todo se estudia igual</h3>
     <ol class="pasos">
-      <li class="paso"><strong>De memoria: lo que le encanta tomar a Mauro</strong><a href="#critico">Esta lista</a> es la teoría que más conviene saber. Preparala para explicarla y dibujar los esquemas sin mirar.</li>
-      <li class="paso"><strong>Lo básico: lo que aparece en la práctica y no está en esa lista</strong>Por ejemplo, Karnaugh, Hamming o las instrucciones de Assembler. No hace falta que lo estudies a fondo: pasale un apunte a tu IA de confianza, pedile que te explique lo justo para entender qué está pasando, hacé un ejercicio y seguí avanzando con la práctica.</li>
+      <li class="paso"><strong>De memoria: lo que le encanta tomar a Mauro</strong><a href="#critico">Esta lista</a> es la teoría que más conviene saber. Preparala para explicarla y dibujar los esquemas sin mirar. <strong>Assembler se estudia completo:</strong> arquitectura, instrucciones, direccionamientos, todo.</li>
+      <li class="paso"><strong>Lo básico: lo que aparece en la práctica y no está en esa lista</strong>Por ejemplo, Karnaugh, Hamming o la tabla de compuertas de una memoria. No hace falta que lo estudies a fondo: pasale un apunte a tu IA de confianza, pedile que te explique lo justo para entender qué está pasando, hacé un ejercicio y seguí avanzando con la práctica.</li>
       <li class="paso"><strong>Si te sobra tiempo: el resto</strong>Cuando ya te salen los ejercicios y la lista de Mauro, volvé a los otros temas y profundizá.</li>
     </ol>
     <div class="pedido"><b>Qué pedirle a la IA, junto con el apunte</b><p>Te paso un apunte de [tema]. Explicame solo lo básico que necesito para resolver ejercicios, con palabras simples y un ejemplo corto. Después dame un ejercicio parecido a los de examen, esperá mi respuesta y corregime paso a paso.</p></div>
@@ -75,29 +75,43 @@
     </ol>
     <h3 class="rm-sub">4. Cerrá con simulacros</h3>
     <p class="rm-nota">Cuando termines los temas, agarrá un <a href="91-finales-parciales.html#originales">final completo</a> que no hayas visto y hacelo de corrido, en papel, sin apuntes y con reloj. Corregilo y volvé solo a los temas que te fallaron. Hacé tres como mínimo.</p>
+    <h3 class="rm-sub">5. ¿Por qué tema empiezo?</h3>
+    <p class="rm-nota">Ya sabés cómo estudiar cada tema: ahora falta por cuál empezar. <strong>Si vas a rendir final</strong>, seguí el <a href="#final">orden de temas para el final</a>, del 1 al 7. <strong>Si estás cursando</strong>, seguí el orden de la materia, en la <a href="#completo">lista completa de temas</a>.</p>
       </div>
     </details>
     <details class="ej parte" id="final">
       <summary><h2>Si vas a rendir final, leé esto</h2></summary>
       <div class="parte-cuerpo">
     <p class="rm-nota"><strong>Esto es una recomendación.</strong> La cátedra puede tomar lo que quiera, pero está basada en los finales que tenemos: 18 completos y más de 100 ejercicios sueltos, desde 2011.</p>
-    <h3 class="rm-sub">Práctica</h3>
-    <p class="rm-nota">Andá directo a los temas que más toman, en este orden. Las cantidades “de 18” salen de los finales prácticos más recientes que tenemos completos, de agosto de 2023 a diciembre de 2026. Los últimos de la lista los toman menos o son de finales más viejos.</p>
-    <ol class="prioridades">
-      <li><a href="91-finales-parciales.html#tema-disenar-un-secuencial-sistemas">Diseñar un circuito secuencial</a><span>Estuvo en los 18</span><span>Antes repasá: Karnaugh y biestables</span></li>
-      <li><a href="91-finales-parciales.html#tema-assembler-8086">Assembler 8086</a><span>En 15 de 18, y vale 40 o 45%</span><span>Antes repasá: Arquitectura del 8086</span></li>
-      <li><a href="91-finales-parciales.html#tema-alu-registros-y-operaciones">Registros de la ALU</a><span>En 4 de 18, pero valió 40 y 45% en los dos últimos</span><span>Antes repasá: Biestables</span></li>
-      <li><a href="91-finales-parciales.html#tema-codigos-y-hamming">Hamming y códigos</a><span>En 7 de 18, y vale 10 o 15%</span><span>Antes repasá: Aiken, Gray y exceso en 3</span></li>
-      <li><a href="91-finales-parciales.html#tema-memoria-central">Tabla de memoria</a><span>En 6 de 18, y vale 10%</span><span>Antes repasá: Organización 2D, 2½D y 3D</span></li>
-      <li><a href="91-finales-parciales.html#tema-lenguaje-de-maquina">Lenguaje de máquina</a><span>En 3 de 18, en lugar de Assembler; vale 45%</span><span>Antes repasá: Índices y direccionamiento</span></li>
-      <li><a href="91-finales-parciales.html#tema-unidad-de-control-instruccion-buses-y-registros">Buses, registros y formato de la instrucción</a><span>El último fue en febrero de 2025, con 10%; en finales sin fecha, hasta 30%</span><span>Antes repasá: Tipos de direccionamiento</span></li>
-      <li><a href="91-finales-parciales.html#tema-alu-sumadores-multiplicacion-y-division">Sumadores BCD y en otras bases</a><span>El último con fecha es de abril de 2022; valían 40 o 45%</span><span>Antes repasá: Sumador completo y BCD</span></li>
-      <li><a href="91-finales-parciales.html#tema-biestables">Conversión de biestables</a><span>En un final sin fecha, con 20%</span><span>Antes repasá: Tablas de los biestables</span></li>
+    <h3 class="rm-sub">El orden de temas</h3>
+    <p class="rm-nota">Este es el orden que te conviene seguir. En cada tema aplicá los pasos de <a href="#como-estudiar">Cómo estudiar</a>: primero la teoría, después la práctica, y recién ahí el siguiente. Las cantidades “de 18” salen de los finales prácticos más recientes que tenemos completos, de agosto de 2023 a diciembre de 2026.</p>
+    <ol class="pasos">
+      <li class="paso"><strong><a href="08-assembler.html">Assembler 8086</a></strong>
+        <p><b>Teoría:</b> todo. Arquitectura del 8086, instrucciones y modos de direccionamiento.</p>
+        <p><b>Práctica:</b> <a href="91-finales-parciales.html#tema-assembler-8086">ejercicios de Assembler 8086</a>. En 15 de 18, y vale 40 o 45%.</p></li>
+      <li class="paso"><strong><a href="03-circuitos-secuenciales.html">Circuitos secuenciales</a></strong>
+        <p><b>Teoría:</b> autómatas, biestables, monoestables y báscula. De Karnaugh, lo básico.</p>
+        <p><b>Práctica:</b> <a href="91-finales-parciales.html#tema-disenar-un-secuencial-sistemas">diseñar un circuito secuencial</a>. Estuvo en los 18. Una vez tomaron también <a href="91-finales-parciales.html#tema-biestables">conversión de biestables</a>.</p></li>
+      <li class="paso"><strong><a href="04-alu.html">ALU</a></strong>
+        <p><b>Teoría:</b> sumador/sustractor, suma en punto fijo, punto flotante, multiplicación y división.</p>
+        <p><b>Práctica:</b> <a href="91-finales-parciales.html#tema-alu-registros-y-operaciones">registros de la ALU</a>. En 4 de 18, pero valió 40 y 45% en los dos últimos. Los <a href="91-finales-parciales.html#tema-alu-sumadores-multiplicacion-y-division">sumadores BCD y en otras bases</a> no aparecen con fecha desde abril de 2022.</p></li>
+      <li class="paso"><strong><a href="06-unidad-control.html">Unidad de control</a></strong>
+        <p><b>Teoría:</b> diagrama de ABACUS, ecuaciones LEC, SRM y EAC, secuenciador, Wilkes, CISC y RISC.</p>
+        <p><b>Práctica:</b> <a href="91-finales-parciales.html#tema-unidad-de-control-instruccion-buses-y-registros">buses, registros y formato de la instrucción</a>. El último fue en febrero de 2025, con 10%.</p></li>
+      <li class="paso"><strong><a href="05-memoria-central.html">Memoria central</a></strong>
+        <p><b>Teoría:</b> jerarquía de memorias, histéresis y ferrita. De la organización 2D, 2½D y 3D, lo básico.</p>
+        <p><b>Práctica:</b> <a href="91-finales-parciales.html#tema-memoria-central">tabla de memoria</a>. En 6 de 18, y vale 10%.</p></li>
+      <li class="paso"><strong><a href="01-sistemas-numeracion.html">Hamming y códigos</a></strong>
+        <p><b>Teoría:</b> lo básico. Hamming, Aiken, Gray y exceso en 3.</p>
+        <p><b>Práctica:</b> <a href="91-finales-parciales.html#tema-codigos-y-hamming">ejercicios de códigos y Hamming</a>. En 7 de 18, y vale 10 o 15%.</p></li>
+      <li class="paso"><strong><a href="07-lenguaje-maquina.html">Lenguaje de máquina</a></strong>
+        <p><b>Teoría:</b> recorrer un intervalo, índices y direccionamiento.</p>
+        <p><b>Práctica:</b> <a href="91-finales-parciales.html#tema-lenguaje-de-maquina">ejercicios de lenguaje de máquina</a>. En 3 de 18, en lugar de Assembler; vale 45%.</p></li>
     </ol>
-    <h3 class="rm-sub">Teoría</h3>
-    <p class="rm-nota">Empezá por esta lista y preparala para explicarla y dibujarla de memoria.</p>
+    <h3 class="rm-sub">La teoría que no puede faltar</h3>
+    <p class="rm-nota">Es la teoría de los temas de arriba que tenés que saber de memoria, para explicarla y dibujarla.</p>
     <details class="ej parte" id="critico">
-      <summary><h2>ESTO LE ENCANTA TOMAR A MAURO: ESTUDIAR SÍ O SÍ</h2><span class="marca">16 temas</span></summary>
+      <summary><h2>ESTO LE ENCANTA TOMAR A MAURO: ESTUDIAR SÍ O SÍ</h2><span class="marca">18 temas</span></summary>
       <div class="parte-cuerpo">
     <p class="rm-nota">Temas de teoría. Es muy muy probable que te tome esto.</p>
     <h3 class="grupo" style="--h:172">Secuenciales</h3>
@@ -175,22 +189,30 @@
     <h3 class="grupo" style="--h:172">Assembler</h3>
     <ul class="lista">
       <li><a class="fila" style="--h:172" href="08-assembler.html">
-        <span class="fila-cuerpo"><span class="fila-nom">Arquitectura del 8086</span><span class="fila-desc">Completa y de memoria, como el Padre Nuestro</span></span>
+        <span class="fila-cuerpo"><span class="fila-nom">Arquitectura del 8086</span><span class="fila-desc">Assembler se estudia todo: arquitectura, instrucciones y direccionamientos</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="08-assembler.html">
+        <span class="fila-cuerpo"><span class="fila-nom">Instrucciones del 8086</span></span>
+        <span class="fila-meta"><span class="accion">→</span></span>
+      </a></li>
+      <li><a class="fila" style="--h:172" href="08-assembler.html">
+        <span class="fila-cuerpo"><span class="fila-nom">Modos de direccionamiento</span></span>
         <span class="fila-meta"><span class="accion">→</span></span>
       </a></li>
     </ul>
       </div>
     </details>
-    <p class="rm-nota">Después completá <strong>de atrás para adelante</strong>: lo último de la materia es lo más importante.</p>
+    <h3 class="rm-sub">Después, lo que falta de teoría</h3>
+    <p class="rm-nota">Cuando termines los siete, completá la teoría que falta <strong>de atrás para adelante</strong>: lo último de la materia es lo más importante.</p>
     <ol class="pasos">
       <li class="paso"><strong>Canales</strong>Enlace programado y programa de canal.</li>
-      <li class="paso"><strong>Lenguaje de máquina</strong>Recorrer un intervalo, índices y direccionamiento.</li>
       <li class="paso"><strong>Unidad de control</strong>Los cronogramas de las instrucciones. De las ecuaciones no toman más que LEC, SRM y EAC, que ya están en la lista de Mauro.</li>
       <li class="paso"><strong>Memoria central</strong>Lo que no está en la lista de Mauro: clasificación, organización y direccionamiento.</li>
       <li class="paso"><strong>ALU, secuenciales y Boole</strong>En ese orden, también lo que no está en la lista.</li>
       <li class="paso"><strong>Unidad 1</strong>Lo único que te puede sorprender son las generaciones de computadoras.</li>
     </ol>
-    <p class="rm-nota">No dejes la teoría para lo último: en cada tema, primero la teoría y después la práctica. La última semana, solo simulacros y repaso de esquemas.</p>
+    <p class="rm-nota">La última semana, solo simulacros y repaso de esquemas.</p>
       </div>
     </details>
     <details class="ej parte" id="completo">

@@ -796,7 +796,7 @@ a { color: inherit; text-decoration: none; }
 
 .rm-tit { font-size: 1.35rem; margin: 44px 0 6px; scroll-margin-top: 110px; }
 .rm-nota { color: var(--apagado); margin: 0 0 6px; max-width: 68ch; }
-.rm-nota a, .paso a, .prioridades a { text-decoration: underline; text-underline-offset: 3px; }
+.rm-nota a, .paso a { text-decoration: underline; text-underline-offset: 3px; }
 .rm-sub { font-size: 1.08rem; margin: 30px 0 8px; }
 .rm-nota strong, .paso strong { color: var(--tinta); }
 
@@ -819,10 +819,9 @@ a { color: inherit; text-decoration: none; }
 .pedido { border: 1px solid var(--borde-vivo); border-radius: 10px; padding: 13px 16px; margin: 4px 0 10px; max-width: 72ch; }
 .pedido p { margin: 6px 0 0; color: var(--apagado); }
 
-.prioridades { list-style: none; padding: 0; margin: 12px 0; }
-.prioridades li { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--borde); }
-.prioridades span { color: var(--apagado); font-size: .94rem; }
-@media (max-width: 720px) { .caminos, .prioridades li { grid-template-columns: 1fr; } }
+.paso p { margin: 3px 0 0; }
+.paso p b { color: var(--tinta); font-weight: 600; }
+@media (max-width: 720px) { .caminos { grid-template-columns: 1fr; } }
 
 .parte { margin: 14px 0; }
 .parte .parte { border-color: var(--borde-vivo); }
@@ -1295,7 +1294,7 @@ const ABRIR_PARTES = `
 
 /** Consejos para elegir la teoría, estudiar cada tema y preparar el final. */
 function guiaDeEstudio(guia, critico) {
-  const { intro, teoria, teoria_nota: nota, profundidad, ia, ia_nota: iaNota, pasos, simulacro, final } = guia;
+  const { intro, teoria, teoria_nota: nota, profundidad, ia, ia_nota: iaNota, pasos, simulacro, orden, final } = guia;
   const parrafo = (texto) => `    <p class="rm-nota">${conEnlaces(texto)}</p>`;
   const enPasos = (lista) => `    <ol class="pasos">
 ${lista.map((p) => `      <li class="paso"><strong>${esc(p.titulo)}</strong>${conEnlaces(p.texto)}</li>`).join('\n')}
@@ -1313,17 +1312,26 @@ ${parrafo(iaNota)}
     <h3 class="rm-sub">3. En cada tema, seguí estos pasos</h3>
 ${enPasos(pasos)}
     <h3 class="rm-sub">4. Cerrá con simulacros</h3>
-${parrafo(simulacro)}`;
-  const temas = (lista) => `    <ol class="prioridades">
-${lista.map((p) => `      <li><a href="${p.enlace}">${esc(p.titulo)}</a><span>${esc(p.cuanto)}</span><span>Antes repasá: ${esc(p.antes)}</span></li>`).join('\n')}
-    </ol>`;
+${parrafo(simulacro)}
+    <h3 class="rm-sub">5. ¿Por qué tema empiezo?</h3>
+${parrafo(orden)}`;
+  const ruta = final.ruta
+    .map(
+      (t) => `      <li class="paso"><strong><a href="${t.pagina}.html">${esc(t.titulo)}</a></strong>
+        <p><b>Teoría:</b> ${conEnlaces(t.teoria)}</p>
+        <p><b>Práctica:</b> ${conEnlaces(t.practica)}</p></li>`,
+    )
+    .join('\n');
   const directo = `${parrafo(final.aclaracion)}
-    <h3 class="rm-sub">Práctica</h3>
+    <h3 class="rm-sub">El orden de temas</h3>
 ${parrafo(final.practica)}
-${temas(final.prioridades)}
-    <h3 class="rm-sub">Teoría</h3>
+    <ol class="pasos">
+${ruta}
+    </ol>
+    <h3 class="rm-sub">La teoría que no puede faltar</h3>
 ${parrafo(final.teoria)}
 ${critico}
+    <h3 class="rm-sub">Después, lo que falta de teoría</h3>
 ${parrafo(final.teoria_despues)}
 ${enPasos(final.teoria_orden)}
 ${parrafo(final.ritmo)}`;
