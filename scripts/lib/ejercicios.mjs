@@ -29,7 +29,17 @@ function formula(texto) {
   return salida;
 }
 
-export function leerEjercicios(texto) {
+/** Programas de una página de resueltos: título de cada <details> y su código, ya escapado. */
+function leerResueltos(html) {
+  const programas = [];
+  for (const [, titulo, codigo] of html.matchAll(/<summary>(.*?)<\/summary><pre><code[^>]*>([\s\S]*?)<\/code>/g)) {
+    programas.push({ titulo: titulo.replace(/<[^>]+>/g, ''), codigo: codigo.replace(/[ \t]+$/gm, '').trim() });
+  }
+  return programas;
+}
+
+/** `leer` recibe la ruta de una fuente y devuelve su contenido. */
+export function leerEjercicios(texto, leer) {
   const fuentes = new Map();
   const temas = [];
   const ids = new Set();
@@ -59,6 +69,8 @@ export function leerEjercicios(texto) {
       tema.nota = m[1];
     } else if (ejercicio && (m = linea.match(/^@([FPR]) (.+)$/))) {
       ejercicio.origenes.push({ tipo: m[1], texto: m[2] });
+    } else if (ejercicio && (m = linea.match(/^@S (\w+): (.+?)(?: \|\| (.+))?$/))) {
+      ejercicio.resuelto = { fuente: m[1], titulo: m[2].trim(), nota: m[3] ?? '' };
     } else if (ejercicio) {
       ejercicio.lineas.push(linea);
     } else if (linea.trim()) {
@@ -70,6 +82,13 @@ export function leerEjercicios(texto) {
     const ruta = fuentes.get(clave);
     if (!ruta) throw new Error(`Fuente desconocida en ejercicios-examenes.md: [${clave}]`);
     return ruta;
+  };
+  const resueltos = new Map();
+  const programaDe = ({ fuente, titulo }) => {
+    if (!resueltos.has(fuente)) resueltos.set(fuente, leerResueltos(leer(rutaDe(fuente))));
+    const hallados = resueltos.get(fuente).filter((p) => p.titulo.startsWith(titulo));
+    if (hallados.length !== 1) throw new Error(`"${titulo}" coincide con ${hallados.length} programas de [${fuente}]`);
+    return hallados[0].codigo;
   };
   const href = (clave, pagina, subida) => {
     const ruta = rutaDe(clave);
@@ -141,6 +160,7 @@ export function leerEjercicios(texto) {
         parcial: e.origenes.some((o) => o.tipo === 'P'),
         origenes: e.origenes,
         lineas: e.lineas,
+        resuelto: e.resuelto && { codigo: programaDe(e.resuelto), nota: e.resuelto.nota },
         texto: plano([...e.origenes.map((o) => o.texto), ...e.lineas.filter((l) => !l.startsWith('!['))].join(' ')),
       })),
     })),

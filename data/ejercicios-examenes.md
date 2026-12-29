@@ -5,6 +5,7 @@ Después de editar: npm run build
   # Tema            ## Ejercicio            > Nota del tema
   @F fuente         sale marcada como Final      @P fuente   como Parcial
   @R texto          resolución
+  @S clave: título || nota   programa resuelto: el que empieza con ese título en la página [clave]
   [clave] o [clave:página]   link al original (las claves están abajo)
   ![descripción](figura.jpg) figura guardada en data/figuras/
   `~X` y `~(A + B)` dentro de una fórmula: negado, con la barra arriba
@@ -1164,7 +1165,7 @@ Recorrer [0x04; 0x3D] y multiplicar cada contenido por 0x04.
 
 # Assembler 8086
 
-> Los programas resueltos y comentados están en [Assembler: parciales y finales](asm). Acá está la lista de enunciados, para ver de un vistazo qué se toma.
+> Los que dicen “Resuelto” traen el programa adentro. También están todos juntos en [Assembler: parciales y finales](asm).
 
 ## Sustituir cada letra por la siguiente
 @F 17-12-2026, ej. 1 (40%) [f261217]
@@ -1176,10 +1177,12 @@ Ingresar dígitos de manera consecutiva. Cuando el último ingreso es un signo +
 
 ## Múltiplos pares en orden descendente
 @F 06-08-2026 (45%) [lab]
+@S asm: Múltiplos pares
 Ingresar un dígito e imprimir sus primeros múltiplos, solo si el resultado es par y de mayor a menor. Ejemplo con 7: `7 x 8 = 56`, `7 x 6 = 42`, `7 x 4 = 28`, `7 x 2 = 14`.
 
 ## Palíndromo
 @F 10-06-2026 (45%) [lab]
+@S asm: Palíndromo
 Ingresar por teclado una cadena sin espacios, de longitud variable, e indicar si es un palíndromo. Ejemplos: `yohagoyogahoy`, `radar`.
 
 ## Suma de los que no son el número objetivo
@@ -1192,6 +1195,7 @@ Ingresar 8 calificaciones de 0 a 9 y mostrar el promedio del curso, el total de 
 
 ## Máximo, pares y suma de 10 dígitos
 @F 19-02-2026 (45%) [lab]
+@S asm: 10 dígitos por teclado
 Ingresar 10 dígitos e imprimir el valor máximo, la cantidad de pares y la suma de todos. Usar solo interrupciones.
 
 ## Vector con los códigos ASCII de una cadena
@@ -1200,6 +1204,7 @@ Ingresar una cadena alfanumérica. Al presionar ENTER, generar un vector con el 
 
 ## Reverso de una cadena terminada en $
 @F 27-02-2025, ej. 1 (45%) [f250227]
+@S asm: Invertir una cadena
 Analizar una cadena de longitud n guardada en un vector y terminada en $, escribir su reverso en otro vector e imprimirlo.
 
 ## Separar dígitos del resto de los caracteres
@@ -1214,6 +1219,7 @@ Definir un vector AC-MC y otro B, precargados con el multiplicador y el multipli
 
 ## Cadena binaria convertida en F y V
 @F 22-02-2024 (40%) [lab]
+@S asm: Cadena binaria
 Ingresar una cadena binaria y guardarla en memoria. Recorrerla y generar un vector con F por cada 0 y V por cada 1. Imprimirlo.
 
 ## Tabla de multiplicar
@@ -1226,6 +1232,7 @@ Ingresar una cadena binaria. Al presionar ENTER, devolver el bit de paridad impa
 
 ## Contar las coincidencias de un carácter
 @F 03-08-2023, ej. 2 (45%) [f230803]
+@S asm: Coincidencias
 Ingresar un carácter y una cadena. Al presionar ENTER, indicar cuántas veces aparece el carácter en la cadena.
 
 ## Cifrado César
@@ -1266,10 +1273,12 @@ Recorrer un vector precargado de 10 elementos, determinar cuáles corresponden a
 
 ## Leer dos números: el mayor y si es múltiplo del menor
 @P Cuarto parcial, según la guía de la práctica [asm]
+@S asm: Leer dos números
 Ingresar dos números por teclado, indicar cuál es el mayor y si es múltiplo del menor.
 
 ## Contar los elementos con ceros en los bits 0, 1, 4 y 5
 @P Cuarto parcial, según la guía de la práctica (ej. 11) [asm]
+@S asm: Contar los elementos || Este programa cuenta los elementos que cumplen, pero no los copia a otro vector: falta agregarle esa parte.
 Recorrer un vector precargado, copiar a otro vector los elementos que tienen en 0 los bits 0, 1, 4 y 5, y mostrar cuántos son. Se resuelve con la máscara `33h` y AND.
 
 ## Indicar el modo de direccionamiento de cada instrucción
@@ -1278,6 +1287,7 @@ Dado un programa ya escrito, indicar el modo de direccionamiento de cada línea:
 
 ## Copiar los pares de un vector ingresado
 @P Tercer parcial, 09-12-2026 [asm]
+@S asm: Leer un vector de 10
 Leer por teclado un vector de 10 elementos numéricos, copiar solo los pares a un segundo vector (el cero es par) e imprimir el vector resultante.
 
 # Assembler para microcontroladores PIC 16C84
