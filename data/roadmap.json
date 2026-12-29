@@ -122,8 +122,8 @@
           "texto": "En ese orden, también lo que no está en la lista."
         },
         {
-          "titulo": "Unidad 1",
-          "texto": "Lo único que te puede sorprender son las generaciones de computadoras."
+          "titulo": "Unidad 1 y lo que más se repite en el multiple choice",
+          "texto": "Las generaciones de computadoras y qué apareció en cada una; paridad y códigos, con EBCDIC; FNC, FND, minitérminos y maxitérminos; y las definiciones de computador, sistema digital, circuito combinacional y circuito secuencial, con sus funciones de transición y de salida. Para practicarlo, hacé el [cuestionario de parciales anteriores](../../Recursos%20Extras/Cuestionarios/07-parciales-anteriores.html)."
         }
       ],
       "ritmo": "La última semana, solo simulacros y repaso de esquemas."
@@ -139,7 +139,7 @@
           "titulo": "Autómatas: definición y esquema"
         },
         {
-          "titulo": "Biestables"
+          "titulo": "Biestables: tabla de estados y de excitación"
         },
         {
           "titulo": "Monoestables y báscula"
