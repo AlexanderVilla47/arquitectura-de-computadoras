@@ -61,7 +61,7 @@
         {
           "titulo": "Assembler 8086",
           "pagina": "08-assembler",
-          "teoria": "todo lo de la lista de Mauro.",
+          "teoria": "todo lo de la lista de Mauro. Antes, lo básico de binario, hexadecimal y complemento a 2.",
           "practica": "[ejercicios de Assembler 8086](91-finales-parciales.html#tema-assembler-8086). En 15 de 18, y vale 40 o 45%."
         },
         {
@@ -73,7 +73,7 @@
         {
           "titulo": "ALU",
           "pagina": "04-alu",
-          "teoria": "lo de la lista de Mauro.",
+          "teoria": "primero, el diagrama completo de ABACUS; después, lo de ALU de la lista de Mauro. Para multiplicación y división, mirá antes las instrucciones básicas de lenguaje de máquina.",
           "practica": "[registros de la ALU](91-finales-parciales.html#tema-alu-registros-y-operaciones). En 4 de 18, pero valió 40 y 45% en los dos últimos. Los [sumadores BCD y en otras bases](91-finales-parciales.html#tema-alu-sumadores-multiplicacion-y-division) no aparecen con fecha desde abril de 2022."
         },
         {
@@ -165,6 +165,16 @@
       ]
     },
     {
+      "titulo": "ABACUS",
+      "pagina": "06-unidad-control",
+      "temas": [
+        {
+          "titulo": "Diagrama completo de ABACUS",
+          "nota": "Va antes de ALU porque la multiplicación y la división usan sus registros"
+        }
+      ]
+    },
+    {
       "titulo": "ALU",
       "pagina": "04-alu",
       "temas": [
@@ -193,9 +203,6 @@
       "temas": [
         {
           "titulo": "Arquitectura multinivel"
-        },
-        {
-          "titulo": "Diagrama completo de ABACUS"
         },
         {
           "titulo": "Conjunto de señales de la suma, con su esquema"
