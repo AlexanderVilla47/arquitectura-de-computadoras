@@ -1313,9 +1313,6 @@ ${lista.map((p) => `      <li><a href="${p.enlace}">${esc(p.titulo)}</a><span>${
     <h3 class="rm-sub">Práctica</h3>
 ${parrafo(final.practica)}
 ${temas(final.prioridades)}
-    <h3 class="rm-sub">Otros temas que tomaron</h3>
-${parrafo(final.otros)}
-${temas(final.otros_temas)}
     <h3 class="rm-sub">Teoría</h3>
 ${parrafo(final.teoria)}
 ${critico}

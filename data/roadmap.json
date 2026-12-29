@@ -41,7 +41,7 @@
     "simulacro": "Cuando termines los temas, agarrá un [final completo](91-finales-parciales.html#originales) que no hayas visto y hacelo de corrido, en papel, sin apuntes y con reloj. Corregilo y volvé solo a los temas que te fallaron. Hacé tres como mínimo.",
     "final": {
       "aclaracion": "**Esto es una recomendación.** La cátedra puede tomar lo que quiera, pero está basada en los finales que tenemos: 18 completos y más de 100 ejercicios sueltos, desde 2011.",
-      "practica": "Andá directo a los temas que más toman, en este orden. Las cantidades salen de los 18 finales prácticos más recientes que tenemos completos, de agosto de 2023 a diciembre de 2026.",
+      "practica": "Andá directo a los temas que más toman, en este orden. Las cantidades “de 18” salen de los finales prácticos más recientes que tenemos completos, de agosto de 2023 a diciembre de 2026. Los últimos de la lista los toman menos o son de finales más viejos.",
       "prioridades": [
         {
           "titulo": "Diseñar un circuito secuencial",
@@ -78,10 +78,7 @@
           "enlace": "91-finales-parciales.html#tema-lenguaje-de-maquina",
           "cuanto": "En 3 de 18, en lugar de Assembler; vale 45%",
           "antes": "Índices y direccionamiento"
-        }
-      ],
-      "otros": "Mirando todos los ejercicios de final, también aparecen estos temas. Los toman menos o son de finales más viejos: dejalos para después de los de arriba.",
-      "otros_temas": [
+        },
         {
           "titulo": "Buses, registros y formato de la instrucción",
           "enlace": "91-finales-parciales.html#tema-unidad-de-control-instruccion-buses-y-registros",
