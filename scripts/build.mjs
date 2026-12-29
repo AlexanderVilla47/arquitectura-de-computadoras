@@ -16,6 +16,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 import { leerEjercicios } from './lib/ejercicios.mjs';
 import { organizar } from './lib/organizacion.mjs';
@@ -1082,6 +1083,11 @@ function navegacion(subida, activa) {
   ).join('')}</nav>`;
 }
 
+// Cambia cuando cambia el archivo: así el navegador no usa una copia vieja
+// de los estilos o del buscador con una página nueva.
+const huella = (texto) => createHash('sha256').update(texto).digest('hex').slice(0, 8);
+const version = { estilos: huella(CSS), buscador: '' };
+
 function pagina({ titulo, subida, activa, cuerpo, matiz = 186 }) {
   return `<!DOCTYPE html>
 <html lang="es">
@@ -1090,7 +1096,7 @@ function pagina({ titulo, subida, activa, cuerpo, matiz = 186 }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titulo)}</title>
 <meta name="color-scheme" content="dark light">
-<link rel="stylesheet" href="${subida}site/estilos.css">
+<link rel="stylesheet" href="${subida}site/estilos.css?v=${version.estilos}">
 </head>
 <body style="--senal:${matiz}">
 <div class="malla"></div>
@@ -1122,7 +1128,7 @@ ${cuerpo.html}
     <span>Arquitectura de Computadoras · UTN FRRE</span>
   </footer>
 </main>
-<script src="${subida}site/buscador.js"></script>
+<script src="${subida}site/buscador.js?v=${version.buscador}"></script>
 </body>
 </html>
 `;
@@ -1767,7 +1773,9 @@ function main() {
 
   fs.mkdirSync(DIR_SECCIONES, { recursive: true });
   fs.writeFileSync(path.join(SITIO, 'estilos.css'), CSS, 'utf8');
-  fs.writeFileSync(path.join(SITIO, 'buscador.js'), buscadorJs(paginas), 'utf8');
+  const buscador = buscadorJs(paginas);
+  version.buscador = huella(buscador);
+  fs.writeFileSync(path.join(SITIO, 'buscador.js'), buscador, 'utf8');
   fs.writeFileSync(path.join(SITIO, 'index.html'), paginaIndice(curso, paginas), 'utf8');
 
   for (const p of paginas) {
