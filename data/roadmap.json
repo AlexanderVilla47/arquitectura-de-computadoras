@@ -85,7 +85,7 @@
         {
           "titulo": "Memoria central",
           "pagina": "05-memoria-central",
-          "teoria": "lo de la lista de Mauro y la organización 2D, 2½D y 3D con sus compuertas.",
+          "teoria": "lo de la lista de Mauro. De la organización 2D, 2½D y 3D, solo lo básico para hacer la práctica.",
           "practica": "[tabla de memoria](91-finales-parciales.html#tema-memoria-central). En 6 de 18, y vale 10%."
         },
         {
@@ -97,7 +97,7 @@
         {
           "titulo": "Lenguaje de máquina",
           "pagina": "07-lenguaje-maquina",
-          "teoria": "recorrer un intervalo, índices y direccionamiento.",
+          "teoria": "lo básico: recorrer un intervalo, índices y direccionamiento. Mauro considera que si sabés Assembler, sabés esto y también canales.",
           "practica": "[ejercicios de lenguaje de máquina](91-finales-parciales.html#tema-lenguaje-de-maquina). En 3 de 18, en lugar de Assembler; vale 45%."
         }
       ],
@@ -114,7 +114,7 @@
         },
         {
           "titulo": "Memoria central",
-          "texto": "Clasificación, memorias estáticas y dinámicas, y modos de direccionamiento."
+          "texto": "La organización 2D, 2½D y 3D a fondo, con sus compuertas; clasificación, memorias estáticas y dinámicas, y modos de direccionamiento."
         },
         {
           "titulo": "ALU, secuenciales y Boole",
