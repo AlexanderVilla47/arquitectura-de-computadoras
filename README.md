@@ -407,12 +407,12 @@ Cómo estudiar, el recorrido completo y los temas de teoría que seguro toman.
 - [Presentación: 8086](Aula%20Cursado%20Especial/Archivos/8.%20Assembler/Presentacion%208086.pdf)
 - [Resumen propio del 8086](Recursos%20Extras/Teoria/8086%20resumen%20propio.pdf)
 - [Arquitectura del 8086, resumida](Recursos%20Extras/Teoria/Arquitectura%208086.pdf)
-- [Respuestas de examen del 8086](Recursos%20Extras/Material%20Propio/09%208086%20y%20Assembler/3%20Respuestas%20de%20examen%20del%208086.html)
 
 **Ver cómo funciona**
 
 - [Diagrama interactivo del 8086](Recursos%20Extras/Material%20Propio/09%208086%20y%20Assembler/1%20Diagrama%20interactivo%20del%208086.html)
 - [Simulador de instrucciones](Recursos%20Extras/Material%20Propio/09%208086%20y%20Assembler/2%20Simulador%20de%20instrucciones.html)
+- [Respuestas de examen del 8086](Recursos%20Extras/Material%20Propio/09%208086%20y%20Assembler/3%20Respuestas%20de%20examen%20del%208086.html)
 
 **Practicar**
 

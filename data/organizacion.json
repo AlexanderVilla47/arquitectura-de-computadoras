@@ -574,9 +574,6 @@
             {
               "archivo": "Recursos Extras/Teoria/Arquitectura 8086.pdf",
               "titulo": "Arquitectura del 8086, resumida"
-            },
-            {
-              "archivo": "Recursos Extras/Material Propio/09 8086 y Assembler/3 Respuestas de examen del 8086.html"
             }
           ]
         },
@@ -588,6 +585,9 @@
             },
             {
               "archivo": "Recursos Extras/Material Propio/09 8086 y Assembler/2 Simulador de instrucciones.html"
+            },
+            {
+              "archivo": "Recursos Extras/Material Propio/09 8086 y Assembler/3 Respuestas de examen del 8086.html"
             }
           ]
         },
