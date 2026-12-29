@@ -1257,17 +1257,22 @@ ${parrafo(nota)}
 ${enPasos(pasos)}
     <h3 class="rm-sub">3. Cerrá con simulacros</h3>
 ${parrafo(simulacro)}`;
-  const directo = `    <h3 class="rm-sub">Práctica</h3>
+  const temas = (lista) => `    <ol class="prioridades">
+${lista.map((p) => `      <li><a href="${p.enlace}">${esc(p.titulo)}</a><span>${esc(p.cuanto)}</span><span>Antes repasá: ${esc(p.antes)}</span></li>`).join('\n')}
+    </ol>`;
+  const directo = `${parrafo(final.aclaracion)}
+    <h3 class="rm-sub">Práctica</h3>
 ${parrafo(final.practica)}
-    <ol class="prioridades">
-${final.prioridades.map((p) => `      <li><a href="${p.enlace}">${esc(p.titulo)}</a><span>${esc(p.cuanto)}</span><span>Antes repasá: ${esc(p.antes)}</span></li>`).join('\n')}
-    </ol>
+${temas(final.prioridades)}
+    <h3 class="rm-sub">Otros temas que tomaron</h3>
+${parrafo(final.otros)}
+${temas(final.otros_temas)}
     <h3 class="rm-sub">Teoría</h3>
 ${parrafo(final.teoria)}
 ${enPasos(final.teoria_orden)}
 ${parrafo(final.ritmo)}`;
   return `${desplegable('como-estudiar', 'Cómo estudiar', estudiar)}
-${desplegable('final', 'Si vas directo al final', directo)}`;
+${desplegable('final', 'Si vas a rendir final, leé esto', directo)}`;
 }
 
 /** La guía, todos los temas y, abajo, lo que seguro toman en teoría. */

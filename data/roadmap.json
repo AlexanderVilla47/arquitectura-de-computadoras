@@ -40,7 +40,8 @@
     ],
     "simulacro": "Cuando termines los temas, agarrá un [final completo](91-finales-parciales.html#originales) que no hayas visto y hacelo de corrido, en papel, sin apuntes y con reloj. Corregilo y volvé solo a los temas que te fallaron. Hacé tres como mínimo.",
     "final": {
-      "practica": "Andá directo a los temas que más toman, en este orden. Las cantidades salen de los 18 finales prácticos completos que tenemos, de agosto de 2023 a diciembre de 2026.",
+      "aclaracion": "**Esto es una recomendación.** La cátedra puede tomar lo que quiera, pero está basada en los finales que tenemos: 18 completos y más de 100 ejercicios sueltos, desde 2011.",
+      "practica": "Andá directo a los temas que más toman, en este orden. Las cantidades salen de los 18 finales prácticos más recientes que tenemos completos, de agosto de 2023 a diciembre de 2026.",
       "prioridades": [
         {
           "titulo": "Diseñar un circuito secuencial",
@@ -77,6 +78,33 @@
           "enlace": "91-finales-parciales.html#tema-lenguaje-de-maquina",
           "cuanto": "En 3 de 18, en lugar de Assembler; vale 45%",
           "antes": "Índices y direccionamiento"
+        }
+      ],
+      "otros": "Mirando todos los ejercicios de final, también aparecen estos temas. Los toman menos o son de finales más viejos: dejalos para después de los de arriba.",
+      "otros_temas": [
+        {
+          "titulo": "Buses, registros y formato de la instrucción",
+          "enlace": "91-finales-parciales.html#tema-unidad-de-control-instruccion-buses-y-registros",
+          "cuanto": "El último fue en febrero de 2025, con 10%; en finales sin fecha, hasta 30%",
+          "antes": "Tipos de direccionamiento"
+        },
+        {
+          "titulo": "Sumadores BCD y en otras bases",
+          "enlace": "91-finales-parciales.html#tema-alu-sumadores-multiplicacion-y-division",
+          "cuanto": "El último con fecha es de abril de 2022; valían 40 o 45%",
+          "antes": "Sumador completo y BCD"
+        },
+        {
+          "titulo": "Conversión de biestables",
+          "enlace": "91-finales-parciales.html#tema-biestables",
+          "cuanto": "En un final sin fecha, con 20%",
+          "antes": "Tablas de los biestables"
+        },
+        {
+          "titulo": "Assembler para PIC",
+          "enlace": "91-finales-parciales.html#tema-assembler-para-microcontroladores-pic-16c84",
+          "cuanto": "El último con fecha es de 2018. Desde 2022 piden 8086",
+          "antes": "Arquitectura del PIC"
         }
       ],
       "teoria": "Empezá por [lo que le encanta tomar a Mauro](#critico) y preparalo para explicarlo y dibujarlo de memoria. Después completá **de atrás para adelante**: lo último de la materia es lo más importante.",
