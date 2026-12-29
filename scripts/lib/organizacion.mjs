@@ -35,7 +35,7 @@ export function organizar(curso, organizacion, roadmap) {
     tipo: 'roadmap',
     titulo: 'Roadmap',
     nombre: 'Roadmap',
-    subtitulo: 'Qué estudiar, a tu ritmo',
+    subtitulo: 'Importante: cómo estudiar',
     datos: roadmap,
     items: [],
   });
