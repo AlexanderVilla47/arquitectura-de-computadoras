@@ -1,6 +1,6 @@
 {
   "como_estudiar": {
-    "apertura": "**Esto es lo que yo haría de nuevo si tuviese que preparar el final desde cero.**",
+    "apertura": "**Si tuviera que volver a preparar el final desde cero, lo haría así:**",
     "intro": "Andá **tema por tema: primero toda la teoría y después su práctica**. Por ejemplo, cuando terminás la teoría completa de secuenciales, hacés los ejercicios de secuenciales, y recién ahí pasás al tema siguiente. Acá está el método; el orden de los temas está en [Si vas a rendir final](#final).",
     "teoria": [
       {
@@ -11,7 +11,7 @@
       },
       {
         "titulo": "Con un apunte",
-        "texto": "Si preferís leer, elegí el que más te guste y quedate con ese. Si no sabés cuál, empezá por “Teoría para el final”.",
+        "texto": "Si preferís leer, elegí el que más te guste y quedate con ese.",
         "enlace": "90-apuntes-teoria.html",
         "accion": "Ver los apuntes"
       }
