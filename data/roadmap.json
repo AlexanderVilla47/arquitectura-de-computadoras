@@ -1,7 +1,7 @@
 {
   "como_estudiar": {
     "apertura": "**Si tuviera que volver a preparar el final desde cero, lo haría así:**",
-    "intro": "Andá **tema por tema: primero toda la teoría y después su práctica**. Por ejemplo, cuando terminás la teoría completa de secuenciales, hacés los ejercicios de secuenciales, y recién ahí pasás al tema siguiente. Acá está el método; el orden de los temas está en [Si vas a rendir final](#final).",
+    "intro": "Andá **tema por tema: primero toda la teoría y después su práctica**. Por ejemplo, cuando terminás la teoría completa de secuenciales, hacés los ejercicios de secuenciales, y recién ahí pasás al tema siguiente.",
     "teoria": [
       {
         "titulo": "Con los videos del profe",
@@ -42,7 +42,7 @@
       },
       {
         "titulo": "Practicar",
-        "texto": "Lo mejor es ir directo a [ejercicios de parcial o final de ese tema](91-finales-parciales.html). Si no te salen, entrá en calor con alguno parecido de la guía y volvé a intentarlo. Probá siempre antes de mirar la resolución."
+        "texto": "Antes de arrancar, revisá las presentaciones de la cátedra: están en [Temas](../index.html#temas), dentro de cada unidad, y empiezan con “Clase” o “Presentación”. Ahí suelen estar los formatos y las convenciones de los ejercicios, con ejemplos resueltos. Después andá directo a [ejercicios de parcial o final de ese tema](91-finales-parciales.html). Si no te salen, entrá en calor con alguno parecido de la guía y volvé a intentarlo. Probá siempre antes de mirar la resolución."
       },
       {
         "titulo": "Comprobar",
@@ -56,37 +56,36 @@
     "simulacro": "Cuando termines los temas, agarrá un [final completo](91-finales-parciales.html#originales) que no hayas visto y hacelo de corrido, en papel, sin apuntes y con reloj. Corregilo y volvé solo a los temas que te fallaron. Hacé tres como mínimo.",
     "final": {
       "aclaracion": "**Esto es una recomendación.** La cátedra puede tomar lo que quiera, pero está basada en los finales que tenemos: 18 completos y más de 100 ejercicios sueltos, desde 2011.",
-      "practica": "**Este orden está basado en la parte práctica del final.** Más abajo están [los temas que toma Mauro en la teoría](#critico), y muchos coinciden. En cada tema aplicá los pasos de [Cómo estudiar](#como-estudiar): primero la teoría, después la práctica, y recién ahí el siguiente. Las cantidades “de 18” salen de los finales prácticos más recientes que tenemos completos, de agosto de 2023 a diciembre de 2026.",
-      "presentaciones": "**Para arrancar la práctica de cada tema, revisá primero las presentaciones de la cátedra.** Están en la sección [Temas](../index.html#temas): entrá a la unidad y buscá las que empiezan con “Clase” o “Presentación”. Ahí la cátedra suele dar los formatos y las convenciones que se usan en los ejercicios, y también trae ejemplos resueltos.",
+      "practica": "**Este orden está basado en la parte práctica del final.** La teoría de los primeros cinco está en [la lista de Mauro](#critico), más abajo. En cada tema aplicá los pasos de [Cómo estudiar](#como-estudiar). Las cantidades “de 18” salen de los finales prácticos más recientes que tenemos completos, de agosto de 2023 a diciembre de 2026.",
       "ruta": [
         {
           "titulo": "Assembler 8086",
           "pagina": "08-assembler",
-          "teoria": "todo. Arquitectura del 8086, registros, instrucciones y modos de direccionamiento.",
+          "teoria": "todo lo de la lista de Mauro.",
           "practica": "[ejercicios de Assembler 8086](91-finales-parciales.html#tema-assembler-8086). En 15 de 18, y vale 40 o 45%."
         },
         {
           "titulo": "Circuitos secuenciales",
           "pagina": "03-circuitos-secuenciales",
-          "teoria": "autómatas, biestables, monoestables y báscula. De Karnaugh, lo básico.",
+          "teoria": "lo de la lista de Mauro y lo básico de Karnaugh.",
           "practica": "[diseñar un circuito secuencial](91-finales-parciales.html#tema-disenar-un-secuencial-sistemas). Estuvo en los 18. Una vez tomaron también [conversión de biestables](91-finales-parciales.html#tema-biestables)."
         },
         {
           "titulo": "ALU",
           "pagina": "04-alu",
-          "teoria": "sumador/sustractor, números con signo y punto fijo, coma flotante, multiplicación y división.",
+          "teoria": "lo de la lista de Mauro.",
           "practica": "[registros de la ALU](91-finales-parciales.html#tema-alu-registros-y-operaciones). En 4 de 18, pero valió 40 y 45% en los dos últimos. Los [sumadores BCD y en otras bases](91-finales-parciales.html#tema-alu-sumadores-multiplicacion-y-division) no aparecen con fecha desde abril de 2022."
         },
         {
           "titulo": "Unidad de control",
           "pagina": "06-unidad-control",
-          "teoria": "arquitectura multinivel, diagrama de ABACUS, señales de la suma, ecuaciones LEC, SRM y EAC, secuenciador, distribuidor de fases, Wilkes, CISC y RISC.",
+          "teoria": "lo de la lista de Mauro.",
           "practica": "[buses, registros y formato de la instrucción](91-finales-parciales.html#tema-unidad-de-control-instruccion-buses-y-registros). El último fue en febrero de 2025, con 10%."
         },
         {
           "titulo": "Memoria central",
           "pagina": "05-memoria-central",
-          "teoria": "jerarquía de memorias, histéresis y ferrita, y la organización 2D, 2½D y 3D con sus compuertas.",
+          "teoria": "lo de la lista de Mauro y la organización 2D, 2½D y 3D con sus compuertas.",
           "practica": "[tabla de memoria](91-finales-parciales.html#tema-memoria-central). En 6 de 18, y vale 10%."
         },
         {
@@ -111,19 +110,19 @@
         },
         {
           "titulo": "Unidad de control",
-          "texto": "Los cronogramas de las instrucciones. De las ecuaciones no toman más que LEC, SRM y EAC, que ya están en la lista de Mauro."
+          "texto": "Los cronogramas de las instrucciones. De las ecuaciones no toman más que LEC, SRM y EAC."
         },
         {
           "titulo": "Memoria central",
-          "texto": "Lo que no está en la lista de Mauro: clasificación, organización y direccionamiento."
+          "texto": "Clasificación, memorias estáticas y dinámicas, y modos de direccionamiento."
         },
         {
           "titulo": "ALU, secuenciales y Boole",
-          "texto": "En ese orden, también lo que no está en la lista."
+          "texto": "Sumadores en BCD y otras bases, registros con biestables y reglas de Boole."
         },
         {
           "titulo": "Unidad 1 y lo que más se repite en el multiple choice",
-          "texto": "Las generaciones de computadoras y qué apareció en cada una; paridad y códigos, con EBCDIC; FNC, FND, minitérminos y maxitérminos; y las definiciones de computador, sistema digital, circuito combinacional y circuito secuencial, con sus funciones de transición y de salida. Para practicarlo, hacé el [cuestionario de parciales anteriores](../../Recursos%20Extras/Cuestionarios/07-parciales-anteriores.html)."
+          "texto": "Las generaciones de computadoras y qué apareció en cada una; paridad y códigos, con EBCDIC; FNC, FND, minitérminos y maxitérminos; y las definiciones de computador, sistema digital y circuito combinacional. Para practicarlo, hacé el [cuestionario de parciales anteriores](../../Recursos%20Extras/Cuestionarios/07-parciales-anteriores.html)."
         }
       ],
       "ritmo": "La última semana, solo simulacros y repaso de esquemas."
@@ -132,11 +131,30 @@
   },
   "seguro_en_teoria": [
     {
+      "titulo": "Assembler",
+      "pagina": "08-assembler",
+      "temas": [
+        {
+          "titulo": "Arquitectura del 8086",
+          "nota": "Assembler se estudia todo: arquitectura, registros, instrucciones y direccionamientos"
+        },
+        {
+          "titulo": "Registros del 8086"
+        },
+        {
+          "titulo": "Instrucciones básicas"
+        },
+        {
+          "titulo": "Modos de direccionamiento"
+        }
+      ]
+    },
+    {
       "titulo": "Secuenciales",
       "pagina": "03-circuitos-secuenciales",
       "temas": [
         {
-          "titulo": "Autómatas: definición y esquema"
+          "titulo": "Autómatas: definición, funciones de transición y salida, y esquema"
         },
         {
           "titulo": "Biestables: tabla de estados y de excitación"
@@ -166,18 +184,6 @@
         {
           "titulo": "División: esquemas y diagramas de flujo",
           "nota": "Hay varios modelos, con y sin restauración. Estudiá todos, con su lenguaje de máquina; suelen tomar los básicos"
-        }
-      ]
-    },
-    {
-      "titulo": "Memoria central",
-      "pagina": "05-memoria-central",
-      "temas": [
-        {
-          "titulo": "Jerarquía de memorias, completa"
-        },
-        {
-          "titulo": "Ciclo de histéresis y ferrita"
         }
       ]
     },
@@ -212,21 +218,14 @@
       ]
     },
     {
-      "titulo": "Assembler",
-      "pagina": "08-assembler",
+      "titulo": "Memoria central",
+      "pagina": "05-memoria-central",
       "temas": [
         {
-          "titulo": "Arquitectura del 8086",
-          "nota": "Assembler se estudia todo: arquitectura, registros, instrucciones y direccionamientos"
+          "titulo": "Jerarquía de memorias, completa"
         },
         {
-          "titulo": "Registros del 8086"
-        },
-        {
-          "titulo": "Instrucciones básicas"
-        },
-        {
-          "titulo": "Modos de direccionamiento"
+          "titulo": "Ciclo de histéresis y ferrita"
         }
       ]
     }

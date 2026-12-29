@@ -1321,7 +1321,6 @@ ${parrafo(orden)}`;
   const directo = `${parrafo(final.aclaracion)}
     <h3 class="rm-sub">El orden de temas</h3>
 ${parrafo(final.practica)}
-${parrafo(final.presentaciones)}
     <ol class="pasos">
 ${ruta}
     </ol>
