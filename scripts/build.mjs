@@ -1349,7 +1349,7 @@ ${filas.join('\n')}
   const nota = (texto) => `    <p class="rm-nota">${esc(texto)}</p>`;
   const critico = desplegable('critico', 'ESTO LE ENCANTA TOMAR A MAURO: ESTUDIAR SÍ O SÍ', `${nota('Temas de teoría. Es muy muy probable que te tome esto.')}\n${lista}`, `${cuantos(seguro, 'temas')} temas`);
   return `${guiaDeEstudio(seccion.datos.como_estudiar, critico)}
-${desplegable('completo', 'Si arrancás de cero: todos los temas en orden', `${nota('Para quien está cursando o empieza de cero. Cada tema te lleva a su material: avanzá a tu ritmo, sin plazos.')}\n${completo}`, `${cuantos(temas, 'subtemas')} temas`)}
+${desplegable('completo', 'Extra: lista de temas completa en orden', `${nota('Para quien está cursando o empieza de cero. Cada tema te lleva a su material: avanzá a tu ritmo, sin plazos.')}\n${completo}`, `${cuantos(temas, 'subtemas')} temas`)}
 <script>${ABRIR_PARTES}</script>`;
 }
 
