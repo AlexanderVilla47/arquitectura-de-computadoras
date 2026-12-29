@@ -1331,8 +1331,8 @@ ${critico}
 ${parrafo(final.teoria_despues)}
 ${enPasos(final.teoria_orden)}
 ${parrafo(final.ritmo)}`;
-  return `${desplegable('como-estudiar', 'Cómo estudiar', estudiar)}
-${desplegable('final', 'Si vas a rendir final, leé esto', directo)}`;
+  return `${desplegable('como-estudiar', 'Paso 1: cómo estudiar cada tema', estudiar)}
+${desplegable('final', 'Paso 2: qué estudiar para el final', directo)}`;
 }
 
 /** La guía, con lo que seguro toman en teoría adentro de la parte del final, y todos los temas. */

@@ -56,7 +56,7 @@
     "simulacro": "Cuando termines los temas, agarrá un [final completo](91-finales-parciales.html#originales) que no hayas visto y hacelo de corrido, en papel, sin apuntes y con reloj. Corregilo y volvé solo a los temas que te fallaron. Hacé tres como mínimo.",
     "final": {
       "aclaracion": "**Esto es una recomendación.** La cátedra puede tomar lo que quiera, pero está basada en los finales que tenemos: 18 completos y más de 100 ejercicios sueltos, desde 2011.",
-      "practica": "**Este orden está basado en la parte práctica del final.** La teoría de los primeros cinco está en [la lista de Mauro](#critico), más abajo. En cada tema aplicá los pasos de [Cómo estudiar](#como-estudiar). Las cantidades “de 18” salen de los finales prácticos más recientes que tenemos completos, de agosto de 2023 a diciembre de 2026.",
+      "practica": "**Este orden está basado en la parte práctica del final.** La teoría de los primeros cinco está en [la lista de Mauro](#critico), más abajo. En cada tema aplicá el método del [Paso 1](#como-estudiar). Las cantidades “de 18” salen de los finales prácticos más recientes que tenemos completos, de agosto de 2023 a diciembre de 2026.",
       "ruta": [
         {
           "titulo": "Assembler 8086",
@@ -123,7 +123,7 @@
       ],
       "ritmo": "La última semana, solo simulacros y repaso de esquemas."
     },
-    "orden": "Ya sabés cómo estudiar cada tema: ahora falta por cuál empezar. **La siguiente sección te da el orden:** [Si vas a rendir final, leé esto](#final), del tema 1 al 7. Si estás cursando, seguí el orden de la materia, en la [lista completa de temas](#completo)."
+    "orden": "Ya sabés cómo estudiar cada tema: ahora falta por cuál empezar. **La siguiente sección te da el orden:** [Paso 2: qué estudiar para el final](#final), del tema 1 al 7. Si estás cursando, seguí el orden de la materia, en la [lista completa de temas](#completo)."
   },
   "seguro_en_teoria": [
     {
