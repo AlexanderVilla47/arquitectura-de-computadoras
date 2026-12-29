@@ -1060,6 +1060,13 @@ h2.grupo, #temas { scroll-margin-top: 130px; }
 
 const LOGO = ICONOS.chip;
 
+/** El mismo chip para la pestaña del navegador: fondo propio, para que se vea con tema claro y oscuro. */
+const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" color="hsl(186 85% 62%)">
+<rect width="24" height="24" rx="5.5" fill="hsl(186 60% 11%)"/>
+${LOGO.replace(/<\/?svg[^>]*>\n?/g, '').trim()}
+</svg>
+`;
+
 /**
  * Arma el href. `subida` es el prefijo hasta la raíz del repo ("../" o "../../").
  * Cada segmento se codifica por separado: las rutas tienen espacios, puntos
@@ -1085,7 +1092,8 @@ function navegacion(subida, activa) {
 // Cambia cuando cambia el archivo: así el navegador no usa una copia vieja
 // de los estilos o del buscador con una página nueva.
 const huella = (texto) => createHash('sha256').update(texto).digest('hex').slice(0, 8);
-const version = { estilos: huella(CSS), buscador: '' };
+const version = { estilos: huella(CSS), buscador: '', favicon: huella(FAVICON) };
+const iconoPestana = (subida) => `<link rel="icon" type="image/svg+xml" href="${subida}site/favicon.svg?v=${version.favicon}">`;
 
 function pagina({ titulo, subida, activa, cuerpo, matiz = 186 }) {
   return `<!DOCTYPE html>
@@ -1095,6 +1103,7 @@ function pagina({ titulo, subida, activa, cuerpo, matiz = 186 }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titulo)}</title>
 <meta name="color-scheme" content="dark light">
+${iconoPestana(subida)}
 <link rel="stylesheet" href="${subida}site/estilos.css?v=${version.estilos}">
 </head>
 <body style="--senal:${matiz}">
@@ -1531,6 +1540,7 @@ function paginaRedireccion(destino) {
 <meta charset="utf-8">
 <meta http-equiv="refresh" content="0; url=${destino}">
 <title>Arquitectura de Computadoras</title>
+${iconoPestana('../../')}
 </head>
 <body>
 <p>Esta página se mudó. <a href="${destino}">Ir a la nueva ubicación</a>.</p>
@@ -1782,6 +1792,7 @@ function main() {
 
   fs.mkdirSync(DIR_SECCIONES, { recursive: true });
   fs.writeFileSync(path.join(SITIO, 'estilos.css'), CSS, 'utf8');
+  fs.writeFileSync(path.join(SITIO, 'favicon.svg'), FAVICON, 'utf8');
   const buscador = buscadorJs(paginas);
   version.buscador = huella(buscador);
   fs.writeFileSync(path.join(SITIO, 'buscador.js'), buscador, 'utf8');
@@ -1814,6 +1825,7 @@ function main() {
 <meta http-equiv="refresh" content="0; url=site/index.html">
 <link rel="canonical" href="site/index.html">
 <title>${esc(curso.curso)}</title>
+${iconoPestana('')}
 </head>
 <body>
 <p>Redirigiendo al aula… si no pasa nada, entrá a <a href="site/index.html">site/index.html</a>.</p>
@@ -1829,6 +1841,7 @@ function main() {
   console.log('  index.html             (redireccion para GitHub Pages)');
   console.log('  site/index.html');
   console.log('  site/estilos.css');
+  console.log('  site/favicon.svg');
   console.log('  site/buscador.js');
   console.log(`  site/secciones/*.html  (${paginas.length} páginas)`);
   console.log(`  README.md              ${readmeOk ? 'índice actualizado' : '(sin marcadores, no se tocó)'}`);
